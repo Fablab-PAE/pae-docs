@@ -1,6 +1,6 @@
 # Demo guide: applying for a cultural-industry grant, with diagrams
 
-Status: tests passed
+Status: ready to merge
 Size: small
 Database change: no
 New settings (.env keys): none
@@ -43,10 +43,10 @@ None new: the existing tests already check the fr/en twin, the page description,
 sheet, internal links, and a broken diagram stops the build. No outside services involved.
 
 ## Acceptance checks
-- [ ] Page exists in fr and en, shown in the menu under Guides after CNC
-- [ ] Four diagrams render (flowchart, sequence, gantt, pie) in light and dark themes
-- [ ] Printable checklist at the end, print button works like other guides
-- [ ] `scripts/test.sh` passes
+- [x] Page exists in fr and en, shown in the menu under Guides after CNC
+- [x] Four diagrams render (flowchart, sequence, gantt, pie) in light and dark themes
+- [x] Printable checklist at the end, print button works like other guides
+- [x] `scripts/test.sh` passes
 
 ## Implementation notes
 - Diagrams written in each language.
