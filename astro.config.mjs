@@ -109,6 +109,14 @@ export default defineConfig({
                 },
                 link: '/guides/cnc-machine/',
               },
+              {
+                label: 'Grant Application Guide',
+                translations: {
+                  'fr': 'Demande de subvention',
+                  'en': 'Grant application',
+                },
+                link: '/guides/demande-subvention/',
+              },
             //   {
             //     label: 'Example Guide',
             //     translations: {
