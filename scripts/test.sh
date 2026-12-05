@@ -11,29 +11,46 @@ MAIN="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"   #
 cd "$ROOT"; export ROOT MAIN
 mkdir -p .kit
 export ASTRO_TELEMETRY_DISABLED=1
+# Ports: this work copy's own block (`kit test` gives KIT_PORT_BASE): the browser check serves the
+# test build on BASE+1, so two sessions can test at once
+BASE="${KIT_PORT_BASE:-18000}"
 
 # Work copies have no node_modules of their own: borrow the real project's.
 if [ ! -e "$ROOT/node_modules" ] && [ -d "$MAIN/node_modules" ]; then
   ln -s "$MAIN/node_modules" "$ROOT/node_modules"
 fi
 
-echo "== 1/5 Every French page has an English twin (and the reverse)"
+echo "== 1/6 Every French page has an English twin (and the reverse)"
 node scripts/check-site.mjs pages
 
-echo "== 2/5 Pictures: originals at most 2000 px and 500 KB, no duplicate, all used, none in public/"
+echo "== 2/6 Pictures: originals at most 2000 px and 500 KB, no duplicate, all used, none in public/"
 node scripts/check-images.mjs
 
-echo "== 3/5 astro check (page and config errors)"
+echo "== 3/6 astro check (page and config errors)"
 npx --no-install astro check > .kit/test-check.log 2>&1 \
   || { tail -40 .kit/test-check.log; echo "astro check FAILED (full log: .kit/test-check.log)"; exit 1; }
 
-echo "== 4/5 Test build into .kit/test-build"
+echo "== 4/6 Test build into .kit/test-build"
 rm -rf .kit/test-build
 npx --no-install astro build --outDir "$ROOT/.kit/test-build" > .kit/test-build.log 2>&1 \
   || { tail -40 .kit/test-build.log; echo "Build FAILED (full log: .kit/test-build.log)"; exit 1; }
 
-echo "== 5/5 Internal links and images point to real files"
+echo "== 5/6 Internal links and images point to real files"
 node scripts/check-site.mjs links .kit/test-build
+echo "== 6/6 Browser check: the homepages and a guide, on a computer and a phone"
+P=$((BASE + 1))
+# astro itself (not through npx), so that stopping $PREVIEW stops the server
+"$ROOT/node_modules/.bin/astro" preview --outDir "$ROOT/.kit/test-build" --host 127.0.0.1 --port "$P" > .kit/test-preview.log 2>&1 &
+PREVIEW=$!
+trap 'kill $PREVIEW 2>/dev/null || true' EXIT
+for _ in $(seq 1 60); do grep -q "ready in" .kit/test-preview.log && break; kill -0 $PREVIEW 2>/dev/null || break; sleep 0.25; done
+kill -0 $PREVIEW 2>/dev/null || { tail -20 .kit/test-preview.log; echo "Browser check FAILED: the test site did not start (port $P busy?)"; exit 1; }
+U="http://127.0.0.1:$P/pae-docs"
+kit shots --check "$U/fr/" "$U/en/" "$U/fr/guides/cnc-machine/" "$U/en/guides/cnc-machine/" > .kit/test-browser.log 2>&1 \
+  || { grep -E "FAILED|NO PLAYWRIGHT|NO BROWSER" .kit/test-browser.log; tail -5 .kit/test-preview.log
+       echo "Browser check FAILED (full log: .kit/test-browser.log)"; exit 1; }
+echo "  $(grep -c "CHECK OK" .kit/test-browser.log) page views OK (computer and phone)"
+kill $PREVIEW 2>/dev/null || true; trap - EXIT
 rm -rf .kit/test-build
 
 echo "All checks passed."

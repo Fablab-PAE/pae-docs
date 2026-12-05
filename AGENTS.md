@@ -7,6 +7,8 @@ The documentation website of the PAE FabLab (atelier RoboTic): how to use each m
 (CNC, laser engraver, vinyl cutter, 3D printers). Built with Astro + Starlight. Written in
 French first (default language), with an English translation of every page.
 This project IS the docs website: there is no separate `docs/` folder.
+Internet-facing: no - the public copy on GitHub Pages is static pages built from `main` (no server,
+no logins, no forms); nothing in this container is reachable from the internet. Anything in a page is public.
 
 ## Where things are
 - `src/content/docs/fr/` - French pages (the reference version); `index.mdx` is the homepage
@@ -46,8 +48,12 @@ This project IS the docs website: there is no separate `docs/` folder.
 Run `scripts/test.sh` from the project root. It must pass before anything is merged.
 It checks that every French page has an English twin (and the reverse), checks the pictures
 (`scripts/check-images.mjs`, see "Adding a picture"), runs `astro check`, builds the site
-into `.kit/test-build/` (never into `dist/`, which the live preview serves), and checks that
-every internal link and image in the built site points to a real file.
+into `.kit/test-build/` (never into `dist/`, which the live preview serves), checks that
+every internal link and image in the built site points to a real file, and opens the homepages
+and the CNC guide in a browser, on a computer and a phone (`kit shots --check`: no error, nothing
+wider than a phone). The browser check serves the test build on the work copy's own port
+(`KIT_PORT_BASE` + 1, given by `kit test`).
+Review rules: `REVIEW.md`. Test checklist for the owner: `TESTING.md` (not on the public site).
 How tests stay safe: the site has no database, no settings and no outside services; the
 build only writes inside `.kit/`.
 Each /feature adds checks for what it builds when it makes sense.
@@ -67,6 +73,19 @@ Each /feature adds checks for what it builds when it makes sense.
   unused files (rules in `scripts/images.mjs`). Run `npm run images`: it resizes, converts
   heavy pictures to WebP and updates the pages' references. The tests check the rules.
 - At build time Astro makes WebP files in several widths (`image` in `astro.config.mjs`).
+
+## How to preview a work copy
+For screenshots (`kit shots`) of a change, from the work copy, on a preview port (`kit ports`,
+BASE+50..99):
+```bash
+P=<preview port>
+npx --no-install astro build --outDir "$PWD/.kit/preview-build" > .kit/preview-build.log 2>&1
+node_modules/.bin/astro preview --outDir "$PWD/.kit/preview-build" --host 127.0.0.1 --port $P > .kit/preview.log 2>&1 &
+kit shots http://127.0.0.1:$P/pae-docs/fr/<page>/ http://127.0.0.1:$P/pae-docs/en/<page>/
+kill %1; rm -rf .kit/preview-build
+```
+Addresses need the base and the language (`/pae-docs/fr/...`). A work copy borrows the real
+project's `node_modules` (`scripts/test.sh` links it).
 
 ## Safety rules (never break these)
 - No database. Nothing to connect to.
