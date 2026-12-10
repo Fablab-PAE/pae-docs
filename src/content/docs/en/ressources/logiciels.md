@@ -25,12 +25,16 @@ New to this? Start with these programs: they are the ones explained in our guide
 
 To draw shapes, logos or text, to laser engrave, cut in vinyl or mill with the CNC.
 
+<div class="software-table">
+
 | Software | What it is for | Price | Where to use it |
 | --- | --- | --- | --- |
 | <a href="https://inkscape.org/" target="_blank" rel="noopener noreferrer">Inkscape</a> | **Vector** drawing (clean shapes and lines, at any size). Exports SVG and DXF, the formats of our machines. | Open source | Install |
 | <a href="https://www.figma.com/" target="_blank" rel="noopener noreferrer">Figma</a> | Vector drawing and screen mock-ups, with several people at the same time. Exports SVG. | Free plan | Browser or install |
 | <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">Canva</a> | Ready-made posters, logos and visuals, very easy to learn. | Free plan | Browser |
 | <a href="https://krita.org/" target="_blank" rel="noopener noreferrer">Krita</a> | Digital drawing and painting (pixel images), great with a drawing tablet. | Open source | Install |
+
+</div>
 
 :::tip[Tip]
 For laser engraving, vinyl cutting and the CNC, use a **vector** drawing (SVG or DXF): the machine follows the lines of the drawing. A pixel image (PNG, JPG) only works for photo-style laser engraving.
@@ -40,6 +44,8 @@ For laser engraving, vinyl cutting and the CNC, use a **vector** drawing (SVG or
 
 To draw an object in 3D, to 3D print or mill it.
 
+<div class="software-table">
+
 | Software | What it is for | Price | Where to use it |
 | --- | --- | --- | --- |
 | <a href="https://www.tinkercad.com" target="_blank" rel="noopener noreferrer">Tinkercad</a> | 3D modelling **for beginners**: you put simple shapes together (cubes, cylinders...). | Free | Browser |
@@ -47,9 +53,13 @@ To draw an object in 3D, to 3D print or mill it.
 | <a href="https://www.autodesk.com/products/fusion-360/personal" target="_blank" rel="noopener noreferrer">Autodesk Fusion</a> | Precise 3D part design (CAD), and tool paths for the CNC (CAM). | Personal use | Install |
 | <a href="https://www.freecad.org" target="_blank" rel="noopener noreferrer">FreeCAD</a> | Precise 3D part design (CAD), fully open source. Takes longer to learn. | Open source | Install |
 
+</div>
+
 ## 3D printing
 
 The **slicer** cuts the 3D model into layers and makes the file the printer reads. See the [3D printing guide](/pae-docs/en/guides/impression-3d/).
+
+<div class="software-table">
 
 | Software | What it is for | Price | Where to use it |
 | --- | --- | --- | --- |
@@ -57,15 +67,21 @@ The **slicer** cuts the 3D model into layers and makes the file the printer read
 | <a href="https://bambulab.com/en/download/studio" target="_blank" rel="noopener noreferrer">Bambu Studio</a> | The slicer for **Bambu Lab** printers. | Open source | Install |
 | <a href="https://github.com/SoftFever/OrcaSlicer" target="_blank" rel="noopener noreferrer">OrcaSlicer</a> | A slicer for many printer brands (Prusa, Bambu Lab...). | Open source | Install |
 
+</div>
+
 ## 3D models to download
 
 Thousands of ready-to-print objects, shared by the community. Download the file (STL or 3MF), then open it in the slicer.
+
+<div class="software-table">
 
 | Website | What you find there | Price |
 | --- | --- | --- |
 | <a href="https://www.printables.com" target="_blank" rel="noopener noreferrer">Printables</a> | **Prusa**'s model website, with print profiles ready for the MK4. | Free |
 | <a href="https://makerworld.com" target="_blank" rel="noopener noreferrer">MakerWorld</a> | **Bambu Lab**'s model website, with profiles ready for its printers. | Free |
 | <a href="https://www.thingiverse.com" target="_blank" rel="noopener noreferrer">Thingiverse</a> | The oldest model website, with a huge choice. | Free |
+
+</div>
 
 :::note[Model licences]
 Each model has a **licence** chosen by its author. Some forbid selling the printed object: check it before making an object for the shop.
@@ -75,20 +91,28 @@ Each model has a **licence** chosen by its author. Some forbid selling the print
 
 These programs send your drawing to the machine. See the [laser engraving guide](/pae-docs/en/guides/gravure-laser/) and the [vinyl cutting guide](/pae-docs/en/guides/decoupe-vinyle/).
 
+<div class="software-table">
+
 | Software | What it is for | Price | Where to use it |
 | --- | --- | --- | --- |
 | <a href="https://laserweb.yurl.ch/" target="_blank" rel="noopener noreferrer">LaserWeb</a> | Prepares the drawing and drives our **laser engraver**. | Open source | Workshop |
 | <a href="https://www.graphteccorp.com/download/gs2_w/" target="_blank" rel="noopener noreferrer">Graphtec Studio 2</a> | Prepares the drawing and drives our Graphtec **vinyl cutter**. | Free | Workshop |
 
+</div>
+
 ## CNC machine
 
 To prepare the bit's paths and drive the machine. See the [CNC machine guide](/pae-docs/en/guides/cnc-machine/).
+
+<div class="software-table">
 
 | Software | What it is for | Price | Where to use it |
 | --- | --- | --- | --- |
 | <a href="https://carbide3d.com/carbidecreate/" target="_blank" rel="noopener noreferrer">Carbide Create</a> | 2D drawing and tool paths for our **Shapeoko 3**. It is the one in our guide. | Free plan | Workshop |
 | <a href="https://carbide3d.com/carbidemotion/" target="_blank" rel="noopener noreferrer">Carbide Motion</a> | Drives the **Shapeoko 3** and starts the milling. | Free | Workshop |
 | <a href="https://grid.space/kiri/" target="_blank" rel="noopener noreferrer">Kiri:Moto</a> | Prepares files for the CNC, the laser or 3D printing, from a 2D drawing or a 3D model. | Open source | Browser |
+
+</div>
 
 ## Learn
 
