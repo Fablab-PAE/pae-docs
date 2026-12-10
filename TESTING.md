@@ -17,6 +17,12 @@ and fails on any error).
 2. "Copier la page" copies the guide as Markdown; its menu prints the whole guide.
 3. The "Fiche de sécurité" button prints only the safety sheet, on one A4 page.
 
+## Software page
+1. In the side menu, under **Ressources**, open **Logiciels et ressources** *(auto: opens without
+   errors, fr and en, computer and phone)*: "Pour bien commencer" first, then the tables by task.
+2. A software link (e.g. Kiri:Moto) opens its site in a new tab.
+3. On the homepage, the **Logiciels et ressources** card opens the same page.
+
 ## On a phone
 1. Open the homepage and a guide on the phone: the menu opens, nothing sticks out at the side
    *(auto: no page wider than the phone)*.

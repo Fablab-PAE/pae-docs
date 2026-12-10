@@ -15,6 +15,8 @@ no logins, no forms); nothing in this container is reachable from the internet. 
 - `src/content/docs/en/` - English translation: same file names as `fr/`
 - `src/content/docs/*/guides/` - one guide per machine
 - `src/content/docs/*/projets/` - one page per FabLab project (e.g. MILA)
+- `src/content/docs/*/ressources/logiciels.md` - software and websites used at the FabLab (tables by task,
+  "Pour bien commencer" first); menu group "Ressources", card on the homepage
 - `src/assets/` - logos and guide images (`img/<guide>/`); `public/pdf/` - machine manuals
 - `astro.config.mjs` - site settings, languages, sidebar (menu labels in fr + en)
 - `src/components/MachineCard.astro` - homepage card with a picture (machines, projects, shop);
@@ -80,7 +82,7 @@ BASE+50..99):
 ```bash
 P=<preview port>
 npx --no-install astro build --outDir "$PWD/.kit/preview-build" > .kit/preview-build.log 2>&1
-node_modules/.bin/astro preview --outDir "$PWD/.kit/preview-build" --host 127.0.0.1 --port $P > .kit/preview.log 2>&1 &
+node_modules/.bin/astro preview --ignore-lock --outDir "$PWD/.kit/preview-build" --host 127.0.0.1 --port $P > .kit/preview.log 2>&1 &
 kit shots http://127.0.0.1:$P/pae-docs/fr/<page>/ http://127.0.0.1:$P/pae-docs/en/<page>/
 kill %1; rm -rf .kit/preview-build
 ```

@@ -132,6 +132,23 @@ export default defineConfig({
         //     autogenerate: { directory: 'reference' },
         //   },
           {
+            label: 'Resources',
+            translations: {
+              'fr': 'Ressources',
+              'en': 'Resources',
+            },
+            items: [
+              {
+                label: 'Software and resources',
+                translations: {
+                  'fr': 'Logiciels et ressources',
+                  'en': 'Software and resources',
+                },
+                link: '/ressources/logiciels/',
+              },
+            ],
+          },
+          {
             label: 'Our projects',
             translations: {
               'fr': 'Nos projets',

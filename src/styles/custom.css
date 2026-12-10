@@ -242,3 +242,41 @@
 	size: A4;
 	margin: 10mm;
 }
+
+/* Software page (ressources/logiciels.md): on a phone, each software table becomes a list,
+   one block per software: its name, what it is for, then price and where to use it on one
+   small line ("Libre · À installer"). Computers keep the table. */
+@media (max-width: 50rem) {
+	.software-table :is(table, tbody, tr, td) {
+		display: block;
+		width: 100%;
+	}
+	.software-table thead {
+		display: none;
+	}
+	.software-table tr {
+		padding-block: 0.75rem;
+		border-bottom: 1px solid var(--sl-color-hairline);
+		background: none;
+	}
+	.software-table td {
+		border: none;
+		padding: 0;
+	}
+	/* Starlight puts 1rem between blocks of a page: less inside one software's block */
+	.software-table td + td {
+		margin-top: 0.25rem;
+	}
+	.software-table td:first-child {
+		font-size: var(--sl-text-lg);
+		font-weight: 600;
+	}
+	.software-table td:nth-child(n + 3) {
+		display: inline;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+	.software-table td:nth-child(4)::before {
+		content: ' · ';
+	}
+}
