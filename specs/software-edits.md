@@ -1,6 +1,6 @@
 # Page "Logiciels et ressources": corrections du propriétaire
 
-Status: building
+Status: ready to merge
 Size: small
 Database change: no
 New settings (.env keys): none
@@ -28,8 +28,9 @@ GitHub (the owner asked: "then push it live").
 3. Same in English.
 
 ## Acceptance checks
-- [ ] fr + en edited the same way
-- [ ] `scripts/test.sh` passes
+- [x] fr + en edited the same way - diff of both files
+- [x] `scripts/test.sh` passes - All checks passed
 - [ ] pushed; the public site shows the change
 
 ## Review
+Code review (low): no findings. Screenshot edits-desktop.png checked. kit test: all checks passed.
