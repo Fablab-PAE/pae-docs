@@ -7,19 +7,14 @@ Here are the software and websites we use in our workshop to prepare a project, 
 
 ## Getting started
 
-New to this? Start with these programs: they are the ones explained in our guides.
+New to this? Here are the programs we use for each machine.
 
 | I want to... | I draw with | I prepare the machine with |
 | --- | --- | --- |
-| [3D print](/pae-docs/en/guides/impression-3d/) | Tinkercad | PrusaSlicer |
-| [Laser engrave](/pae-docs/en/guides/gravure-laser/) | Inkscape | LaserWeb |
-| [Cut vinyl](/pae-docs/en/guides/decoupe-vinyle/) | Inkscape or Canva | Graphtec Studio 2 |
-| [Mill with the CNC](/pae-docs/en/guides/cnc-machine/) | Carbide Create | Carbide Motion |
-
-**In the tables below:**
-
-- **Price**: *Free*; *Open source* = free, and its code is open for anyone to use; *Free plan* = a free version is enough, a paid version exists; *Personal use* = free for personal or student use, paid for a business.
-- **Where to use it**: *Browser* = works online, nothing to install (a free account is often needed); *Install* = download it to your computer; *Workshop* = already installed on the workshop computer.
+| [3D print](/pae-docs/en/guides/impression-3d/) | Fusion, Tinkercad | PrusaSlicer |
+| [Laser engrave](/pae-docs/en/guides/gravure-laser/) | Figma, Inkscape | xTool Studio, LaserWeb |
+| [Cut vinyl](/pae-docs/en/guides/decoupe-vinyle/) | Figma, Inkscape or Canva | Graphtec Studio 2 |
+| [Mill with the CNC](/pae-docs/en/guides/cnc-machine/) | Carbide Create, Kiri:Moto | Carbide Motion |
 
 ## 2D drawing and graphics
 
@@ -29,16 +24,12 @@ To draw shapes, logos or text, to laser engrave, cut in vinyl or mill with the C
 
 | Software | What it is for | Price | Where to use it |
 | --- | --- | --- | --- |
-| <a href="https://inkscape.org/" target="_blank" rel="noopener noreferrer">Inkscape</a> | **Vector** drawing (clean shapes and lines, at any size). Exports SVG and DXF, the formats of our machines. | Open source | Install |
 | <a href="https://www.figma.com/" target="_blank" rel="noopener noreferrer">Figma</a> | Vector drawing and screen mock-ups, with several people at the same time. Exports SVG. | Free plan | Browser or install |
+| <a href="https://inkscape.org/" target="_blank" rel="noopener noreferrer">Inkscape</a> | **Vector** drawing (clean shapes and lines, at any size). Exports SVG and DXF, the formats of our machines. | Open source | Install |
 | <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">Canva</a> | Ready-made posters, logos and visuals, very easy to learn. | Free plan | Browser |
 | <a href="https://krita.org/" target="_blank" rel="noopener noreferrer">Krita</a> | Digital drawing and painting (pixel images), great with a drawing tablet. | Open source | Install |
 
 </div>
-
-:::tip[Tip]
-For laser engraving, vinyl cutting and the CNC, use a **vector** drawing (SVG or DXF): the machine follows the lines of the drawing. A pixel image (PNG, JPG) only works for photo-style laser engraving.
-:::
 
 ## 3D modelling
 
@@ -48,9 +39,9 @@ To draw an object in 3D, to 3D print or mill it.
 
 | Software | What it is for | Price | Where to use it |
 | --- | --- | --- | --- |
+| <a href="https://www.autodesk.com/products/fusion-360/personal" target="_blank" rel="noopener noreferrer">Autodesk Fusion</a> | Precise 3D part design (CAD), and tool paths for the CNC (CAM). | Personal use | Install |
 | <a href="https://www.tinkercad.com" target="_blank" rel="noopener noreferrer">Tinkercad</a> | 3D modelling **for beginners**: you put simple shapes together (cubes, cylinders...). | Free | Browser |
 | <a href="https://www.onshape.com/" target="_blank" rel="noopener noreferrer">Onshape</a> | Precise 3D part design (CAD), like Fusion, with nothing to install. With the free plan, your projects are public. | Free plan | Browser |
-| <a href="https://www.autodesk.com/products/fusion-360/personal" target="_blank" rel="noopener noreferrer">Autodesk Fusion</a> | Precise 3D part design (CAD), and tool paths for the CNC (CAM). | Personal use | Install |
 | <a href="https://www.freecad.org" target="_blank" rel="noopener noreferrer">FreeCAD</a> | Precise 3D part design (CAD), fully open source. Takes longer to learn. | Open source | Install |
 
 </div>
@@ -95,6 +86,7 @@ These programs send your drawing to the machine. See the [laser engraving guide]
 
 | Software | What it is for | Price | Where to use it |
 | --- | --- | --- | --- |
+| <a href="https://www.xtool.com/pages/software" target="_blank" rel="noopener noreferrer">xTool Studio</a> | **xTool**'s laser engraving and cutting software: prepares the drawing and starts the engraving. | Free | Install |
 | <a href="https://laserweb.yurl.ch/" target="_blank" rel="noopener noreferrer">LaserWeb</a> | Prepares the drawing and drives our **laser engraver**. | Open source | Workshop |
 | <a href="https://www.graphteccorp.com/download/gs2_w/" target="_blank" rel="noopener noreferrer">Graphtec Studio 2</a> | Prepares the drawing and drives our Graphtec **vinyl cutter**. | Free | Workshop |
 
@@ -113,17 +105,6 @@ To prepare the bit's paths and drive the machine. See the [CNC machine guide](/p
 | <a href="https://grid.space/kiri/" target="_blank" rel="noopener noreferrer">Kiri:Moto</a> | Prepares files for the CNC, the laser or 3D printing, from a 2D drawing or a 3D model. | Open source | Browser |
 
 </div>
-
-## Learn
-
-Free tutorials from the software makers:
-
-- <a href="https://www.tinkercad.com/learn" target="_blank" rel="noopener noreferrer">Tinkercad: lessons for beginners</a>
-- <a href="https://inkscape.org/learn/tutorials/" target="_blank" rel="noopener noreferrer">Inkscape: tutorials</a>
-- <a href="https://learn.onshape.com" target="_blank" rel="noopener noreferrer">Onshape: online courses</a>
-- <a href="https://help.autodesk.com/view/fusion360/ENU/" target="_blank" rel="noopener noreferrer">Fusion: help and tutorials</a>
-- <a href="https://wiki.freecad.org/Tutorials" target="_blank" rel="noopener noreferrer">FreeCAD: tutorials</a>
-- <a href="https://help.prusa3d.com" target="_blank" rel="noopener noreferrer">Prusa: knowledge base</a> (3D printing and PrusaSlicer)
 
 ## Need help?
 

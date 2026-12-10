@@ -7,19 +7,14 @@ Voici les logiciels et les sites que nous utilisons au local pour préparer un p
 
 ## Pour bien commencer
 
-Vous débutez ? Commencez avec ces logiciels : ce sont ceux expliqués dans nos guides.
+Vous débutez ? Voici les logiciels que nous utilisons pour chaque machine.
 
 | Je veux... | Je dessine avec | Je prépare la machine avec |
 | --- | --- | --- |
-| [Imprimer en 3D](/pae-docs/fr/guides/impression-3d/) | Tinkercad | PrusaSlicer |
-| [Graver au laser](/pae-docs/fr/guides/gravure-laser/) | Inkscape | LaserWeb |
-| [Découper du vinyle](/pae-docs/fr/guides/decoupe-vinyle/) | Inkscape ou Canva | Graphtec Studio 2 |
-| [Usiner à la CNC](/pae-docs/fr/guides/cnc-machine/) | Carbide Create | Carbide Motion |
-
-**Dans les tableaux ci-dessous :**
-
-- **Prix** : *Gratuit* ; *Libre* = gratuit et open source (le code est ouvert, utilisable par tous) ; *Formule gratuite* = une version gratuite suffit, une version payante existe ; *Usage personnel* = gratuit pour un usage personnel ou étudiant, payant pour une entreprise.
-- **Où l'utiliser** : *Navigateur* = s'utilise en ligne, sans installation (un compte gratuit est souvent demandé) ; *À installer* = à télécharger sur votre ordinateur ; *Atelier* = déjà installé sur l'ordinateur de l'atelier.
+| [Imprimer en 3D](/pae-docs/fr/guides/impression-3d/) | Fusion, Tinkercad | PrusaSlicer |
+| [Graver au laser](/pae-docs/fr/guides/gravure-laser/) | Figma, Inkscape | xTool Studio, LaserWeb |
+| [Découper du vinyle](/pae-docs/fr/guides/decoupe-vinyle/) | Figma, Inkscape ou Canva | Graphtec Studio 2 |
+| [Usiner à la CNC](/pae-docs/fr/guides/cnc-machine/) | Carbide Create, Kiri:Moto | Carbide Motion |
 
 ## Dessin 2D et graphisme
 
@@ -29,16 +24,12 @@ Pour dessiner des formes, des logos ou du texte, à graver au laser, découper e
 
 | Logiciel | À quoi ça sert | Prix | Où l'utiliser |
 | --- | --- | --- | --- |
-| <a href="https://inkscape.org/fr/" target="_blank" rel="noopener noreferrer">Inkscape</a> | Dessin **vectoriel** (formes et traits nets, à toutes les tailles). Exporte en SVG et DXF, les formats de nos machines. | Libre | À installer |
 | <a href="https://www.figma.com/fr-fr/" target="_blank" rel="noopener noreferrer">Figma</a> | Dessin vectoriel et maquettes d'écrans, à plusieurs en même temps. Exporte en SVG. | Formule gratuite | Navigateur ou à installer |
+| <a href="https://inkscape.org/fr/" target="_blank" rel="noopener noreferrer">Inkscape</a> | Dessin **vectoriel** (formes et traits nets, à toutes les tailles). Exporte en SVG et DXF, les formats de nos machines. | Libre | À installer |
 | <a href="https://www.canva.com/fr_fr/" target="_blank" rel="noopener noreferrer">Canva</a> | Affiches, logos et visuels prêts à l'emploi, très simple à prendre en main. | Formule gratuite | Navigateur |
 | <a href="https://krita.org/fr/" target="_blank" rel="noopener noreferrer">Krita</a> | Dessin et peinture numérique (images en pixels), idéal avec une tablette graphique. | Libre | À installer |
 
 </div>
-
-:::tip[Astuce]
-Pour la gravure laser, la découpe vinyle et la CNC, préférez un dessin **vectoriel** (SVG ou DXF) : la machine suit les traits du dessin. Une image en pixels (PNG, JPG) convient seulement pour une gravure laser de type photo.
-:::
 
 ## Modélisation 3D
 
@@ -48,9 +39,9 @@ Pour dessiner un objet en volume, à imprimer en 3D ou à usiner.
 
 | Logiciel | À quoi ça sert | Prix | Où l'utiliser |
 | --- | --- | --- | --- |
+| <a href="https://www.autodesk.com/products/fusion-360/personal" target="_blank" rel="noopener noreferrer">Autodesk Fusion</a> | Conception 3D de pièces précises (CAO), et préparation des parcours d'outil pour la CNC (FAO). | Usage personnel | À installer |
 | <a href="https://www.tinkercad.com" target="_blank" rel="noopener noreferrer">Tinkercad</a> | Modélisation 3D **pour débuter** : on assemble des formes simples (cubes, cylindres...). | Gratuit | Navigateur |
 | <a href="https://www.onshape.com/fr/" target="_blank" rel="noopener noreferrer">Onshape</a> | Conception 3D de pièces précises (CAO), comme Fusion, sans rien installer. Avec la formule gratuite, vos projets sont publics. | Formule gratuite | Navigateur |
-| <a href="https://www.autodesk.com/products/fusion-360/personal" target="_blank" rel="noopener noreferrer">Autodesk Fusion</a> | Conception 3D de pièces précises (CAO), et préparation des parcours d'outil pour la CNC (FAO). | Usage personnel | À installer |
 | <a href="https://www.freecad.org" target="_blank" rel="noopener noreferrer">FreeCAD</a> | Conception 3D de pièces précises (CAO), entièrement libre. Plus long à apprendre. | Libre | À installer |
 
 </div>
@@ -95,6 +86,7 @@ Ces logiciels envoient votre dessin à la machine. Voir le [guide de la gravure 
 
 | Logiciel | À quoi ça sert | Prix | Où l'utiliser |
 | --- | --- | --- | --- |
+| <a href="https://www.xtool.com/pages/software" target="_blank" rel="noopener noreferrer">xTool Studio</a> | Logiciel de gravure et de découpe laser de **xTool** : prépare le dessin et lance la gravure. | Gratuit | À installer |
 | <a href="https://laserweb.yurl.ch/" target="_blank" rel="noopener noreferrer">LaserWeb</a> | Prépare le dessin et pilote notre **graveur laser**. | Libre | Atelier |
 | <a href="https://www.graphteccorp.com/download/gs2_w/" target="_blank" rel="noopener noreferrer">Graphtec Studio 2</a> | Prépare le dessin et pilote notre **plotter de découpe vinyle** Graphtec. | Gratuit | Atelier |
 
@@ -113,17 +105,6 @@ Pour préparer les parcours de la mèche et piloter la machine. Voir le [guide d
 | <a href="https://grid.space/kiri/" target="_blank" rel="noopener noreferrer">Kiri:Moto</a> | Prépare des fichiers pour la CNC, le laser ou l'impression 3D, à partir d'un dessin 2D ou d'un modèle 3D. | Libre | Navigateur |
 
 </div>
-
-## Apprendre
-
-Des tutoriels gratuits, proposés par les éditeurs des logiciels :
-
-- <a href="https://www.tinkercad.com/learn" target="_blank" rel="noopener noreferrer">Tinkercad : leçons pour débuter</a> (en français)
-- <a href="https://inkscape.org/learn/tutorials/" target="_blank" rel="noopener noreferrer">Inkscape : tutoriels</a>
-- <a href="https://learn.onshape.com" target="_blank" rel="noopener noreferrer">Onshape : cours en ligne</a> (en anglais)
-- <a href="https://help.autodesk.com/view/fusion360/ENU/" target="_blank" rel="noopener noreferrer">Fusion : aide et tutoriels</a> (en anglais)
-- <a href="https://wiki.freecad.org/Tutorials/fr" target="_blank" rel="noopener noreferrer">FreeCAD : tutoriels</a>
-- <a href="https://help.prusa3d.com/fr" target="_blank" rel="noopener noreferrer">Prusa : base de connaissances</a> (impression 3D et PrusaSlicer)
 
 ## Besoin d'aide ?
 
