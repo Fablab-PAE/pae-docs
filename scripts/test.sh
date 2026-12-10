@@ -37,7 +37,7 @@ npx --no-install astro build --outDir "$ROOT/.kit/test-build" > .kit/test-build.
 
 echo "== 5/6 Internal links and images point to real files"
 node scripts/check-site.mjs links .kit/test-build
-echo "== 6/6 Browser check: the homepages and a guide, on a computer and a phone"
+echo "== 6/6 Browser check: the homepages, a guide and the software page, on a computer and a phone"
 P=$((BASE + 1))
 # astro itself (not through npx), so that stopping $PREVIEW stops the server
 "$ROOT/node_modules/.bin/astro" preview --outDir "$ROOT/.kit/test-build" --host 127.0.0.1 --port "$P" > .kit/test-preview.log 2>&1 &
@@ -46,7 +46,7 @@ trap 'kill $PREVIEW 2>/dev/null || true' EXIT
 for _ in $(seq 1 60); do grep -q "ready in" .kit/test-preview.log && break; kill -0 $PREVIEW 2>/dev/null || break; sleep 0.25; done
 kill -0 $PREVIEW 2>/dev/null || { tail -20 .kit/test-preview.log; echo "Browser check FAILED: the test site did not start (port $P busy?)"; exit 1; }
 U="http://127.0.0.1:$P/pae-docs"
-kit shots --check "$U/fr/" "$U/en/" "$U/fr/guides/cnc-machine/" "$U/en/guides/cnc-machine/" > .kit/test-browser.log 2>&1 \
+kit shots --check "$U/fr/" "$U/en/" "$U/fr/guides/cnc-machine/" "$U/en/guides/cnc-machine/" "$U/fr/ressources/logiciels/" "$U/en/ressources/logiciels/" > .kit/test-browser.log 2>&1 \
   || { grep -E "FAILED|NO PLAYWRIGHT|NO BROWSER" .kit/test-browser.log; tail -5 .kit/test-preview.log
        echo "Browser check FAILED (full log: .kit/test-browser.log)"; exit 1; }
 echo "  $(grep -c "CHECK OK" .kit/test-browser.log) page views OK (computer and phone)"
