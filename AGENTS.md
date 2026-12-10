@@ -82,7 +82,7 @@ BASE+50..99):
 ```bash
 P=<preview port>
 npx --no-install astro build --outDir "$PWD/.kit/preview-build" > .kit/preview-build.log 2>&1
-node_modules/.bin/astro preview --outDir "$PWD/.kit/preview-build" --host 127.0.0.1 --port $P > .kit/preview.log 2>&1 &
+node_modules/.bin/astro preview --ignore-lock --outDir "$PWD/.kit/preview-build" --host 127.0.0.1 --port $P > .kit/preview.log 2>&1 &
 kit shots http://127.0.0.1:$P/pae-docs/fr/<page>/ http://127.0.0.1:$P/pae-docs/en/<page>/
 kill %1; rm -rf .kit/preview-build
 ```
