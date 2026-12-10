@@ -1,6 +1,6 @@
 # Page "Logiciels et ressources"
 
-Status: tests passed
+Status: ready to merge
 Size: small
 Database change: no
 New settings (.env keys): none
@@ -51,6 +51,12 @@ Common patterns taken:
   machines section, one icon card (`MachineCard` with `icon`, no picture) linking to the page.
 - `scripts/test.sh`: the new page (fr + en) joins the `kit shots --check` list.
 - AGENTS.md "Where things are": one line for `ressources/`.
+- `src/styles/custom.css`: on a phone (< 50rem) the software tables (`<div class="software-table">`)
+  become a list: name, description, then "Libre · À installer" on a small grey line.
+- Found while testing: Astro 7 moves `astro preview` to the background when an AI agent runs it,
+  so the test's browser check could not see the server start. `scripts/test.sh` (and the preview
+  steps in AGENTS.md) now pass `--ignore-lock`, which keeps it in the foreground.
+- `TESTING.md`: a "Software page" part with the Try it steps.
 
 ## Try it
 1. Open the site: in the side menu, under **Ressources**, click **Logiciels et ressources**:
@@ -60,13 +66,16 @@ Common patterns taken:
 4. On the homepage, the **Logiciels et ressources** card opens the same page.
 
 ## Acceptance checks
-- [ ] fr and en pages exist, with the same sections
-- [ ] side menu entry in both languages
-- [ ] homepage card in both languages
-- [ ] page readable on a phone (tables don't overflow the page)
-- [ ] `scripts/test.sh` passes
+- [x] fr and en pages exist, with the same sections - test.sh step 1 (twins) ok; screenshots logiciels-1/2-desktop.png
+- [x] side menu entry in both languages - screenshot logiciels-1-desktop.png (menu "Ressources"); test.sh step 5 links ok
+- [x] homepage card in both languages - screenshots home-1-desktop.png, home-2-phone.png
+- [x] page readable on a phone (tables don't overflow the page) - phonea-*-phone.png, phoneb-phone.png; kit shots --check (no page wider than the phone)
+- [x] `scripts/test.sh` passes - "All checks passed", 12 page views OK
 
 ## Review
+Code review (low): no findings. External links checked by hand (curl): all answer, except
+sites that block robots (Canva, Autodesk, Bambu Lab, Printables, MakerWorld, Thingiverse: 403 to a
+script, fine in a browser).
 
 ## Implementation notes
 - No pictures (no credits needed). Software prices: say "gratuit", "gratuit (usage personnel)",
