@@ -11,17 +11,39 @@ One new page, in French and English, listing the software and websites used at t
 grouped by use, each with what it is for, its price and a link. Reachable from the side menu
 (new "Ressources" group) and from a card on the homepage.
 
+## Owner's decision
+Asked to follow the model of resource pages of well-known FabLabs / makerspaces. Pages read
+(2026-12-10): Fab Lab Wiki Iceland (Portal:Software), Boise State MakerLab, UNSW Making,
+CSU Stanislaus Warrior Fab Lab, RWTH Aachen FabLab (Sorbonne FabLab refused access).
+Common patterns taken:
+- a short "Pour bien commencer" block first: the one software to start with for each machine;
+- software grouped by task (dessin 2D, modélisation 3D, CNC, impression 3D, ...), machine named inside;
+- the same fields for every software, in a table; price shown with a simple legend;
+- where it runs (browser / to install) and which ones are already on the workshop computers;
+- a few free tutorials attached to the software;
+- model libraries in their own section; a "who to ask for help" line at the end.
+
 ## Changes
 - `src/content/docs/fr/ressources/logiciels.md` (new) "Logiciels et ressources":
-  short intro, then one section per category, each a table
-  `Logiciel | À quoi ça sert | Prix | Lien` (links open in a new tab, like the guides):
-  - Dessin 2D et graphisme: Figma, Canva, Krita, Inkscape (vector drawing, SVG for laser/vinyl)
-  - Modélisation 3D: Tinkercad (beginners), Autodesk Fusion, Onshape, FreeCAD
-  - Machine CNC: Carbide Create, Carbide Motion, Kiri:Moto (links to the CNC guide)
-  - Impression 3D: PrusaSlicer, Bambu Studio (links to the 3D printing guide)
-  - Modèles 3D à télécharger: Printables (Prusa), MakerWorld (Bambu Lab), Thingiverse
-  - Gravure laser / découpe vinyle: LaserWeb, Graphtec Studio 2 (links to their guides)
-  - closing tip: ask the trainer before installing software on the workshop computers.
+  1. intro (2 lines) + **Pour bien commencer**: table `Je veux... | Commencez avec`
+     (imprimer en 3D -> Tinkercad + PrusaSlicer; graver au laser -> Inkscape + LaserWeb;
+     découper du vinyle -> Inkscape/Canva + Graphtec Studio 2; usiner à la CNC -> Carbide Create + Carbide Motion).
+  2. One section per category, each a table `Logiciel | À quoi ça sert | Prix | Où l'utiliser`
+     (name links to the official site, new tab). Prix: Gratuit / Gratuit (libre) / Gratuit
+     (usage personnel) / Formule gratuite. Où: Navigateur web / À installer / "sur l'ordinateur
+     de l'atelier" only where a guide says so (PrusaSlicer, LaserWeb, Graphtec Studio 2,
+     Carbide Create, Carbide Motion):
+     - Dessin 2D et graphisme: Inkscape, Figma, Canva, Krita
+     - Modélisation 3D: Tinkercad, Onshape, Autodesk Fusion, FreeCAD
+     - Machine CNC: Carbide Create, Carbide Motion, Kiri:Moto (+ link to the CNC guide)
+     - Impression 3D: PrusaSlicer, Bambu Studio (+ link to the 3D printing guide)
+     - Gravure laser et découpe vinyle: LaserWeb, Graphtec Studio 2 (+ links to both guides)
+  3. **Modèles 3D à télécharger**: Printables (Prusa), MakerWorld (Bambu Lab), Thingiverse;
+     one line on checking each model's licence.
+  4. **Apprendre** : a few free official tutorials (Tinkercad lessons, Onshape Learning Center,
+     Fusion learning, FreeCAD wiki tutorials, Inkscape tutorials, Prusa knowledge base).
+  5. **Besoin d'aide ?**: ask the RoboTic trainer, also before installing software on the
+     workshop computers.
 - `src/content/docs/en/ressources/logiciels.md` (new): English twin.
 - `astro.config.mjs`: sidebar group "Ressources" / "Resources" after "Guides", item
   "Logiciels et ressources" / "Software and resources".
