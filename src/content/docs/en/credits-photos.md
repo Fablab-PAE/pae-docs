@@ -47,3 +47,9 @@ The photos and pictures on this site, page by page, with their source and licenc
 | Picture | Source | Licence |
 | --- | --- | --- |
 | The MILA robot in the workshop | RoboTic workshop | - |
+
+## Software and resources
+
+| Picture | Source | Licence |
+| --- | --- | --- |
+| Software and website logos | Each program's official website; Printables logo based on <a href="https://simpleicons.org/" target="_blank" rel="noopener noreferrer">Simple Icons</a>; LaserWeb tile made by the workshop | Trademarks and logos of their owners |

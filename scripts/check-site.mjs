@@ -152,6 +152,18 @@ function checkLinks(dist) {
         problems.push(`${relative(dist, exported)}: component code leaked into Markdown`);
       }
     }
+    // Software page: every software / website name in the tables starts with its logo inside the
+    // link (20), the "Pour bien commencer" table has 14 small logos, and logos never open the zoom
+    if (LANGS.some((l) => relative(dist, file) === join(l, 'ressources', 'logiciels', 'index.html'))) {
+      const names = html.match(/<td><a href="https?:[^"]+"[^>]*>/g)?.length ?? 0;
+      const named = html.match(/<td><a href="https?:[^"]+"[^>]*><img [^>]*src="[^"]+"/g)?.length ?? 0;
+      const start = html.match(/class="start-table no-zoom">([\s\S]*?)<\/table>/)?.[1] ?? '';
+      const small = start.match(/<img /g)?.length ?? 0;
+      const tables = html.match(/class="software-table no-zoom"/g)?.length ?? 0;
+      if (names !== 20 || named !== 20 || small !== 14 || tables !== 6) {
+        problems.push(`${relative(dist, file)}: expected 20 named logos, 14 small logos and 6 no-zoom software tables, found ${named}/${names}, ${small} and ${tables}`);
+      }
+    }
     // Links to a section of the same page (hero button, "voir l'annexe A"...) point to a real heading
     for (const [, raw] of html.matchAll(/href="#([^"]+)"/g)) {
       let id;

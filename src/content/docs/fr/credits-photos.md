@@ -47,3 +47,9 @@ Les photos et illustrations de ce site, page par page, avec leur source et leur 
 | Image | Source | Licence |
 | --- | --- | --- |
 | Le robot MILA dans l'atelier | Atelier RoboTic | - |
+
+## Logiciels et ressources
+
+| Image | Source | Licence |
+| --- | --- | --- |
+| Logos des logiciels et des sites | Site officiel de chaque logiciel ; logo Printables d'après <a href="https://simpleicons.org/" target="_blank" rel="noopener noreferrer">Simple Icons</a> ; vignette LaserWeb faite par l'atelier | Marques et logos de leurs propriétaires |
