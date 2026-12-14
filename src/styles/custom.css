@@ -243,6 +243,36 @@
 	margin: 10mm;
 }
 
+/* Software page (ressources/logiciels.md): each software's logo, in a small rounded white tile
+   (like an app icon, also in dark mode), before its name. In the tables the logo is part of the
+   name link; in "Pour bien commencer" a smaller logo sits before each name. */
+.sl-markdown-content :is(.software-table, .start-table) img {
+	display: inline-block;
+	margin: 0;
+	object-fit: contain;
+	background: #fff;
+	border-radius: 22%;
+	box-shadow: 0 0 0 1px var(--sl-color-hairline-light);
+	vertical-align: middle;
+}
+.sl-markdown-content .software-table td {
+	vertical-align: middle;
+}
+.sl-markdown-content .software-table td:first-child a {
+	font-weight: 600;
+	white-space: nowrap;
+}
+.sl-markdown-content .software-table td:first-child img {
+	width: 2rem;
+	height: 2rem;
+	margin-inline-end: 0.6rem;
+}
+.sl-markdown-content .start-table img {
+	width: 1.25rem;
+	height: 1.25rem;
+	margin-inline-end: 0.3rem;
+}
+
 /* Software page (ressources/logiciels.md): on a phone, each software table becomes a list,
    one block per software: its name, what it is for, then price and where to use it on one
    small line ("Libre · À installer"). Computers keep the table. */
