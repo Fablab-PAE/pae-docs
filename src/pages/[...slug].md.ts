@@ -15,6 +15,9 @@ export const getStaticPaths = (async () => {
 
 export function guideMarkdown(entry: CollectionEntry<'docs'>): string {
 	const body = (entry.body ?? '')
+		.replace(/^import (?:BitCut|ChipFlow) from .*$/gm, '')
+		.replace(/^<(?:BitCut|ChipFlow) \/>$/gm, '')
+		.replace(/\{\/\*[\s\S]*?\*\/\}/g, '') // MDX comments
 		.replace(/<!--[\s\S]*?-->/g, '') // comments
 		.replace(/^[ \t]*!\[[^\]]*\]\([^)]*\)[ \t]*\n?/gm, '') // lines holding only a picture
 		.replace(/!\[[^\]]*\]\([^)]*\)/g, '') // pictures inside a line

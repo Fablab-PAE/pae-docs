@@ -142,6 +142,16 @@ function checkLinks(dist) {
     if (isGuide && !exists(join(dirname(file)) + '.md')) {
       problems.push(`${relative(dist, file)}: no Markdown version (${relative(dist, dirname(file))}.md)`);
     }
+    const cnc = LANGS.find((lang) => relative(dist, file) === join(lang, 'guides', 'cnc-machine', 'index.html'));
+    if (cnc) {
+      for (const marker of ['<bit-cut ', '<chip-flow ', 'data-loop', 'data-print-sheet', cnc === 'fr' ? 'En boucle' : 'Loop']) {
+        if (!html.includes(marker)) problems.push(`${relative(dist, file)}: missing ${marker}`);
+      }
+      const exported = dirname(file) + '.md';
+      if (exists(exported) && /^(?:import |<(?:BitCut|ChipFlow) )/m.test(readFileSync(exported, 'utf8'))) {
+        problems.push(`${relative(dist, exported)}: component code leaked into Markdown`);
+      }
+    }
     // Links to a section of the same page (hero button, "voir l'annexe A"...) point to a real heading
     for (const [, raw] of html.matchAll(/href="#([^"]+)"/g)) {
       let id;

@@ -2,6 +2,8 @@
 title: CNC Machine
 description: FabLab Shapeoko 3 CNC machine user guide.
 ---
+import BitCut from '../../../../components/visualizations/BitCut.astro';
+import ChipFlow from '../../../../components/visualizations/ChipFlow.astro';
 
 This guide takes you step by step through the use of the Shapeoko 3 CNC machine. It is mainly used for milling, a manufacturing process where the machine **removes material from a block (such as wood, metal or plastic) by rotating a cutting bit very quickly**. This makes it possible to create precise engravings and cuts in the material.
 
@@ -32,6 +34,21 @@ This guide takes you step by step through the use of the Shapeoko 3 CNC machine.
     ![Illustration](../../../../assets/img/guide-cnc/cnc_02.webp)
 
 - **BitSetter** module: a sensor fixed at the front right of the machine that automatically measures the length of the bit, so that you can **use several bits in a single job**. How it works, when the machine moves on its own and its golden rules are explained in [appendix D. The BitSetter module](#d-the-bitsetter-module-changing-bits): **read it before your first job**.
+
+### Groove profile
+
+Along a straight path, the shape of the bit tip determines the bottom of the groove.
+Measure the **width** at the board surface and the **depth** down to the lowest point.
+
+<BitCut />
+
+### Chips and tear-out
+
+When cutting **wood**, the bit removes small fragments called **chips**.
+When fibres pull away from the edge of the cut, they leave **tear-out**.
+Compare both faces of the plywood as the direction of the spiral changes.
+
+<ChipFlow />
 
 ### Versions installed at the FabLab
 
@@ -111,7 +128,7 @@ Switches and buttons to start the machine are available on the left side:
   ![Illustration](../../../../assets/img/guide-cnc/cnc_09.png)
 
   - In this window, enter the width, length **«Stock Size»** and the thickness of your material **«Stock Thickness»** to be machined in millimeters. It is possible to change the unit of measurement in this window by clicking on the drop-down menu to the right of **«Units»** and selecting **«Inch»**.
-    <!-- - (you can also use a unit converter if necessary such as <a href="https://www.wolframalpha.com/input?i=inch+mm" target="_blank" rel=" noopener noreferrer">wolframalpha.com</a>) -->
+    {/* - (you can also use a unit converter if necessary such as <a href="https://www.wolframalpha.com/input?i=inch+mm" target="_blank" rel=" noopener noreferrer">wolframalpha.com</a>) */}
   - Do not touch the variable **«Zero Height»** who must stay on **«Top»** nor the section **«Toolpath Zero»** which corresponds to the initial position of the machine (the red zero point which corresponds to the place where the machine will begin its work). Usually it's the bottom left corner **«Lower Left»**.
   - Click on **«Ok»** to save the entered information. By clicking on **«Ok»**, the window will close and the work area will update to present a frame **representing the dimensions of your material** (shown in dotted lines below)
 
@@ -168,8 +185,8 @@ Switches and buttons to start the machine are available on the left side:
         ![Illustration](../../../../assets/img/guide-cnc/cnc_22.png)
 
         - The first variable **«Start Depth» (S)** must be zero since we want to start milling on the surface of the material. The second variable, **«Max Depth» (D)** is the measurement of the maximum depth of the cut (By default, this distance is measured from the top of the board).
-    <!-- - Set offset direction
-        - This “Offset direction” section allows you to choose which side the bit will pass in relation to the cutting of your design.   -->
+    {/* - Set offset direction
+        - This “Offset direction” section allows you to choose which side the bit will pass in relation to the cutting of your design.   */}
     - Once you have completed the different sections, click on **«Ok»**
 
 :::note[Advice]

@@ -1,0 +1,203 @@
+---
+import VisualFrame from './VisualFrame.astro';
+import { bits, drawing, length, scale, stops } from '../../scripts/visualizations/bit-cut';
+
+const id = 'cut-' + crypto.randomUUID();
+const ref = (part: string) => `url(#${id}-${part})`;
+const selected = 2;
+const shaft = 6.35 * scale / 2;
+const start = 25.4 / 8;
+const range = stops('in', start);
+const cut = drawing(bits[selected], start, false);
+const outlines = ['M11 3h2v17h-2Z', 'M9 3h6v17H9Z', 'M5 3h14v17H5Z', 'M5 3h14v11a7 7 0 0 1-14 0Z', 'M3 3h18v9l-9 9-9-9Z'];
+const en = Astro.locals.starlightRoute.locale === 'en';
+const labels = bits.map(bit => en
+	? { flat: 'Straight', ball: 'Round nose', vee: '90° V-groove' }[bit.kind]
+	: bit.label);
+---
+<VisualFrame title={en ? '1 · Groove profile' : '1 · Profil de la rainure'}>
+<bit-cut data-initial={selected} data-start={start} lang={en ? 'en' : 'fr'} class="not-content" role="group" aria-label={en ? 'Compare grooves in wood' : 'Comparer les rainures dans le bois'}>
+	<div class="choices" role="group" aria-label={en ? 'Choose a bit' : 'Choisir une mèche'} hidden>
+		{bits.map((bit, i) => (
+			<button type="button" data-bit={i} data-label={labels[i]} aria-pressed={i === selected ? 'true' : 'false'}>
+				<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+					<path d={outlines[i]} stroke="currentColor" stroke-width="1.8" fill="none" />
+				</svg>
+				<span>{labels[i]}<b>{bit.ref}</b></span>
+			</button>
+		))}
+	</div>
+	<div class="stage">
+		<div class="caption">
+			<strong data-caption>{en ? 'Straight bit' : 'Mèche droite'} · {bits[selected].ref} · Ø {length(bits[selected].diameter, 'in')}</strong>
+			<div class="units" role="group" aria-label={en ? 'Unit of length' : 'Unité de longueur'} hidden>
+				<button type="button" data-unit="in" aria-label={en ? 'Inches (in)' : 'Pouces (in)'} aria-pressed="true">in</button>
+				<button type="button" data-unit="mm" aria-label={en ? 'Millimetres (mm)' : 'Millimètres (mm)'} aria-pressed="false">mm</button>
+			</div>
+		</div>
+		<svg data-scene data-enlarge viewBox="0 0 694 514" role="img" aria-label={en ? 'Front and oblique views of a groove in a board. The blue line follows the cut.' : 'Rainure dans une planche vue de face et en relief. Le trait bleu suit le profil de coupe.'}>
+			<defs>
+				<linearGradient id={id+'-metal'}>
+					<stop stop-color="#3c5067"/><stop offset=".18" stop-color="#889db1"/>
+					<stop offset=".36" stop-color="#edf5fd"/><stop offset=".6" stop-color="#a5b6c8"/>
+					<stop offset=".84" stop-color="#4b6078"/><stop offset="1" stop-color="#8194a8"/>
+				</linearGradient>
+				<linearGradient id={id+'-wood'} x2=".25" y2="1">
+					<stop stop-color="#ffe4ae"/><stop offset="1" stop-color="#e9b77a"/>
+				</linearGradient>
+				<linearGradient id={id+'-edge'} x2="0" y2="1">
+					<stop stop-color="#d89b59"/><stop offset="1" stop-color="#bf7f44"/>
+				</linearGradient>
+				<linearGradient id={id+'-channel'} x2=".45" y2="1">
+					<stop stop-color="#88512d"/><stop offset=".6" stop-color="#a66436"/><stop offset="1" stop-color="#ffc988"/>
+				</linearGradient>
+				<pattern id={id+'-grain'} width="214" height="48" patternUnits="userSpaceOnUse">
+					<path fill="none" stroke="#834722" stroke-width="1.3" opacity=".28" d="M0 10Q40 10 83 5T163 6Q190 10 214 10M0 18C70 18 80 4 153 12Q178 18 214 18M0 29C90 29 99 14 151 24Q185 29 214 29M0 42Q48 42 77 35T163 35Q180 42 214 42"/>
+				</pattern>
+				<clipPath id={id+'-visible'}><path data-path="opening" d={cut.opening}/></clipPath>
+				<clipPath id={id+'-front'}><path data-path="face" d={cut.face}/></clipPath>
+				<clipPath id={id+'-surface'}><path data-path="top" d={cut.top}/></clipPath>
+			</defs>
+			<g data-board transform="translate(243 288)">
+				<g data-relief>
+					<path d="M218 0l62 -82v158l-62 82Z" fill="#9b5f33"/>
+					<path data-path="cap" d={cut.cap || undefined} fill={ref('edge')}/>
+					<path data-path="inside" d={cut.inside} fill={ref('channel')}/>
+					<path data-path="wall" d={cut.wall} fill="#874925"/>
+					<g clip-path={ref('surface')}>
+						<path d="M-218 0H218l62 -82H-156Z" fill={ref('wood')}/>
+						<rect x="-220" y="-84" width="560" height="88" fill={ref('grain')} opacity=".56"/>
+					</g>
+				</g>
+				<g clip-path={ref('visible')}>
+					<g data-cutter transform="translate(62 -108)">
+						<path data-axis d="M0 0V26" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
+						<g stroke="#32465c" stroke-width="1.2" stroke-linejoin="round">
+							<ellipse cy="-165" rx={shaft} ry="4" fill="#c2d1df"/>
+							{bits.map((bit,i) => {
+								const r = bit.diameter * scale / 2;
+								const h = bit.cuttingHeight * scale;
+								const tip = bit.kind === 'vee' ? `V${-r}L0 0L${-r} ${-r}`
+									: bit.kind === 'ball' ? `V${-r}A${r} ${r} 0 0 1 ${-r} ${-r}`
+									: `V0H${-r}`;
+								return (
+									<g data-shape={i} opacity={i === selected ? 1 : 0}>
+										<path d={`M${-shaft} -165H${shaft}V${-h-5}L${r} ${-h}${tip}V${-h}L${-shaft} ${-h-5}Z`} fill={ref('metal')}/>
+										{bit.kind === 'vee' ?
+											<path d={`M${-r} ${-h}L${-shaft} ${-h-5}H${shaft}L${r} ${-h}V${-r}L0 0L-6 ${-h+4}L${-r} ${-r}Z`} fill="#be4640"/> :
+											bit.kind === 'flat' ?
+											<path d={`M${-r*.62} ${-h+4}L${r*.24} ${-h}V0H${-r*.62}Z`} fill="#435970"/> :
+											<path d={`M${-r*.92} ${-h}Q${r*.95} ${-h*.72} ${r*.55} ${-h*.38}L0 0Q${r*.6} ${-h*.5} ${-r*.92} ${-h*.8}Z`} fill="#425870"/>}
+									</g>
+								);
+							})}
+						</g>
+					</g>
+				</g>
+				<g clip-path={ref('front')}>
+					<rect x="-218" width="436" height="158" fill={ref('edge')}/>
+					<rect x="-218" width="436" height="158" fill={ref('grain')}/>
+				</g>
+				<g data-slice opacity="0">
+					<path data-path="edge" d={cut.edge} fill="var(--pele-accent)" opacity=".18"/>
+					<path d="M-218 0H218" stroke="currentColor" stroke-dasharray="5 6" />
+				</g>
+				<path data-path="edge" d={cut.edge} fill="none" stroke="var(--pele-accent)" stroke-width="3.5" stroke-linejoin="round"/>
+				<path data-excess fill="none" stroke="var(--pele-critical)" stroke-width="3" stroke-dasharray="4 2"/>
+				<g fill="none" stroke="currentColor" stroke-width="1.6">
+					<path data-width d={`M${-cut.w} 164v30m0 -9h${cut.w*2}m0 -21v30`}/>
+					<path data-depth d={`M285 0h19m-9 0v${cut.d}m-10 0h19`}/>
+				</g>
+				<g class="dimensions" font-size="19" font-weight="600" fill="currentColor">
+					<text data-width-label text-anchor="middle" y="211">Ø {length(cut.width, 'in')}</text>
+					<text data-depth-label x="309" y={cut.d/2+7}>{length(cut.depth, 'in')}</text>
+				</g>
+			</g>
+		</svg>
+	</div>
+	<dl aria-live="polite" aria-atomic="true">
+		<div><dt>{en ? 'Requested depth' : 'Profondeur demandée'}</dt><dd data-value="depth">{length(cut.depth, 'in')}</dd></div>
+		<div><dt>{en ? 'Width at the surface' : 'Largeur en surface'}</dt><dd data-value="width">Ø {length(cut.width, 'in')}</dd></div>
+	</dl>
+	<div class="controls" hidden>
+		<div class="limit">{en ? 'Cutting height' : 'Hauteur de coupe'} <b data-height>{length(bits[selected].cuttingHeight, 'in')}</b> · {en ? 'Actual clearance depends on the setup.' : 'Le dégagement réel dépend du montage.'}</div>
+		<label>{en ? 'Groove depth' : 'Profondeur de la rainure'} <input type="range" min="0" max={range.length-1} step="1" value={range.indexOf(start)} aria-valuetext={length(start, 'in')}/></label>
+		<div class="actions">
+			<button type="button" data-play>{en ? 'Simulate pass' : 'Simuler la passe'}</button>
+			<button type="button" data-loop aria-pressed="true">
+				<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M2 10V8a3 3 0 0 1 3-3h12m-3-3 3 3-3 3m4 2v2a3 3 0 0 1-3 3H3m3 3-3-3 3-3"/>
+				</svg>
+				{en ? 'Loop' : 'En boucle'}
+			</button>
+			<button type="button" data-section aria-pressed="false">{en ? 'Cross section' : 'Vue en coupe'}</button>
+			<button type="button" data-reset>{en ? 'Reset' : 'Réinitialiser'}</button>
+		</div>
+	</div>
+	<aside class="clearance" data-warning role="alert" hidden>
+		<svg viewBox="0 0 176 86" role="img" aria-label={en ? 'Left, clearance below the nut. Right, the nut touches the board at the two red marks.' : 'À gauche, un espace reste sous l’écrou. À droite, l’écrou touche la planche aux deux points rouges.'}>
+			{[0, 92].map((x, i) => (
+				<g transform={`translate(${x} 0)`}>
+					<path d={`M2 52H36V${59+i*18}H48V52H82V83H2Z`} fill="#dfad6e"/>
+					<path d="M2 52H36M48 52H82" stroke="#905327" stroke-width="2"/>
+					<g transform={`translate(0 ${i*18})`}>
+						<rect x="36" y="31" width="12" height="28" fill="#a0b3c6" stroke="#3d5063"/>
+						<path d="M9 1H75V14H9Z" fill="#889caf" stroke="#3d5063"/>
+						<path d="M18 14H66V29L60 34H24L18 29Z" fill="#43576c"/>
+						<path d="M33 15V33H51V15" fill="#72869a"/>
+					</g>
+					{i === 0 ? <path d="M8 34H16M12 34V52M8 52H16" fill="none" stroke="currentColor" stroke-width="2"/>
+						: <path d="M20 46L32 58M20 58L32 46M52 46L64 58M52 58L64 46" fill="none" stroke="var(--pele-critical)" stroke-width="4"/>}
+				</g>
+			))}
+		</svg>
+		<div><strong>{en ? 'Risk of contact' : 'Risque de contact'}</strong> {en ? 'The requested depth exceeds the cutting height of bit' : 'La profondeur demandée dépasse la hauteur de coupe de la mèche'} <b data-limit></b>. {en ? 'The shank or collet nut could hit the wood. The dashed line shows the excess depth.' : 'La partie non coupante ou l’écrou de la pince risque de toucher le bois. Le pointillé indique le dépassement.'}</div>
+	</aside>
+</bit-cut>
+</VisualFrame>
+
+<script>
+	import '../../scripts/visualizations/bit-cut-element';
+</script>
+<style>
+	bit-cut { display:block; container-type:inline-size; border:1px solid var(--diagram-frame); border-radius:.75rem; color:var(--sl-color-white); background:var(--sl-color-bg); line-height:1.4; break-inside:avoid; font-variant-numeric:tabular-nums; }
+	:global(visual-frame[data-expanded]) bit-cut {
+		box-sizing:border-box; padding:1rem clamp(1rem, 2.5vw, 2.5rem) 1.5rem;
+		--scene-height:clamp(20rem, calc(100dvh - 25rem), 70rem);
+	}
+	[hidden] { display:none !important; }
+	.choices, .actions, .caption, label { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
+	.choices, .controls { padding:.8rem 1rem; }
+	.choices button { flex:1 1 6rem; }
+	.choices button b { display:block; font-size:.82em; font-weight:500; }
+	.units { display:flex; gap:.25rem; }
+	.units button { min-width:2.65rem; }
+	.clearance { display:flex; align-items:center; gap:.8rem; padding:.8rem 1rem; background:var(--sl-color-orange-low); color:var(--sl-color-orange-high); font-size:var(--sl-text-sm); }
+	.clearance strong { display:block; }
+	.clearance svg { width:8.5rem; flex:none; }
+	.caption { justify-content:space-between; font-size:var(--sl-text-sm); padding:.85rem 1rem 0; }
+	.caption span, dt { color:var(--sl-color-text); }
+	.stage { background:radial-gradient(var(--diagram-frame) .8px, transparent 1px) center / 18px 18px,var(--pele-bg); border-block:1px solid var(--diagram-frame); }
+	[data-scene] { width:100%; max-height:var(--scene-height, 28rem); display:block; margin:auto; }
+	.dimensions { paint-order:stroke; stroke:var(--pele-bg); stroke-width:5px; stroke-linejoin:round; }
+	dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; margin:0; padding:.85rem 1rem; border-bottom:1px solid var(--diagram-frame); }
+	dt { font-size:var(--sl-text-sm); }
+	dd { margin:0; font-weight:650; font-size:1.1rem; }
+	label { font-size:var(--sl-text-sm); font-weight:500; margin-bottom:.6rem; }
+	input { flex:1 1 10rem; min-width:0; height:2rem; margin:0; accent-color:var(--sl-color-text-accent); }
+	.limit { color:var(--sl-color-text); font-size:var(--sl-text-xs); margin-bottom:.35rem; }
+	[data-play] { min-width:8.5rem; }
+	bit-cut button[data-play]:disabled { cursor:not-allowed; opacity:.55; }
+	@container (max-width: 30rem) {
+		.choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+		.choices button { padding-inline:.25rem; }
+		.caption { gap:.25rem; }
+		.clearance { flex-direction:column; align-items:flex-start; }
+		.clearance svg { align-self:center; }
+		dl { padding-inline:.65rem; gap:.35rem; }
+		dt { font-size:.8rem; }
+		dd { font-size:.95rem; }
+		.actions button { flex:auto; }
+	}
+	@media print { .controls, .choices, .units { display:none; } }
+</style>

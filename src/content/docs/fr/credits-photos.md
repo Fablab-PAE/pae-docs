@@ -37,6 +37,7 @@ Les photos et illustrations de ce site, page par page, avec leur source et leur 
 
 | Image | Source | Licence |
 | --- | --- | --- |
+| Mèches hélicoïdales (coupe ascendante, descendante et à compression) | Illustration générée avec OpenAI ImageGen pour le FabLab | Création originale |
 | Photo du BitSetter | © Carbide 3D, <a href="https://shop.carbide3d.com" target="_blank" rel="noopener noreferrer">boutique Carbide 3D</a> | Tous droits réservés |
 | BitSetter sur la machine, message « Please insert tool » | © Carbide 3D, <a href="https://my.carbide3d.com/pdf/bitsetter-v2.pdf" target="_blank" rel="noopener noreferrer">guide d'installation du BitSetter</a> | Tous droits réservés |
 | Autres photos et captures d'écran | Atelier RoboTic | - |

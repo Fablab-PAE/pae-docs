@@ -26,6 +26,8 @@ node scripts/check-site.mjs pages
 echo "== 2/6 Pictures: originals at most 2000 px and 500 KB, no duplicate, all used, none in public/"
 node scripts/check-images.mjs
 
+node --test tests/bit-cut.test.mjs
+
 echo "== 3/6 astro check (page and config errors)"
 npx --no-install astro check > .kit/test-check.log 2>&1 \
   || { tail -40 .kit/test-check.log; echo "astro check FAILED (full log: .kit/test-check.log)"; exit 1; }
