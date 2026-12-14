@@ -37,6 +37,7 @@ The photos and pictures on this site, page by page, with their source and licenc
 
 | Picture | Source | Licence |
 | --- | --- | --- |
+| Spiral bits (upcut, downcut and compression) | Illustration generated with OpenAI ImageGen for the FabLab | Original work |
 | BitSetter photo | © Carbide 3D, <a href="https://shop.carbide3d.com" target="_blank" rel="noopener noreferrer">Carbide 3D shop</a> | All rights reserved |
 | BitSetter on the machine, "Please insert tool" message | © Carbide 3D, <a href="https://my.carbide3d.com/pdf/bitsetter-v2.pdf" target="_blank" rel="noopener noreferrer">BitSetter installation guide</a> | All rights reserved |
 | Other photos and screenshots | RoboTic workshop | - |

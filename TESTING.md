@@ -17,6 +17,16 @@ and fails on any error).
 2. "Copier la page" copies the guide as Markdown; its menu prints the whole guide.
 3. The "Fiche de sécurité" button prints only the safety sheet, on one A4 page.
 
+### CNC illustrations
+
+1. In Hardware reference, start a pass. It should repeat after the cutter
+   lifts. Turn Loop off to finish the current pass, then reset.
+2. Try full screen on desktop and close with Escape. Check both languages.
+   On a phone, the illustrations stay inline.
+3. Change units and verify the same depth. Check that exceeding a bit’s
+   cutting height shows the warning and disables playback.
+4. Animate the three chip diagrams. Check that the comparison pauses off screen.
+
 ## Software page
 1. In the side menu, under **Ressources**, open **Logiciels et ressources** *(auto: opens without
    errors, fr and en, computer and phone)*: "Pour bien commencer" first, then the tables by task.

@@ -1,0 +1,226 @@
+---
+import { Image } from 'astro:assets';
+import spiral from '../../assets/img/guide-cnc/spiral-bits.webp';
+import VisualFrame from './VisualFrame.astro';
+
+const en = Astro.locals.starlightRoute.locale === 'en';
+const uid = 'chip-' + crypto.randomUUID();
+// Positions of the three shanks in one shared, local studio illustration.
+const profiles = [
+	{
+		name: 'Upcut',
+		center: '19.6%',
+		detail: en ? 'The flutes rise to the right.' : 'Les goujures montent vers la droite.',
+		label: en ? 'Upward cut' : 'Coupe ascendante',
+		flow: en ? 'Upwards' : 'Vers le haut',
+		top: true, bottom: false, directions: [-1],
+	},
+	{
+		name: 'Downcut',
+		center: '50%',
+		detail: en ? 'The flutes slope down to the right.' : 'Les goujures descendent vers la droite.',
+		label: en ? 'Downward cut' : 'Coupe descendante',
+		flow: en ? 'Downwards' : 'Vers le bas',
+		top: false, bottom: true, directions: [1],
+	},
+	{
+		name: 'Compression',
+		center: '80.4%',
+		detail: en ? 'The flutes change direction near the tip.' : 'Les goujures changent de sens près de la pointe.',
+		label: en ? 'Combined cut' : 'Coupe combinée',
+		flow: en ? 'Towards the centre' : 'Vers le centre',
+		top: false, bottom: false, directions: [1, -1],
+	},
+];
+---
+<VisualFrame title={en ? '2 · Chips and tear-out' : '2 · Copeaux et éclats'}>
+	<chip-flow lang={en ? 'en' : 'fr'} class="not-content" role="group" aria-label={en ? 'Chip direction in a through cut' : 'Sens des copeaux dans une découpe traversante'}>
+		<div class="toolbar" hidden>
+			<button type="button" data-play>{en ? 'Animate chips' : 'Animer les copeaux'}</button>
+		</div>
+		<div class="panels">
+			{profiles.map(({name,center,detail,label,flow,top,bottom,directions},i) => {
+				const id = uid + '-' + i;
+				const split = directions.length === 2;
+				return (
+					<div class="panel">
+						<strong>{name}</strong>
+						<span>{label}</span>
+						<div class="pair">
+							<div class="photo" style={`--center:-${center}`}>
+								<Image src={spiral} quality={90} alt={en ? `${name} bit. ${detail}` : `Illustration de la mèche ${name}. ${detail}`} />
+							</div>
+							<svg data-enlarge viewBox="0 0 240 272" role="img" aria-label={en ? `${name}. Chips move ${flow.toLowerCase()}. ${top ? 'Possible tear-out on top.' : bottom ? 'Possible tear-out underneath.' : 'Both spirals press the fibres into the panel.'}` : `${name}. Copeaux ${flow.toLowerCase()}. ${top ? 'Éclats possibles sur le dessus.' : bottom ? 'Éclats possibles sur le dessous.' : 'Les deux hélices poussent les fibres vers l’intérieur du panneau.'}`}>
+								<defs>
+									<linearGradient id={id+'-steel'}>
+										<stop stop-color="#41536a"/><stop offset=".23" stop-color="#a0b2c4"/>
+										<stop offset=".42" stop-color="#f2f7fb"/><stop offset=".78" stop-color="#788ba1"/>
+										<stop offset="1" stop-color="#364b60"/>
+									</linearGradient>
+									<pattern id={id+'-plies'} width="82" height="32" patternUnits="userSpaceOnUse" y="88">
+										<rect width="82" height="32" fill="#f1c789"/>
+										<rect y="16" width="82" height="16" fill="#d89755"/>
+										<path d="M0 6Q26 2 42 7T82 6M0 10Q26 7 42 11T82 10M0 16H82M0 31H82" stroke="#a77543" opacity=".55" fill="none"/>
+										<path d="M0 27l4 -6m8 6l4 -6m8 6l4 -6m8 6l4 -6m8 6l4 -6m8 6l4 -6m8 6l4 -6" stroke="#aa6736" opacity=".64"/>
+									</pattern>
+									<clipPath id={id+'-tip'}><rect x="94" y="48" width="52" height="178" rx="2"/></clipPath>
+									<clipPath id={id+'-top'}><rect x="94" y="48" width="52" height="96"/></clipPath>
+									<clipPath id={id+'-bottom'}><rect x="94" y="144" width="52" height="82"/></clipPath>
+								</defs>
+								{/* Mirror the exposed edges of the plywood. A lifted veneer is drawn
+								    explicitly, so the comparison is readable without colour or motion. */}
+								{[false,true].map(right => (
+									<g transform={right ? 'translate(240 0) scale(-1 1)' : undefined}>
+										<path d="M8 88H94V200H8Z" fill={`url(#${id}-plies)`} stroke="#965c31"/>
+										<g transform={bottom ? 'translate(0 288) scale(1 -1)' : undefined}>
+											<path d="M8 200H94V208H8Z" fill="#8d552e"/>
+											{top || bottom ? (
+												<g>
+													<path d="M8 80H61L88 64L78 78L91 74L79 84L92 88H8Z" fill="#e3a461" stroke="#9e5728" stroke-width="1.5"/>
+													<path d="M56 80L81 68L87 59M75 83L86 80" stroke="#b86c32" stroke-width="2" fill="none"/>
+													<path d="M47 65L62 56L55 65ZM79 49L86 37L87 44Z" fill="#da8b3f"/>
+												</g>
+											) : <path d="M8 80H94V88H8Z" fill="#8d552e"/>}
+										</g>
+									</g>
+								))}
+								<rect x="94" y="12" width="52" height="214" rx="3" fill={`url(#${id}-steel)`} stroke="#344b60" stroke-width="1.5"/>
+								<ellipse cx="120" cy="13" rx="26" ry="5" fill="#b6c5d6" stroke="#344b60"/>
+								{directions.map((direction, j) => {
+									const clip = split ? (j === 0 ? 'top' : 'bottom') : 'tip';
+									const y = split ? (j === 0 ? 99 : 188) : 144;
+									const distance = split ? 32 : 69;
+									return (
+										<g>
+											<g clip-path={`url(#${id}-${clip})`}>
+												<g transform={direction > 0 ? 'translate(240 0) scale(-1 1)' : undefined}>
+													{[61,103,145,187,229,271].map(h => (
+														<path d={`M94 ${h}c9 -21 43 -23 52 -46v19c-10 22 -42 24 -52 46Z`} fill="#3d536a" stroke="#657f98"/>
+													))}
+												</g>
+											</g>
+											<g transform={`translate(120 ${y}) scale(1 ${direction})`}>
+												<path d={`M0 -${distance}V${distance}m-11 -14l11 14 11 -14`} fill="none" stroke="#17345d" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+												<path d={`M0 -${distance}V${distance}m-11 -14l11 14 11 -14`} fill="none" stroke="#d9f6ff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+											</g>
+											{[-1,1].map(sign => (
+												<g transform={`translate(${120+sign*19} ${y}) scale(${sign} ${direction})`}>
+													{[0,1,2].map(n => (
+														<g class:list={['chip', {inward:split}]} style={`--phase:${n/3 + (sign < 0 ? .15 : 0)}`}>
+															<path d="M-4 -6Q6 -5 3 5L0 7Q2 0 -5 -2Z" fill="#ffcb64" stroke="#83471f" stroke-width="1.6"/>
+														</g>
+													))}
+												</g>
+											))}
+										</g>
+									);
+								})}
+							</svg>
+						</div>
+						<b>{flow}</b>
+						<dl>
+							{[[en ? 'Top' : 'Dessus', top], [en ? 'Bottom' : 'Dessous', bottom]].map(([face, risk]) => (
+								<div><dt>{face}</dt><dd class:list={{risk}}>{risk ? (en ? 'Possible tear-out' : 'Éclats possibles') : (en ? 'Usually clean' : 'Souvent net')}</dd></div>
+							))}
+						</dl>
+					</div>
+				);
+			})}
+		</div>
+	</chip-flow>
+</VisualFrame>
+
+<script>
+	class ChipFlow extends HTMLElement {
+		private dispose?: () => void;
+		connectedCallback() {
+			const events = new AbortController();
+			const { signal } = events;
+			const play = this.querySelector('button[data-play]')!;
+			const playLabel = play.textContent!;
+			let playing = false, visible = false;
+			const sync = () => {
+				this.toggleAttribute('data-moving', playing && visible && !document.hidden);
+				play.textContent = playing ? 'Pause' : playLabel;
+			};
+			play.addEventListener('click', () => {
+				playing = !playing;
+				sync();
+			}, { signal });
+			document.addEventListener('visibilitychange', sync, { signal });
+			const observer = new IntersectionObserver(entries => {
+				if (signal.aborted) return;
+				visible = entries[entries.length - 1].isIntersecting;
+				sync();
+			});
+			observer.observe(this.querySelector('.panels')!);
+			this.dispose = () => {
+				events.abort();
+				observer.disconnect();
+				this.removeAttribute('data-moving');
+			};
+			this.querySelector<HTMLElement>('.toolbar')!.hidden = false;
+			sync();
+		}
+		disconnectedCallback() { this.dispose?.(); }
+	}
+	if (!customElements.get('chip-flow')) customElements.define('chip-flow', ChipFlow);
+</script>
+
+<style>
+	chip-flow {
+		display:block; container-type:inline-size; --duration:1.8s;
+		border:1px solid var(--diagram-frame); border-radius:.75rem; overflow:hidden;
+		background:var(--sl-color-bg); color:var(--sl-color-white); line-height:1.45;
+		font-size:var(--sl-text-sm); break-inside:avoid;
+	}
+	.toolbar { display:flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:.5rem; padding:.75rem; }
+	.toolbar[hidden] { display:none; }
+	.toolbar [data-play] { min-width:10rem; }
+	.panels { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; background:var(--diagram-frame); border-block:1px solid var(--diagram-frame); }
+	.panel { background:var(--pele-bg); padding:.85rem .6rem; text-align:center; }
+	.pair {
+		display:grid; grid-template-columns:minmax(0,72fr) minmax(0,240fr); aspect-ratio:312/272;
+		width:100%; max-width:calc(var(--scene-height, 18rem) * 312 / 272);
+		margin:.65rem auto; align-items:stretch;
+	}
+	.photo { position:relative; overflow:hidden; border-radius:.45rem; background:white; }
+	.photo :global(img) {
+		position:absolute; left:50%; top:0; width:auto; height:100%; max-width:none;
+		transform:translateX(var(--center));
+	}
+	strong, span, b { display:block; }
+	strong { font-size:1.05rem; }
+	span, dt { color:var(--sl-color-text); }
+	svg { display:block; width:100%; height:100%; }
+	b { color:var(--sl-color-text-accent); }
+	dl { margin:.65rem 0 0; font-size:.825rem; }
+	dl div { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0 .35rem; padding:.3rem 0; border-top:1px solid var(--diagram-frame); }
+	dd { margin:0; font-weight:600; }
+	.risk { color:var(--sl-color-orange-high); }
+	.chip { animation:travel var(--duration) linear infinite paused; animation-delay:calc(-1 * var(--duration) * var(--phase)); }
+	.chip.inward { animation-name:compress; }
+	chip-flow[data-moving] .chip { animation-play-state:running; }
+	@keyframes travel {
+		0% { transform:translate(0,-62px); opacity:0; }
+		15%, 80% { opacity:1; }
+		72% { transform:translate(0,68px); }
+		100% { transform:translate(45px,115px) rotate(150deg); opacity:0; }
+	}
+	@keyframes compress {
+		0% { transform:translate(0,-38px); opacity:0; }
+		15%, 78% { opacity:1; }
+		100% { transform:translate(-4px,42px) rotate(110deg); opacity:0; }
+	}
+	@container (max-width: 40rem) {
+		.panels { grid-template-columns:1fr; }
+		.panel { padding:1rem; }
+	}
+	@container (min-width: 28rem) and (max-width: 40rem) {
+		.panel { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); align-content:center; align-items:center; text-align:left; gap:.25rem 1rem; }
+		.pair { grid-column:1; grid-row:1 / 5; margin:0; }
+		strong,span,b,dl { grid-column:2; }
+		dl { margin:0; }
+	}
+	@media print { .toolbar, .chip { display:none; } }
+</style>
