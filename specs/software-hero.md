@@ -15,6 +15,8 @@ instead of a laptop icon, so it looks as visual as the machine cards (fr + en).
   of app icons with `sharp` (already a dependency). LaserWeb is left out: its "LW" tile is ours.
 - `src/assets/img/accueil/logiciels.webp` (new): its output, 1600 x 800.
 - `fr/index.mdx`, `en/index.mdx`: the card uses `image` + `alt` instead of `icon="laptop"`.
+- `src/components/MachineCard.astro`: `sizes` / `widths` match the card's real width (up to 33rem, it
+  said 22rem), so browsers stop stretching a 400 px file: sharper pictures on every card.
 - `credits-photos.md` (fr + en), `AGENTS.md`, `TESTING.md`: one line each.
 - `scripts/check-site.mjs`: the built homepages have the picture.
 
