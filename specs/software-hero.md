@@ -1,6 +1,6 @@
 # Homepage: a wall of logos on the software card
 
-Status: building
+Status: ready to merge
 Size: small
 Database change: no
 New settings (.env keys): none
@@ -25,6 +25,6 @@ instead of a laptop icon, so it looks as visual as the machine cards (fr + en).
 2. Click the card: the software page opens.
 
 ## Acceptance checks
-- [ ] The card shows the logo wall, fr + en, computer and phone
-- [ ] All 18 logos are visible in the computer crop (3:1)
-- [ ] `scripts/test.sh` passes
+- [x] The card shows the logo wall, fr + en, computer and phone (screenshots; check-site.mjs)
+- [x] All 18 logos are visible in the computer crop, 3:1 (screenshot accueil-fr-desktop)
+- [x] `scripts/test.sh` passes (kit test: All checks passed)
