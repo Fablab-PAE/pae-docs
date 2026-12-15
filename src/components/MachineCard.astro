@@ -50,7 +50,7 @@ const LEVELS = { beginner: en ? 'Beginner' : 'Débutant', advanced: en ? 'Advanc
 	<div class="picture" style={pictureStyle} data-zoom="off">
 		{
 			image ? (
-				<Image src={image} alt={alt} widths={[400, 800]} sizes="(min-width: 50rem) 22rem, 100vw" />
+				<Image src={image} alt={alt} widths={[400, 800, 1200]} sizes="(min-width: 72rem) 33rem, (min-width: 50rem) 47vw, 100vw" />
 			) : (
 				<Icon name={icon} size="3.5rem" />
 			)
