@@ -4,7 +4,7 @@
  *
  * Used in src/content/docs/{fr,en}/index.mdx, inside Starlight's CardGrid. The whole card is
  * clickable. Without `image`, the top shows a Starlight icon (`icon`) instead, e.g. for a
- * machine that has no photo yet. `external` opens the link in a new tab. `background` and
+ * machine that has no photo yet, or our own shopping basket (`icon="basket"`, not in Starlight). `external` opens the link in a new tab. `background` and
  * `iconColor` (CSS colors) change the top area's color and the icon's color, e.g. for the shop.
  * `level` ('beginner' or 'advanced') shows a level badge after the description, in the style
  * of Flowbite's pill badges (green "Débutant" / orange "Avancé", in the page's language).
@@ -20,7 +20,7 @@ interface Props {
 	href: string;
 	image?: ImageMetadata;
 	alt?: string;
-	icon?: StarlightIcon;
+	icon?: StarlightIcon | 'basket';
 	external?: boolean;
 	background?: string;
 	iconColor?: string;
@@ -51,6 +51,12 @@ const LEVELS = { beginner: en ? 'Beginner' : 'Débutant', advanced: en ? 'Advanc
 		{
 			image ? (
 				<Image src={image} alt={alt} widths={[400, 800, 1200]} sizes="(min-width: 72rem) 33rem, (min-width: 50rem) 47vw, 100vw" />
+			) : icon === 'basket' ? (
+				<svg class="basket" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+					<path d="m7.2 9.5 3.6-6M16.8 9.5l-3.6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+					<rect x="1.75" y="8.5" width="20.5" height="3.2" rx="1.6" />
+					<path fill-rule="evenodd" d="M3.6 13h16.8l-1.5 6.9a2 2 0 0 1-2 1.6H7.1a2 2 0 0 1-2-1.6zM8 14.6a.8.8 0 0 0-.8.8v3.4a.8.8 0 0 0 1.6 0v-3.4a.8.8 0 0 0-.8-.8m4 0a.8.8 0 0 0-.8.8v3.4a.8.8 0 0 0 1.6 0v-3.4a.8.8 0 0 0-.8-.8m4 0a.8.8 0 0 0-.8.8v3.4a.8.8 0 0 0 1.6 0v-3.4a.8.8 0 0 0-.8-.8" />
+				</svg>
 			) : (
 				<Icon name={icon} size="3.5rem" />
 			)
@@ -115,6 +121,10 @@ const LEVELS = { beginner: en ? 'Beginner' : 'Débutant', advanced: en ? 'Advanc
 	:global([data-theme='dark']) .level-advanced {
 		--level-bg: #7c2d12;
 		--level-text: #fdba74;
+	}
+	.basket {
+		width: 3.5rem;
+		height: 3.5rem;
 	}
 	.picture img {
 		width: 100%;
