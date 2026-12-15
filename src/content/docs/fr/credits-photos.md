@@ -13,6 +13,7 @@ Les photos et illustrations de ce site, page par page, avec leur source et leur 
 | Plotter Graphtec CE6000-60 | © <a href="https://wiki.acemakerspace.org/amt445/" target="_blank" rel="noopener noreferrer">Ace Makerspace</a> | Tous droits réservés |
 | Imprimante 3D Prusa MK4 | <a href="https://commons.wikimedia.org/wiki/File:Prusa_MK4.jpg" target="_blank" rel="noopener noreferrer">Majkluss, Wikimedia Commons</a> (recadrée) | <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> |
 | Graveur laser, robot MILA, logo RoboTic | Atelier RoboTic | - |
+| Mosaïque de la carte « Logiciels et ressources » | Réalisée par l'atelier avec les logos de la page Logiciels (voir plus bas) | Marques et logos de leurs propriétaires |
 
 ## Impression 3D
 

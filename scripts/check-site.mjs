@@ -152,6 +152,10 @@ function checkLinks(dist) {
         problems.push(`${relative(dist, exported)}: component code leaked into Markdown`);
       }
     }
+    // Homepage: the software card shows its wall of logos (scripts/software-hero.mjs), not an icon
+    if (LANGS.some((l) => relative(dist, file) === join(l, 'index.html')) && !/<img [^>]*src="[^"]*\/logiciels\.[^"]+"/.test(html)) {
+      problems.push(`${relative(dist, file)}: the software card has no logo picture`);
+    }
     // Software page: every software / website name in the tables starts with its logo inside the
     // link (20), the "Pour bien commencer" table has 14 small logos, and logos never open the zoom
     if (LANGS.some((l) => relative(dist, file) === join(l, 'ressources', 'logiciels', 'index.html'))) {

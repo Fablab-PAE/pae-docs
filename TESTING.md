@@ -31,7 +31,8 @@ and fails on any error).
 1. In the side menu, under **Ressources**, open **Logiciels et ressources** *(auto: opens without
    errors, fr and en, computer and phone)*: "Pour bien commencer" first, then the tables by task.
 2. A software link (e.g. Kiri:Moto) opens its site in a new tab.
-3. On the homepage, the **Logiciels et ressources** card opens the same page.
+3. On the homepage, the **Logiciels et ressources** card shows a wall of software logos and opens
+   the same page.
 
 ## On a phone
 1. Open the homepage and a guide on the phone: the menu opens, nothing sticks out at the side
