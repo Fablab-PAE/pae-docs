@@ -2,6 +2,8 @@
 title: 3D Printing
 description: User guide for the FabLab's Original Prusa MK4 3D printer, with the PrusaSlicer software.
 ---
+import FilamentPrint from '../../../../components/visualizations/FilamentPrint.astro';
+import PartOrientation from '../../../../components/visualizations/PartOrientation.astro';
 
 This guide takes you step by step through the use of the **Original Prusa MK4** 3D printer. It makes plastic objects by **laying down a strand of melted plastic (the filament), layer by layer**, from a 3D model. It is used to create prototypes, spare parts, cases, holders or decorative objects.
 
@@ -130,6 +132,20 @@ This guide explains how to print an existing model, but it **does not cover crea
 :::caution
 Always check the preview before exporting: it is the best way to avoid a failed print.
 :::
+
+### From filament to object
+
+The drive wheel pushes the filament through the extruder towards the nozzle, where it melts. The nozzle then lays down beads of plastic. The **G-code** instructions below describe the machine’s movements.
+
+<FilamentPrint />
+
+The 3D view shows the path relative to the bed. Layer thickness is exaggerated for clarity.
+
+### Orientation and supports
+
+Depending on how the part sits on the print bed, some sections may overhang the layers below. These sections may need **supports** during printing.
+
+<PartOrientation />
 
 ## 3. Preparing the printer
 

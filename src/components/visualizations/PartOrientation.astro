@@ -1,0 +1,58 @@
+---
+import VisualFrame from './VisualFrame.astro';
+import Model from './Model.astro';
+import './workshop.css';
+import {supportScene} from '../../scripts/visualizations/supports';
+const en=Astro.locals.starlightRoute.locale==='en';
+const title=en?'2 · Orientation and supports':'2 · Orientation et supports';
+const poses=[
+	{
+		id:'upright', label:en?'Upright':'Debout',
+		note:en?'The horizontal arm overhangs the bed. Temporary supports carry it during printing.':
+			'Le bras horizontal est en surplomb. Des supports temporaires le soutiennent pendant l’impression.'
+	},
+	{
+		id:'flipped', label:en?'Upside down':'Retournée',
+		note:en?'The long arm rests on the bed. The upright wall prints without supports.':
+			'Le grand bras repose sur le plateau. La paroi verticale s’imprime sans support.'
+	},
+	{
+		id:'side', label:en?'On its side':'Sur le côté',
+		note:en?'Both arms lie flat on the bed. No supports are needed.':
+			'Les deux bras reposent à plat sur le plateau. Aucun support n’est nécessaire.'
+	}
+];
+---
+<VisualFrame title={title}>
+	<part-orientation class="workshop" lang={en?'en':'fr'} role="group" aria-label={title}>
+		<div class="tools" role="group" aria-label={en?'Part orientation':'Orientation de la pièce'}>
+			{poses.map(({id,label,note})=>
+				<button type="button" data-pose={id} data-note={note} aria-pressed={id==='upright'?'true':'false'}>{label}</button>
+			)}
+		</div>
+		<Model faces={supportScene('upright')} label={poses[0].note}/>
+		<div class="key">
+			<span><i style="background:#429cef"></i>{en?'Part':'Pièce'}</span>
+			<span data-key><i style="background:#f89438"></i>Supports</span>
+		</div>
+		<div role="status" class="result">{poses[0].note}</div>
+	</part-orientation>
+</VisualFrame>
+<script>
+	import {lesson,pressed} from '../../scripts/visualizations/workshop';
+	import {paint} from '../../scripts/visualizations/scene';
+	import {supportScene,type Pose} from '../../scripts/visualizations/supports';
+	lesson('part-orientation',(root,signal)=>{
+		const model=root.querySelector('svg')!;
+		const poses=root.querySelectorAll<HTMLButtonElement>('[data-pose]');
+		for(const button of poses) button.addEventListener('click',()=>{
+			const pose=button.dataset.pose as Pose;
+			const note=button.dataset.note!;
+			for (const b of poses) pressed(b,b===button);
+			root.querySelector<HTMLElement>('[data-key]')!.hidden=pose!=='upright';
+			root.querySelector('[role=status]')!.textContent=note;
+			model.setAttribute('aria-label',note);
+			paint(model,supportScene(pose));
+		},{signal});
+	});
+</script>

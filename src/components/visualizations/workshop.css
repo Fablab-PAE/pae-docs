@@ -1,0 +1,32 @@
+/* Each lesson keeps its own diagram and controls inside the CNC frame. */
+.workshop {
+	display:grid; gap:.85rem; padding:1rem; container-type:inline-size;
+	background:var(--sl-color-bg); color:var(--sl-color-white); line-height:1.45;
+	border:1px solid var(--diagram-frame); border-radius:.75rem; break-inside:avoid;
+	font-size:var(--sl-text-sm); font-variant-numeric:tabular-nums;
+}
+.workshop [hidden], .workshop:not([data-ready]) .tools { display:none; }
+.workshop :is(.tools,.pair,.key) { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; }
+.workshop .pair { gap:1rem; }
+.workshop .pair > div { flex:1 1 0; min-width:0; text-align:center; }
+.workshop .pair > .wide { flex:1.22; }
+.workshop .pair svg,.workshop .model { width:100%; height:auto; display:block; max-height:var(--scene-height,21rem); margin:auto; }
+.workshop .pair b { display:block; font-weight:600; margin-top:.4rem; }
+.workshop .tools label { display:flex; gap:.5rem; align-items:center; flex:1 1 12rem; flex-wrap:wrap; }
+.workshop .tools input[type=range] { accent-color:var(--sl-color-text-accent); min-width:5rem; width:8rem; flex:1; height:2rem; margin:0; }
+.workshop .key { color:var(--sl-color-text); justify-content:center; column-gap:1rem; }
+.workshop .key i { display:inline-block; width:.8em; height:.8em; margin-right:.35em; border-radius:2px; }
+.workshop .result { padding:.65rem .85rem; border-radius:.5rem; background:var(--sl-color-bg-nav); color:var(--sl-color-white); }
+.workshop svg { overflow:visible; }
+visual-frame[data-expanded] > .workshop { padding:clamp(1rem,3vw,3rem); gap:1.25rem; --scene-height: min(55dvh,50rem); }
+@container (max-width: 29rem) {
+	.workshop .pair { flex-direction:column; gap:.75rem; }
+	.workshop .pair > div { width:100%; flex:auto; }
+	.workshop .pair svg { max-height:12.75rem; }
+	.workshop .pair > .wide svg { max-height:15rem; }
+	.workshop .tools label { flex-basis:100%; }
+}
+@media print {
+	.workshop .tools { display:none; }
+	.workshop { print-color-adjust:exact; }
+}

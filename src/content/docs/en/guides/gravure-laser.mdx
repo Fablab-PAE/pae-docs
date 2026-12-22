@@ -2,6 +2,7 @@
 title: Laser Engraver
 description: User guide for the FabLab laser engraving machine.
 ---
+import LaserPasses from '../../../../components/visualizations/LaserPasses.astro';
 
 This guide takes you step by step through the use of the laser engraver. It is mainly used for engraving materials by using a focused laser beam that creates surface markings depending on power and speed settings.
 
@@ -138,6 +139,14 @@ The laser engraver has **multiple control switches located on different parts of
         ![Illustration](../../../../assets/img/laser/laser_16_2.png)
         2. On the workspace, uncheck **Show Gcode** and **Show Documents**. Keep only **Show Laser** checked to allow you to preview the laser engraving job.
         ![Illustration](../../../../assets/img/laser/laser_15.png)
+
+### Engraving and laser passes
+
+Compare the scanning pattern of **Laser Fill Path** for laser engraving with the outline traced by **Laser Cut Outside** for laser cutting. The number of passes depends on the material and its thickness.
+
+<LaserPasses />
+
+The passes and depths are illustrative. Laser focus also affects the result.
 
 ## 3. Material preparation
 

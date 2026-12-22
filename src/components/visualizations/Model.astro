@@ -1,0 +1,10 @@
+---
+import type { Face } from '../../scripts/visualizations/scene';
+interface Props { faces: Face[]; label: string }
+const {faces,label}=Astro.props;
+---
+<svg data-enlarge class="model" viewBox="0 0 200 126" role="img" aria-label={label}>
+	<g data-faces stroke-width=".36" stroke-linejoin="round">
+		{faces.map(({d,fill,stroke})=><path {d} {fill} {stroke}/>)}
+	</g>
+</svg>

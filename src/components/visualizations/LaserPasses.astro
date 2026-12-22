@@ -1,0 +1,144 @@
+---
+import VisualFrame from './VisualFrame.astro';
+import './workshop.css';
+import { scan } from '../../scripts/visualizations/laser';
+const en = Astro.locals.starlightRoute.locale === 'en';
+const title = en ? 'Example of engraving and cutting plywood' : 'Exemple de gravure et découpe sur du contreplaqué';
+const uid = 'ply-' + crypto.randomUUID();
+const play = en?'Simulate':'Simuler';
+---
+<VisualFrame title={title}>
+	<laser-passes class="workshop" lang={en?'en':'fr'} role="group" aria-label={title}>
+		<div class="tools">
+			<button type="button" aria-pressed="true">{en?'Engraving operation':'Opération de gravure'}</button>
+			<button type="button" aria-pressed="false">{en?'Cutting operation':'Opération de découpe'}</button>
+		</div>
+		<div class="pair">
+			<div>
+				<svg data-enlarge viewBox="0 0 260 184" role="img" aria-label={en?'Parallel lines fill the disk.':'Des lignes parallèles remplissent le disque.'}>
+					<defs>
+						<pattern id={uid} width="240" height="47" patternUnits="userSpaceOnUse">
+							<rect width="240" height="47" fill="#f2cd91"/>
+							<path d="M0 6Q30 3 74 9T158 8T240 6M0 22Q50 29 87 19T166 26T240 22M0 42Q30 36 80 41T165 44T240 42M70 33Q91 21 128 33Q99 40 70 33Z" fill="none" stroke="#d5a367"/>
+						</pattern>
+					</defs>
+					<path d="M15 9H245V170H15Z" stroke="#ab7548" fill={'url(#'+uid+')'}/>
+					<path d="M15 170H245V175H15Z" stroke="#956133" fill="#c48b56"/>
+					<g transform="translate(130 90)">
+						<circle data-contour display="none" r="64" fill="none" stroke="#513122" stroke-width="4" pathLength="1"/>
+						<g data-rows stroke="#794128" stroke-width="5">
+							{scan.map(({x,y}) => <line x1={x} x2={-x} y1={y} y2={y}/>)}
+						</g>
+						<path d="M-124 0H124" stroke="#295885" stroke-width="1.5" stroke-dasharray="6 5"/>
+						<g data-spot display="none">
+							<circle r="8" fill="#b62210" opacity=".5"/>
+							<circle r="4.5" stroke="#d5300e" stroke-width="2" fill="#fff5b1"/>
+						</g>
+					</g>
+				</svg>
+				<b>{en?'Top view (':'Vue de dessus (Fonction '}<span data-function>Laser Fill Path</span>{en?' function)':')'}</b>
+			</div>
+			<div>
+				<svg data-enlarge viewBox="0 0 260 184" role="img" aria-label={en?'A shallow groove in the top veneer.':'Une rainure peu profonde dans le placage supérieur.'}>
+					<defs>
+						<pattern id={uid+'c'} x="0" y="54" width="62" height="40" patternUnits="userSpaceOnUse">
+							<rect width="62" height="40" fill="#f5ce92"/>
+							<path d="M0 7Q28 2 62 7M0 14Q38 19 62 14" fill="none" stroke="#d69d60"/>
+							<rect y="20" width="62" height="20" fill="#d79657"/>
+							<path d="M0 20H62M0 40H62M2 34l5-8m5 8l5-8m5 8l5-8m5 8l5-8m5 8l5-8m5 8l5-8" stroke="#a86d3f" fill="none"/>
+						</pattern>
+					</defs>
+					<path d="M15 54H245V154H15Z" stroke="#ab7548" fill={'url(#'+uid+'c)'}/>
+					<path data-void d="M66 53V62H194V53" fill="var(--sl-color-bg)"/>
+					<path data-char d="M66 53V62H194V53" fill="none" stroke="#63331f" stroke-width="2.5"/>
+					<path d="M6 37H254" stroke="#5289bf" stroke-dasharray="6 5" stroke-width="1.5"/>
+					<path data-bridge display="none" d="M188 160V166H200V160" fill="none" stroke="currentColor" stroke-width="2"/>
+				</svg>
+				<b>{en?'Cross-section':'Vue en coupe'}</b>
+			</div>
+		</div>
+		<div class="tools">
+			<button data-play={play} type="button">{play}</button>
+			<button data-reset type="button">{en?'Reset':'Réinitialiser'}</button>
+			<label><span data-pass>{en?'Pass':'Passe'}</span><input type="range" min="0" max="100" value="100"/></label>
+		</div>
+	</laser-passes>
+</VisualFrame>
+<script>
+	import {lesson, pressed, playback, show} from '../../scripts/visualizations/workshop';
+	import {laserState, scan, slot} from '../../scripts/visualizations/laser';
+	lesson('laser-passes',(root,signal,en)=>{
+		const [engrave,cut] = root.querySelectorAll('button');
+		const range = root.querySelector('input')!;
+		const [plan,section] = root.querySelectorAll('svg');
+		const rows = root.querySelectorAll('line');
+		const spot = root.querySelector('[data-spot]')!;
+		const contour = root.querySelector('[data-contour]')!;
+		let fill=true, progress=1, preview=true;
+		function draw() {
+			const max = fill?1:3;
+			const {turns,t,x,y,row,left,right} = laserState(fill,progress);
+			show(spot,progress>0 && progress<max);
+			spot.setAttribute('transform','translate('+x+' '+y+')');
+			show(contour,!fill && turns>0);
+			contour.setAttribute('stroke-dasharray',Math.min(1,turns)+' 1');
+			show(root.querySelector('[data-rows]')!,fill);
+			if (fill) rows.forEach((line,i)=>{
+				show(line,i<=row && t>0);
+				line.setAttribute('x2',String(row===i?x:-scan[i].x));
+			});
+			// The central scan runs left to right on row 8.
+			const groove = row<8 || !turns ? '' : 'M66 53V62H'+(row===8?130+x:194)+'V53';
+			for (const edge of [false,true]) {
+				const path = root.querySelector(edge?'[data-char]':'[data-void]')!;
+				path.setAttribute('d',fill?groove:slot(66,left,edge)+slot(194,right,edge));
+			}
+			show(root.querySelector('[data-bridge]')!,!fill && left>100 && right<100);
+			range.max=String(max*100);
+			range.value=String(Math.round(progress*100));
+			const step = (en?'Pass ':'Passe ')+Math.max(1,Math.ceil(turns))+' / '+max;
+			const label = root.querySelector('[data-pass]')!;
+			if (label.textContent!==step) label.textContent=step;
+			range.setAttribute('aria-valuetext',step+' · '+Math.round(100*progress/max)+' %');
+			const fn = fill?'Laser Fill Path':'Laser Cut Outside';
+			const name = root.querySelector('[data-function]')!;
+			if (name.textContent!==fn) name.textContent=fn;
+			plan.setAttribute('aria-label',fn+' · '+step);
+			const sectionLabel = !turns ? (en?'Unmarked plywood.':'Contreplaqué intact.') :
+				fill ? (row<8 ? (en?'The laser has yet to reach the centre.':'Le laser n’a pas encore atteint le centre.') :
+					(en?'A shallow groove in the top veneer.':'Une rainure peu profonde dans le placage supérieur.')) :
+				right>100 ? (en?'The cut goes through both sides.':'La coupe traverse les deux côtés.') :
+				left>100 ? (en?'The right side is still attached.':'Le côté droit est encore attaché.') :
+				(en?'The cut is partial.':'La découpe est partielle.');
+			section.setAttribute('aria-label',sectionLabel);
+		}
+		const stop=playback(root,signal,dt=>{
+			progress=Math.min(fill?1:3,progress+dt/(fill?6:4));
+			draw();
+			return progress<(fill?1:3);
+		});
+		const play=root.querySelector('[data-play]')!;
+		play.addEventListener('click',()=>{
+			if(preview || progress>=(fill?1:3)){progress=0;draw();}
+			preview=false;
+		},{signal,capture:true});
+		function mode(engraving:boolean) {
+			stop();
+			fill=engraving;
+			progress=fill?1:1.9;
+			preview=true;
+			pressed(engrave,fill);
+			pressed(cut,!fill);
+			draw();
+		}
+		engrave.addEventListener('click',()=>mode(true),{signal});
+		cut.addEventListener('click',()=>mode(false),{signal});
+		range.addEventListener('input',()=>{stop();preview=false;progress=range.valueAsNumber/100;draw();},{signal});
+		root.querySelector('[data-reset]')!.addEventListener('click',()=>{mode(fill);progress=0;draw();},{signal});
+		mode(true);
+	});
+</script>
+
+<style>
+	[data-function] { color:var(--sl-color-text-accent); }
+</style>

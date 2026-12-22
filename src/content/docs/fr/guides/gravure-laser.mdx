@@ -2,6 +2,7 @@
 title: Gravure Laser
 description: Guide d'utilisation de la machine de gravure laser du FabLab.
 ---
+import LaserPasses from '../../../../components/visualizations/LaserPasses.astro';
 
 Ce guide vous accompagne pas à pas dans l'utilisation de la machine de gravure laser. Elle est principalement utilisée pour graver des matériaux à l'aide d'un faisceau laser focalisé qui crée des marques de surface en fonction des réglages de puissance et de vitesse de la machine.
 
@@ -138,6 +139,14 @@ Le graveur laser est équipé de **multiples interrupteurs de commande situés s
         ![Illustration](../../../../assets/img/laser/laser_16_2.png)
         2. Dans l'espace de travail, décochez **Show Gcode** et **Show Documents**. Seule la case **Show Laser** devrait être cochée pour vous permettre de prévisualiser le travail de gravure laser.
         ![Illustration](../../../../assets/img/laser/laser_15.png)
+
+### Gravure et passes laser
+
+Comparez le balayage de **Laser Fill Path** pour une gravure laser au contour de **Laser Cut Outside** pour une découpe laser. Le nombre de passes dépend du matériau et de son épaisseur.
+
+<LaserPasses />
+
+Les passes et les profondeurs sont données à titre indicatif. La mise au point du laser influence aussi le résultat.
 
 ## 3. Préparation du matériel
 

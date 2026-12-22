@@ -2,6 +2,8 @@
 title: Impression 3D
 description: Guide d'utilisation de l'imprimante 3D Original Prusa MK4 du FabLab, avec le logiciel PrusaSlicer.
 ---
+import FilamentPrint from '../../../../components/visualizations/FilamentPrint.astro';
+import PartOrientation from '../../../../components/visualizations/PartOrientation.astro';
 
 Ce guide vous accompagne pas à pas dans l'utilisation de l'imprimante 3D **Original Prusa MK4**. Elle fabrique des objets en plastique en **déposant un fil de plastique fondu (le filament), couche par couche**, à partir d'un modèle 3D. Elle sert à créer des prototypes, des pièces de rechange, des boîtiers, des supports ou des objets décoratifs.
 
@@ -130,6 +132,20 @@ Ce guide explique comment imprimer un modèle existant, mais il **ne couvre pas 
 :::caution
 Vérifiez toujours l'aperçu avant d'exporter : c'est le meilleur moyen d'éviter une impression ratée.
 :::
+
+### Du filament à l’objet
+
+La roue pousse le filament dans l’extrudeur vers la zone de la buse où il fond. La buse dépose ensuite le plastique en cordons. Le déplacement de la machine est détaillé dans des instructions **G-code** (voir ci-dessous).
+
+<FilamentPrint />
+
+La vue 3D montre la trajectoire par rapport au plateau. Les couches sont épaissies pour les rendre visibles.
+
+### Orientation et supports
+
+Selon la position de la pièce sur le plateau, certaines parties peuvent se retrouver en surplomb. Des **supports** sont alors nécessaires pour les imprimer.
+
+<PartOrientation />
 
 ## 3. Préparation de l'imprimante
 
