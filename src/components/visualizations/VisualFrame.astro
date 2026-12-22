@@ -37,7 +37,37 @@ const en = Astro.locals.starlightRoute.locale === 'en';
 			root.replaceChildren(slot, dialog);
 			const events = new AbortController();
 			const { signal } = events;
+			// Full screen never scrolls: the picture takes the height that the text and the controls leave.
+			// Only when a small picture is still too much, everything gets a little smaller.
+			const content = this.lastElementChild as HTMLElement;
+			const tooTall = () => dialog.scrollHeight > dialog.clientHeight;
+			const largest = (low: number, high: number, set: (value: number) => void) => {
+				for (let i = 0; i < 10; i++) {
+					const middle = (low + high) / 2;
+					set(middle);
+					if (tooTall()) high = middle;
+					else low = middle;
+				}
+				set(low);
+			};
+			const fit = () => {
+				if (!dialog.open) return;
+				const height = (value: number) => content.style.setProperty('--scene-height', value + 'px');
+				const full = dialog.clientHeight;
+				content.style.removeProperty('zoom');
+				height(full);
+				if (!tooTall()) return;
+				height(full / 4);
+				if (tooTall()) largest(.5, 1, (value) => content.style.setProperty('zoom', String(value)));
+				else largest(full / 4, full, height);
+			};
+			// A longer text or an opened detail: fit again, but never grow while it is being used
+			const watch = new ResizeObserver(() => { if (dialog.open && tooTall()) fit(); });
+			window.addEventListener('resize', fit, { signal });
 			const restore = () => {
+				watch.disconnect();
+				content.style.removeProperty('--scene-height');
+				content.style.removeProperty('zoom');
 				root.prepend(slot);
 				this.removeAttribute('data-expanded');
 				this.style.removeProperty('height');
@@ -52,6 +82,8 @@ const en = Astro.locals.starlightRoute.locale === 'en';
 				label.textContent = this.lang === 'en' ? 'Close' : 'Fermer';
 				dialog.append(slot);
 				dialog.showModal();
+				fit();
+				watch.observe(content);
 				dialog.scrollTop = 0;
 				toggle.focus({ preventScroll: true });
 			};
@@ -94,6 +126,10 @@ const en = Astro.locals.starlightRoute.locale === 'en';
 	visual-frame[data-expanded] > :is(bit-cut,chip-flow,.workshop) {
 		margin:0 auto; width:min(100%, 96rem); border:0; border-radius:0;
 		--scene-height:clamp(21rem, 63dvh, 75rem);
+	}
+	/* A low window: less space around, more for the picture */
+	@media (max-height: 56rem) {
+		html visual-frame[data-expanded] > :is(.workshop, bit-cut) { padding-block:.75rem; gap:.75rem; }
 	}
 	@media print { visual-frame .frame-bar button { display:none; } }
 </style>

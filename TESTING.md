@@ -37,3 +37,4 @@ and fails on any error).
 ## On a phone
 1. Open the homepage and a guide on the phone: the menu opens, nothing sticks out at the side
    *(auto: no page wider than the phone)*.
+- [ ] Illustrations, full screen (3D printing, laser, CNC): everything fits in the window without scrolling, also in a small window and after another choice.
