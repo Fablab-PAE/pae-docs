@@ -22,16 +22,18 @@ export function show(node: Element, visible: boolean) {
 }
 
 /** Elapsed seconds only. Resuming never catches up on time outside the viewport.
- * Both simulations require an explicit Play, even without reduced motion. */
+ * All simulations require an explicit Play, even without reduced motion. */
 export function playback(root: HTMLElement, signal: AbortSignal, advance: (dt: number) => boolean) {
 	const play = root.querySelector<HTMLButtonElement>('[data-play]')!;
 	const label = play.dataset.play!;
+	const resume = root.lang === 'en' ? 'Resume' : 'Reprendre';
+	let paused = false;
 	let playing = false, visible = false, frame = 0, last: number | undefined;
 	function tick(now: number) {
 		frame = 0;
 		const dt = last === undefined ? 0 : (now - last) / 1000;
 		last = now;
-		if (!advance(dt)) set(false);
+		if (!advance(dt)) { paused=false; set(false); }
 		else sync();
 	}
 	function sync() {
@@ -45,7 +47,7 @@ export function playback(root: HTMLElement, signal: AbortSignal, advance: (dt: n
 	}
 	function set(on: boolean) {
 		playing = on;
-		play.textContent = playing ? 'Pause' : label;
+		play.textContent = playing ? 'Pause' : paused ? resume : label;
 		sync();
 	}
 	const observer = new IntersectionObserver(entries => {
@@ -54,8 +56,8 @@ export function playback(root: HTMLElement, signal: AbortSignal, advance: (dt: n
 	});
 	observer.observe(root);
 	document.addEventListener('visibilitychange', sync, {signal});
-	play.addEventListener('click', () => set(!playing), {signal});
+	play.addEventListener('click', () => { paused=playing; set(!playing); }, {signal});
 	signal.addEventListener('abort', () => { observer.disconnect(); sync(); });
 	set(false);
-	return () => set(false);
+	return (canResume=false) => { paused=canResume; set(false); };
 }

@@ -37,6 +37,19 @@ const en = Astro.locals.starlightRoute.locale === 'en';
 			root.replaceChildren(slot, dialog);
 			const events = new AbortController();
 			const { signal } = events;
+			this.addEventListener('click', event => {
+				const control = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-nudge]') : null;
+				const range = control?.closest('.scrub')?.querySelector('input');
+				if (!range || !control) return;
+				const delta = Number(control.dataset.nudge);
+				range.valueAsNumber = Math.max(Number(range.min), Math.min(Number(range.max), range.valueAsNumber + delta));
+				range.dispatchEvent(new Event('input', { bubbles:true }));
+			}, {signal});
+			const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+			motion.addEventListener('change', () => {
+				const play = this.querySelector<HTMLButtonElement>('[data-play]');
+				if (motion.matches && play?.textContent === 'Pause') play.click();
+			}, {signal});
 			const restore = () => {
 				root.prepend(slot);
 				this.removeAttribute('data-expanded');
