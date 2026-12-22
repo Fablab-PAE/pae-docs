@@ -1,0 +1,156 @@
+---
+import VisualFrame from './VisualFrame.astro';
+import Model from './Model.astro';
+import './workshop.css';
+import {moves,parameters,previewProgress,printScene,printState,layers} from '../../scripts/visualizations/filament';
+const en=Astro.locals.starlightRoute.locale==='en';
+const title=en?'1 · From filament to object':'1 · Du filament à l’objet';
+const play=en?'Simulate':'Simuler';
+const uid='hot-'+crypto.randomUUID();
+const initial=printState(previewProgress);
+const points=[
+	{ x:63, y:14, label:'Filament', note:en?'Solid plastic':'Plastique solide' },
+	{ x:83, y:56, label:en?'Drive wheel':'Roue motrice', note:en?'Feeds filament':'Pousse le fil' },
+	{ x:92, y:109, label:en?'Heater block':'Bloc chauffant', note:en?'Melts plastic':'Fait fondre le fil' },
+	{ x:74, y:151, label:en?'Nozzle':'Buse', note:en?'Lays a bead':'Dépose un cordon' },
+];
+---
+<VisualFrame title={title}>
+	<filament-print class="workshop" lang={en?'en':'fr'} role="group" aria-label={title}>
+		<div class="pair">
+			<div>
+				<svg data-enlarge viewBox="0 -6 248 201" role="img" aria-label={points.map(p=>p.label+' — '+p.note).join('. ')}>
+					<defs>
+						<linearGradient id={uid} x1="0" y1="0" x2="0" y2="1">
+							<stop stop-color="#259ce7"/><stop offset=".65" stop-color="#fff1a4"/><stop offset="1" stop-color="#ef681b"/>
+						</linearGradient>
+					</defs>
+					<g stroke="#405771" stroke-width="1.5" fill="#c8d7e6">
+						<circle cx="41" cy="56" r="16"/>
+						<circle cx="41" cy="56" r="6" fill="#f1f6fa"/>
+						<g data-wheel>
+							<circle cx="88" cy="56" r="19" fill="#7893ae" stroke-width="4" stroke-dasharray="5 3"/>
+							<path d="M88 40V72M72 56H104" stroke="#e6f1fc" stroke-width="4"/>
+							<circle cx="88" cy="56" r="7" fill="#405771"/>
+						</g>
+						<rect x="51" y="79" width="24" height="22" rx="3"/>
+						<path d="M43 128H83V142L68 160H58L43 142Z" fill="#ffd37a" stroke="#925319"/>
+						<rect x="29" y="95" width="68" height="37" rx="5" fill="#ffad52" stroke="#a45719"/>
+					</g>
+					<path d="M63 2V95" stroke="#259ce7" stroke-width="11"/>
+					<path data-stripes d="M63 2V94" stroke="#aee2ff" stroke-dasharray="4 9" stroke-width="4"/>
+					<path d="M57.5 94H68.5V136L65.5 152V160H60.5V152L57.5 136Z" fill={'url(#'+uid+')'}/>
+					<path data-flow d="M63 161V165H14" stroke="#399fee" stroke-width="6" stroke-linecap="round" fill="none"/>
+					<rect data-platform x="7" y="169" width="102" height="9" rx="2" fill="#41576d" transform="translate(0 7)"/>
+					<path data-lower d="M14 172H102" stroke="#2073b7" stroke-width="7" stroke-linecap="round"/>
+					{points.map(({x,y,label,note})=>
+						<g>
+							<path d={`M${x} ${y}H121`} stroke="#768da6" stroke-width="1.5"/>
+							<circle cx={x} cy={y} r="3.6" fill="#1b405f" stroke="white" stroke-width="1.5"/>
+							<text x="128" y={y-1} font-size="14" font-weight="650" fill="currentColor">{label}</text>
+							<text x="128" y={y+15} font-size="12.5" fill="var(--sl-color-text)">{note}</text>
+						</g>
+					)}
+				</svg>
+				<b>{en?'Extruder':'Extrudeur'}</b>
+			</div>
+			<div class="wide">
+				<Model faces={printScene(previewProgress)} label={en?'A single square outline on the bed':'Un seul contour carré sur le plateau'}/>
+				<b data-layer>{en?'Layer':'Couche'} {initial.move.layer} / {layers}</b>
+			</div>
+		</div>
+		<div class="tools">
+			<button type="button" data-play={play}>{play}</button>
+			<button type="button" data-reset>{en?'Reset':'Réinitialiser'}</button>
+			<label>{en?'Progress':'Progression'}<input data-progress type="range" min="0" max={moves.length*10} value={previewProgress*10}/></label>
+		</div>
+		<div class="editor">
+			<div class="editor-bar">
+				<strong>{en?'G-code excerpt':'Extrait de G-code'}</strong>
+				<span role="status">{en?'The nozzle lays down a bead.':'La buse dépose un cordon.'}</span>
+			</div>
+			<code dir="ltr">
+				{moves.map((move,i)=>
+					<span data-line hidden={Math.abs(i-initial.index)>2} aria-current={i===initial.index?'step':undefined}>
+						<span class="number" aria-hidden="true">{i+1}</span>
+						<span class="command">G1</span>
+						{parameters(move).map(([axis,value])=><span>{' '}<span class="axis">{axis}</span>{value}</span>)}
+					</span>
+				)}
+			</code>
+		</div>
+	</filament-print>
+</VisualFrame>
+<script>
+	import {lesson,playback,show} from '../../scripts/visualizations/workshop';
+	import {paint} from '../../scripts/visualizations/scene';
+	import {moves,layers,previewProgress,printScene,printState} from '../../scripts/visualizations/filament';
+	lesson('filament-print',(root,signal,en)=>{
+		const range=root.querySelector<HTMLInputElement>('[data-progress]')!;
+		const model=root.querySelector<SVGSVGElement>('.model')!;
+		const lines=root.querySelectorAll<HTMLElement>('[data-line]');
+		const wheel=root.querySelector('[data-wheel]')!;
+		const stripes=root.querySelector('[data-stripes]')!;
+		let progress=previewProgress, preview=true, lastIndex=-1;
+		function draw(){
+			const {move,feed,index}=printState(progress);
+			const done=progress===moves.length;
+			const active=move.kind==='extrude' && !done;
+			const layer=(en?'Layer ':'Couche ')+move.layer+' / '+layers;
+			const action=done?(en?'Print complete.':'Impression terminée.') :
+				active?(en?'The nozzle lays down a bead.':'La buse dépose un cordon.') :
+				(en?'The nozzle rises one layer.':'La buse monte d’une hauteur de couche.');
+			if(index!==lastIndex || done) {
+				lastIndex=done ? -1 : index;
+				root.querySelector('[data-layer]')!.textContent=layer;
+				const status=root.querySelector('[role=status]')!;
+				if(status.textContent!==action) status.textContent=action;
+				const first=Math.max(0,Math.min(index-2,lines.length-5));
+				lines.forEach((line,i)=>{
+					line.hidden=i<first || i>=first+5;
+					if(i===index && !done) line.setAttribute('aria-current','step');
+					else line.removeAttribute('aria-current');
+				});
+				range.setAttribute('aria-valuetext',layer+' · '+action);
+				model.setAttribute('aria-label',layer+'. '+action);
+				const underlying=move.layer>1;
+				root.querySelector('[data-platform]')!.setAttribute('transform',underlying?'translate(0 7)':'translate(0 0)');
+				show(root.querySelector('[data-lower]')!,underlying);
+				show(root.querySelector('[data-flow]')!,active);
+			}
+			range.value=String(Math.round(progress*10));
+			wheel.setAttribute('transform',`rotate(${-feed*3} 88 56)`);
+			stripes.setAttribute('stroke-dashoffset',String(-feed%13));
+			paint(model,printScene(progress));
+		}
+		const stop=playback(root,signal,dt=>{
+			progress=Math.min(moves.length,progress+dt*1.6);
+			draw();
+			return progress<moves.length;
+		});
+		root.querySelector('[data-play]')!.addEventListener('click',()=>{
+			if(preview || progress===moves.length) progress=0;
+			preview=false;
+		},{signal,capture:true});
+		root.querySelector('[data-reset]')!.addEventListener('click',()=>{stop();preview=false;progress=0;draw();},{signal});
+		range.addEventListener('input',()=>{stop();preview=false;progress=range.valueAsNumber/10;draw();},{signal});
+		draw();
+	});
+</script>
+<style>
+	.editor { background:#101926; color:#b5c8dd; border-radius:.65rem; overflow:hidden; }
+	.editor-bar {
+		display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.25rem 1rem;
+		padding:.55rem 1rem; background:#1d2a3d; font-size:.875rem;
+	}
+	.editor-bar strong { color:#f2f7ff; }
+	.editor code {
+		display:block; padding:.5rem 0; background:transparent; color:#b8edb3;
+		font: .9rem/1.65 var(--sl-font-mono,monospace);
+	}
+	[data-line] { display:block; padding-inline:.75rem; border-inline-start:3px solid transparent; }
+	[data-line][aria-current] { background:#233d58; border-color:#62c8ff; }
+	.number { display:inline-block; width:2.4em; color:#9fb0c7; user-select:none; }
+	.command { color:#f7a1da; font-weight:700; }
+	.axis { color:#87d9ff; }
+</style>

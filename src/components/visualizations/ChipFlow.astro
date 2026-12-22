@@ -33,7 +33,7 @@ const profiles = [
 	},
 ];
 ---
-<VisualFrame title={en ? '2 · Chips and tear-out' : '2 · Copeaux et éclats'}>
+<VisualFrame title={en ? 'How bit shape affects the finish' : 'Formes de mèches et impact sur la finition'}>
 	<chip-flow lang={en ? 'en' : 'fr'} class="not-content" role="group" aria-label={en ? 'Chip direction in a through cut' : 'Sens des copeaux dans une découpe traversante'}>
 		<div class="toolbar" hidden>
 			<button type="button" data-play>{en ? 'Animate chips' : 'Animer les copeaux'}</button>
@@ -197,7 +197,7 @@ const profiles = [
 	dl { margin:.65rem 0 0; font-size:.825rem; }
 	dl div { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0 .35rem; padding:.3rem 0; border-top:1px solid var(--diagram-frame); }
 	dd { margin:0; font-weight:600; }
-	.risk { color:var(--sl-color-orange-high); }
+	.risk { color:var(--pele-critical); }
 	.chip { animation:travel var(--duration) linear infinite paused; animation-delay:calc(-1 * var(--duration) * var(--phase)); }
 	.chip.inward { animation-name:compress; }
 	chip-flow[data-moving] .chip { animation-play-state:running; }

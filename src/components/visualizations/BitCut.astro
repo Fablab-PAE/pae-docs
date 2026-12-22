@@ -15,7 +15,7 @@ const labels = bits.map(bit => en
 	? { flat: 'Straight', ball: 'Round nose', vee: '90° V-groove' }[bit.kind]
 	: bit.label);
 ---
-<VisualFrame title={en ? '1 · Groove profile' : '1 · Profil de la rainure'}>
+<VisualFrame title={en ? 'Bit types and groove shapes' : 'Type de mèches et forme de la rainure'}>
 <bit-cut data-initial={selected} data-start={start} lang={en ? 'en' : 'fr'} class="not-content" role="group" aria-label={en ? 'Compare grooves in wood' : 'Comparer les rainures dans le bois'}>
 	<div class="choices" role="group" aria-label={en ? 'Choose a bit' : 'Choisir une mèche'} hidden>
 		{bits.map((bit, i) => (
@@ -151,7 +151,7 @@ const labels = bits.map(bit => en
 				</g>
 			))}
 		</svg>
-		<div><strong>{en ? 'Risk of contact' : 'Risque de contact'}</strong> {en ? 'The requested depth exceeds the cutting height of bit' : 'La profondeur demandée dépasse la hauteur de coupe de la mèche'} <b data-limit></b>. {en ? 'The shank or collet nut could hit the wood. The dashed line shows the excess depth.' : 'La partie non coupante ou l’écrou de la pince risque de toucher le bois. Le pointillé indique le dépassement.'}</div>
+		<div><strong>{en ? 'Risk of contact' : 'Risque de contact'}</strong> {en ? 'If the requested depth exceeds the cutting height of bit' : 'Si la profondeur demandée dépasse la hauteur de coupe de la mèche'} <b data-limit></b>, {en ? 'the shank or collet nut could hit the wood.' : 'la partie non coupante ou l’écrou/collet risque de percuter le bois.'}</div>
 	</aside>
 </bit-cut>
 </VisualFrame>
