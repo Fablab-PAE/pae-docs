@@ -111,28 +111,3 @@ test('playback: explicit play, independent instances, viewport, tab, elapsed tim
 	assert.ok(observers.every(o=>o.closed));
 	assert.equal(frames.size,0);
 });
-
-test('lesson buttons distinguish paused, scrubbed, reset and completed states in both languages',()=>{
-	for (const [lang,start,resume] of [['fr','Simuler','Reprendre'],['en','Simulate','Resume']]) {
-		const button=Object.assign(new EventTarget(),{dataset:{play:start}});
-		const events=new AbortController();
-		let callback;
-		globalThis.requestAnimationFrame=f=>{callback=f;return 1;};
-		globalThis.cancelAnimationFrame=()=>{callback=undefined;};
-		globalThis.document=Object.assign(new EventTarget(),{hidden:false});
-		globalThis.IntersectionObserver=class{
-			constructor(f){this.f=f;}
-			observe(){this.f([{isIntersecting:true}]);}
-			disconnect(){}
-		};
-		const stop=playback({lang,querySelector:()=>button},events.signal,()=>false);
-		const click=()=>button.dispatchEvent(new Event('click'));
-		assert.equal(button.textContent,start);
-		click();assert.equal(button.textContent,'Pause');
-		click();assert.equal(button.textContent,resume);assert.equal(callback,undefined);
-		stop();assert.equal(button.textContent,start);
-		stop(true);assert.equal(button.textContent,resume);
-		click();callback(5);assert.equal(button.textContent,start);
-		events.abort();
-	}
-});

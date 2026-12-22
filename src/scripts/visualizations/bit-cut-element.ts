@@ -26,7 +26,7 @@ class BitCut extends HTMLElement {
 		let selected = initial, slice = false;
 		const travel = 2600, lift = 500;
 		const end = travel + lift, cycle = end + 650;
-		let elapsed = end, visible = false, running = false, looping = false;
+		let elapsed = end, visible = false, running = false, looping = true;
 		loop.setAttribute('aria-pressed', String(looping));
 		let frame: number | undefined, last: number | undefined;
 
@@ -61,7 +61,7 @@ class BitCut extends HTMLElement {
 		}
 
 		function sync() {
-			play.textContent = running ? 'Pause' : elapsed < end ? (en ? 'Resume' : 'Reprendre') : (en ? 'Simulate' : 'Simuler');
+			play.textContent = running ? 'Pause' : elapsed < end ? (en ? 'Resume' : 'Reprendre') : (en ? 'Simulate pass' : 'Simuler la passe');
 			if (running && visible && !document.hidden) {
 				if (frame === undefined) frame = requestAnimationFrame(tick);
 			} else {
@@ -74,20 +74,9 @@ class BitCut extends HTMLElement {
 			const bit = bits[selected];
 			const title = en ? choices[selected].dataset.label + ' bit' : 'Mèche ' + bit.label.toLowerCase();
 			find('caption').textContent = `${title} · ${bit.ref} · Ø ${length(bit.diameter, unit, en)}`;
-			const width = length(g.width, unit, en);
+			const width = 'Ø ' + length(g.width, unit, en);
 			const cutDepth = length(g.depth, unit, en);
 			const height = length(bit.cuttingHeight, unit, en);
-			const relation = bit.kind === 'flat'
-				? (en?'A straight bit cuts a constant width.':'Avec une mèche droite, la largeur reste constante.')
-				: g.depth >= bit.diameter/2
-					? (en?'The groove has reached the full bit diameter.':'La rainure atteint le diamètre de la mèche.')
-					: bit.kind === 'vee'
-						? (en?'Here the width is twice the depth.':'Ici, la largeur vaut deux fois la profondeur.')
-						: (en?'The rounded tip cuts a wider groove as it goes deeper.':'Plus la pointe arrondie descend, plus la rainure s’élargit.');
-			find('profile').textContent = relation;
-			this.querySelector('output')!.textContent = cutDepth;
-			find('scene').setAttribute('aria-label', [title, slice ? (en?'Cross section':'Vue en coupe') : (en?'Oblique view':'Vue en relief'),
-				(en?'Requested depth ':'Profondeur demandée ')+cutDepth, (en?'Width ':'Largeur ')+width,relation].join('. '));
 			find('height').textContent = height;
 			find('limit').textContent = bit.ref + ' (' + height + ')';
 			warning.hidden = !g.over;
@@ -129,7 +118,6 @@ class BitCut extends HTMLElement {
 			readouts(g);
 		};
 		units.forEach(button => button.addEventListener('click', () => {
-			running=false; sync();
 			setUnit(button.dataset.unit as Unit, value());
 		}, { signal }));
 		choices.forEach((button, i) => button.addEventListener('click', () => {
@@ -162,8 +150,8 @@ class BitCut extends HTMLElement {
 			sync();
 		}, { signal });
 		this.querySelector('[data-reset]')!.addEventListener('click', () => {
-			looping = false;
-			loop.setAttribute('aria-pressed', 'false');
+			looping = true;
+			loop.setAttribute('aria-pressed', 'true');
 			selected = initial;
 			slice = false;
 			setUnit('in', start);

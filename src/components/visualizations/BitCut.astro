@@ -15,7 +15,7 @@ const labels = bits.map(bit => en
 	? { flat: 'Straight', ball: 'Round nose', vee: '90° V-groove' }[bit.kind]
 	: bit.label);
 ---
-<VisualFrame title={en ? 'How wide is the groove?' : 'Quelle largeur fait la rainure ?'}>
+<VisualFrame title={en ? 'Bit types and groove shapes' : 'Type de mèches et forme de la rainure'}>
 <bit-cut data-initial={selected} data-start={start} lang={en ? 'en' : 'fr'} class="not-content" role="group" aria-label={en ? 'Compare grooves in wood' : 'Comparer les rainures dans le bois'}>
 	<div class="choices" role="group" aria-label={en ? 'Choose a bit' : 'Choisir une mèche'} hidden>
 		{bits.map((bit, i) => (
@@ -104,12 +104,12 @@ const labels = bits.map(bit => en
 				</g>
 				<path data-path="edge" d={cut.edge} fill="none" stroke="var(--pele-accent)" stroke-width="3.5" stroke-linejoin="round"/>
 				<path data-excess fill="none" stroke="var(--pele-critical)" stroke-width="3" stroke-dasharray="4 2"/>
-				<g class="measures" fill="none" stroke="currentColor" stroke-width="1.6">
+				<g fill="none" stroke="currentColor" stroke-width="1.6">
 					<path data-width d={`M${-cut.w} 164v30m0 -9h${cut.w*2}m0 -21v30`}/>
 					<path data-depth d={`M285 0h19m-9 0v${cut.d}m-10 0h19`}/>
 				</g>
-				<g class="dimensions" font-size="20" font-weight="600" fill="currentColor">
-					<text data-width-label text-anchor="middle" y="211">{length(cut.width, 'in')}</text>
+				<g class="dimensions" font-size="19" font-weight="600" fill="currentColor">
+					<text data-width-label text-anchor="middle" y="211">Ø {length(cut.width, 'in')}</text>
 					<text data-depth-label x="309" y={cut.d/2+7}>{length(cut.depth, 'in')}</text>
 				</g>
 			</g>
@@ -117,25 +117,14 @@ const labels = bits.map(bit => en
 	</div>
 	<dl aria-live="polite" aria-atomic="true">
 		<div><dt>{en ? 'Requested depth' : 'Profondeur demandée'}</dt><dd data-value="depth">{length(cut.depth, 'in')}</dd></div>
-		<div><dt>{en ? 'Width at the surface' : 'Largeur en surface'}</dt><dd data-value="width">{length(cut.width, 'in')}</dd></div>
+		<div><dt>{en ? 'Width at the surface' : 'Largeur en surface'}</dt><dd data-value="width">Ø {length(cut.width, 'in')}</dd></div>
 	</dl>
-	<div class="lesson-note explanation">
-		<strong data-profile>{en?'A straight bit cuts a constant width.':'Avec une mèche droite, la largeur reste constante.'}</strong>
-		<div class="limit">{en ? 'Cutting height' : 'Hauteur de coupe'} <b data-height>{length(bits[selected].cuttingHeight, 'in')}</b> · {en ? 'Actual clearance depends on the setup.' : 'Le dégagement réel dépend du montage.'}</div>
-		<details><summary>{en?'About the dimensions':'À propos des dimensions'}</summary>
-			{en?'The model uses the listed Freud bit dimensions. Cutting height describes the edge geometry. It does not specify a safe pass depth.':'Le modèle reprend les dimensions des mèches Freud indiquées. La hauteur de coupe décrit la partie tranchante. Elle ne donne pas la profondeur de passe à utiliser.'}
-		</details>
-	</div>
 	<div class="controls" hidden>
-		<div class="scrub">
-				<div class="scrub-heading"><span>{en?'Groove depth':'Profondeur de la rainure'}</span><output aria-hidden="true" aria-live="off">{length(start,'in')}</output></div>
-				<button type="button" data-nudge="-1" aria-label={en?'Decrease depth':'Diminuer la profondeur'}>−</button>
-				<input type="range" aria-label={en?'Groove depth':'Profondeur de la rainure'} min="0" max={range.length-1} step="1" value={range.indexOf(start)} aria-valuetext={length(start, 'in')}/>
-				<button type="button" data-nudge="1" aria-label={en?'Increase depth':'Augmenter la profondeur'}>+</button>
-			</div>
+		<div class="limit">{en ? 'Cutting height' : 'Hauteur de coupe'} <b data-height>{length(bits[selected].cuttingHeight, 'in')}</b> · {en ? 'Actual clearance depends on the setup.' : 'Le dégagement réel dépend du montage.'}</div>
+		<label>{en ? 'Groove depth' : 'Profondeur de la rainure'} <input type="range" min="0" max={range.length-1} step="1" value={range.indexOf(start)} aria-valuetext={length(start, 'in')}/></label>
 		<div class="actions">
-			<button type="button" data-play>{en ? 'Simulate' : 'Simuler'}</button>
-			<button type="button" data-loop aria-pressed="false">
+			<button type="button" data-play>{en ? 'Simulate pass' : 'Simuler la passe'}</button>
+			<button type="button" data-loop aria-pressed="true">
 				<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 					<path d="M2 10V8a3 3 0 0 1 3-3h12m-3-3 3 3-3 3m4 2v2a3 3 0 0 1-3 3H3m3 3-3-3 3-3"/>
 				</svg>
@@ -177,7 +166,7 @@ const labels = bits.map(bit => en
 		--scene-height:clamp(20rem, calc(100dvh - 25rem), 70rem);
 	}
 	[hidden] { display:none !important; }
-	.choices, .actions, .caption { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
+	.choices, .actions, .caption, label { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
 	.choices, .controls { padding:.8rem 1rem; }
 	.choices button { flex:1 1 6rem; }
 	.choices button b { display:block; font-size:.82em; font-weight:500; }
@@ -194,30 +183,11 @@ const labels = bits.map(bit => en
 	dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; margin:0; padding:.85rem 1rem; border-bottom:1px solid var(--diagram-frame); }
 	dt { font-size:var(--sl-text-sm); }
 	dd { margin:0; font-weight:650; font-size:1.1rem; }
-	input { flex:1 1 10rem; min-width:0; height:2.125rem; margin:0; accent-color:var(--sl-color-text-accent); }
+	label { font-size:var(--sl-text-sm); font-weight:500; margin-bottom:.6rem; }
+	input { flex:1 1 10rem; min-width:0; height:2rem; margin:0; accent-color:var(--sl-color-text-accent); }
 	.limit { color:var(--sl-color-text); font-size:var(--sl-text-xs); margin-bottom:.35rem; }
 	[data-play] { min-width:8.5rem; }
 	bit-cut button[data-play]:disabled { cursor:not-allowed; opacity:.55; }
-	.explanation { padding:.6rem 1rem 0; }
-	.explanation strong { display:block; color:var(--sl-color-white); font-weight:600; }
-	.explanation summary { cursor:pointer; text-decoration:underline; text-underline-offset:.2em; }
-	.actions { margin-top:.65rem; }
-	.scrub { gap:.15rem .5rem; }
-	/* The two HTML measurements remain visible even when the SVG is too narrow. */
-	@container (max-width: 28rem) {
-		.dimensions,.measures { display:none; }
-		.choices,.controls { padding:.55rem .7rem; }
-		.choices { gap:.35rem; }
-		.choices button:last-child { grid-column:1/-1; }
-		.choices button b { display:inline; margin-inline-start:.35em; font-size:.8rem; }
-		.choices button { font-size:.825rem; }
-		.caption { padding:.45rem .7rem 0; }
-		.caption strong { flex:1 1 9rem; }
-		dl { padding-block:.5rem; }
-		.explanation { padding:.5rem .7rem 0; }
-		.actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
-		.actions button { min-width:0; padding-inline:.25rem; }
-	}
 	@container (max-width: 30rem) {
 		.choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
 		.choices button { padding-inline:.25rem; }

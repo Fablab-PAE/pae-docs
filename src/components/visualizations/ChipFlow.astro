@@ -33,19 +33,10 @@ const profiles = [
 	},
 ];
 ---
-<VisualFrame title={en ? 'Which face can splinter?' : 'Sur quelle face risque-t-on des éclats ?'}>
+<VisualFrame title={en ? 'How bit shape affects the finish' : 'Formes de mèches et impact sur la finition'}>
 	<chip-flow lang={en ? 'en' : 'fr'} class="not-content" role="group" aria-label={en ? 'Chip direction in a through cut' : 'Sens des copeaux dans une découpe traversante'}>
 		<div class="toolbar" hidden>
-			<div class="face-options" role="group" aria-label={en?'Highlight a face':'Mettre en évidence une face'}>
-				<button type="button" data-face="both" aria-pressed="true">{en?'Both faces':'Les deux faces'}</button>
-				<button type="button" data-face="top" aria-pressed="false">{en?'Top':'Dessus'}</button>
-				<button type="button" data-face="bottom" aria-pressed="false">{en?'Bottom':'Dessous'}</button>
-			</div>
-		</div>
-		<div role="status" class="takeaway">{en?'Possible tear-out on top with an upcut bit and underneath with a downcut bit.':'Les éclats peuvent apparaître sur le dessus avec une mèche ascendante et sur le dessous avec une mèche descendante.'}</div>
-		<div class="toolbar" data-playback hidden>
-			<button type="button" data-play={en?'Simulate':'Simuler'}>{en?'Simulate':'Simuler'}</button>
-			<button type="button" data-reset>{en?'Reset':'Réinitialiser'}</button>
+			<button type="button" data-play>{en ? 'Animate chips' : 'Animer les copeaux'}</button>
 		</div>
 		<div class="panels">
 			{profiles.map(({name,center,detail,label,flow,top,bottom,directions},i) => {
@@ -77,7 +68,7 @@ const profiles = [
 									<clipPath id={id+'-bottom'}><rect x="94" y="144" width="52" height="82"/></clipPath>
 								</defs>
 								{/* Mirror the exposed edges of the plywood. A lifted veneer is drawn
-									explicitly, so the comparison is readable without colour or motion. */}
+								    explicitly, so the comparison is readable without colour or motion. */}
 								{[false,true].map(right => (
 									<g transform={right ? 'translate(240 0) scale(-1 1)' : undefined}>
 										<path d="M8 88H94V200H8Z" fill={`url(#${id}-plies)`} stroke="#965c31"/>
@@ -140,36 +131,40 @@ const profiles = [
 </VisualFrame>
 
 <script>
-	import {lesson,playback,pressed} from '../../scripts/visualizations/workshop';
-	lesson('chip-flow',(root,signal,en)=>{
-		const result=root.querySelector('[role=status]')!;
-		const original=result.textContent!;
-		const buttons=root.querySelectorAll<HTMLButtonElement>('[data-face]');
-		const explain=(face:string)=>{
-			root.dataset.focus=face;
-			buttons.forEach(button=>pressed(button,button.dataset.face===face));
-			result.textContent=face==='both' ? original : face==='top'
-				? (en?'Top face: the upcut bit can pull fibres up at the edge.':'Sur le dessus, la mèche ascendante peut soulever les fibres au bord de la coupe.')
-				: (en?'Bottom face: the downcut bit can push fibres out at the edge.':'Sur le dessous, la mèche descendante peut arracher les fibres au bord de la coupe.');
-		};
-		let seconds=0;
-		const stop=playback(root,signal,dt=>{
-			seconds=Math.min(5.4,seconds+dt);
-			root.style.setProperty('--elapsed',seconds+'s');
-			return seconds<5.4;
-		});
-		root.querySelector('[data-play]')!.addEventListener('click',()=>{
-			if(seconds>=5.4) seconds=0;
-		},{signal,capture:true});
-		buttons.forEach(button=>button.addEventListener('click',()=>{
-			stop(seconds>0 && seconds<5.4);
-			explain(button.dataset.face!);
-		},{signal}));
-		root.querySelector('[data-reset]')!.addEventListener('click',()=>{
-			stop();seconds=0;root.style.removeProperty('--elapsed');explain('both');
-		},{signal});
-		root.querySelectorAll<HTMLElement>('.toolbar').forEach(t=>t.hidden=false);
-	});
+	class ChipFlow extends HTMLElement {
+		private dispose?: () => void;
+		connectedCallback() {
+			const events = new AbortController();
+			const { signal } = events;
+			const play = this.querySelector('button[data-play]')!;
+			const playLabel = play.textContent!;
+			let playing = false, visible = false;
+			const sync = () => {
+				this.toggleAttribute('data-moving', playing && visible && !document.hidden);
+				play.textContent = playing ? 'Pause' : playLabel;
+			};
+			play.addEventListener('click', () => {
+				playing = !playing;
+				sync();
+			}, { signal });
+			document.addEventListener('visibilitychange', sync, { signal });
+			const observer = new IntersectionObserver(entries => {
+				if (signal.aborted) return;
+				visible = entries[entries.length - 1].isIntersecting;
+				sync();
+			});
+			observer.observe(this.querySelector('.panels')!);
+			this.dispose = () => {
+				events.abort();
+				observer.disconnect();
+				this.removeAttribute('data-moving');
+			};
+			this.querySelector<HTMLElement>('.toolbar')!.hidden = false;
+			sync();
+		}
+		disconnectedCallback() { this.dispose?.(); }
+	}
+	if (!customElements.get('chip-flow')) customElements.define('chip-flow', ChipFlow);
 </script>
 
 <style>
@@ -181,7 +176,7 @@ const profiles = [
 	}
 	.toolbar { display:flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:.5rem; padding:.75rem; }
 	.toolbar[hidden] { display:none; }
-	.toolbar [data-play] { min-width:7rem; }
+	.toolbar [data-play] { min-width:10rem; }
 	.panels { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; background:var(--diagram-frame); border-block:1px solid var(--diagram-frame); }
 	.panel { background:var(--pele-bg); padding:.85rem .6rem; text-align:center; }
 	.pair {
@@ -203,9 +198,9 @@ const profiles = [
 	dl div { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0 .35rem; padding:.3rem 0; border-top:1px solid var(--diagram-frame); }
 	dd { margin:0; font-weight:600; }
 	.risk { color:var(--pele-critical); }
-	.chip { animation:travel var(--duration) linear infinite paused; animation-delay:calc(-1 * var(--duration) * var(--phase) - var(--elapsed,0s)); }
+	.chip { animation:travel var(--duration) linear infinite paused; animation-delay:calc(-1 * var(--duration) * var(--phase)); }
 	.chip.inward { animation-name:compress; }
-	@media (prefers-reduced-motion:reduce) { .chip { animation:none; } }
+	chip-flow[data-moving] .chip { animation-play-state:running; }
 	@keyframes travel {
 		0% { transform:translate(0,-62px); opacity:0; }
 		15%, 80% { opacity:1; }
@@ -217,30 +212,15 @@ const profiles = [
 		15%, 78% { opacity:1; }
 		100% { transform:translate(-4px,42px) rotate(110deg); opacity:0; }
 	}
-	.toolbar[data-playback] { padding:.5rem; }
-	.face-options { display:flex; flex-wrap:wrap; justify-content:center; gap:.35rem; }
-	.takeaway { padding:.7rem 1rem; background:var(--sl-color-bg-nav); font-weight:550; }
-	chip-flow[data-focus=top] dl div:first-child,
-	chip-flow[data-focus=bottom] dl div:last-child {
-		border-inline-start:3px solid var(--sl-color-text-accent);
-		padding-inline-start:.4rem; font-weight:700;
-	}
 	@container (max-width: 40rem) {
 		.panels { grid-template-columns:1fr; }
-		.panel { display:grid; grid-template-columns:minmax(0,38fr) minmax(0,62fr); gap:.15rem .75rem;
-			text-align:left; align-items:center; padding:.65rem .8rem; }
-		.pair { grid-column:1; grid-row:1 / 5; margin:0 auto; max-width:11rem; }
+		.panel { padding:1rem; }
+	}
+	@container (min-width: 28rem) and (max-width: 40rem) {
+		.panel { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); align-content:center; align-items:center; text-align:left; gap:.25rem 1rem; }
+		.pair { grid-column:1; grid-row:1 / 5; margin:0; }
 		strong,span,b,dl { grid-column:2; }
 		dl { margin:0; }
-		dl div { padding:.15rem 0; }
-		.toolbar { padding:.55rem; }
-		.face-options button { padding-inline:.45rem; }
-	}
-	@container (max-width: 24rem) {
-		.photo { display:none; }
-		.pair { display:block; aspect-ratio:240/272; }
-		.panel { gap:.15rem .5rem; }
-		.face-options button { font-size:.825rem; }
 	}
 	@media print { .toolbar, .chip { display:none; } }
 </style>
