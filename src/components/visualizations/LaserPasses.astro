@@ -3,15 +3,15 @@ import VisualFrame from './VisualFrame.astro';
 import './workshop.css';
 import { scan } from '../../scripts/visualizations/laser';
 const en = Astro.locals.starlightRoute.locale === 'en';
-const title = en ? 'Example of engraving and cutting plywood' : 'Exemple de gravure et découpe sur du contreplaqué';
+const title = en ? 'How do engraving and cutting differ?' : 'Gravure ou découpe, quelle différence ?';
 const uid = 'ply-' + crypto.randomUUID();
 const play = en?'Simulate':'Simuler';
 ---
 <VisualFrame title={title}>
 	<laser-passes class="workshop" lang={en?'en':'fr'} role="group" aria-label={title}>
-		<div class="tools">
-			<button type="button" aria-pressed="true">{en?'Engraving operation':'Opération de gravure'}</button>
-			<button type="button" aria-pressed="false">{en?'Cutting operation':'Opération de découpe'}</button>
+		<div class="tools" role="group" aria-label={en?'Operation':'Opération'}>
+			<button type="button" aria-pressed="true">{en?'Engraving':'Gravure'}</button>
+			<button type="button" aria-pressed="false">{en?'Cutting':'Découpe'}</button>
 		</div>
 		<div class="pair">
 			<div>
@@ -57,11 +57,18 @@ const play = en?'Simulate':'Simuler';
 				<b>{en?'Cross-section':'Vue en coupe'}</b>
 			</div>
 		</div>
+		<div class="result" role="status">{en?'A shallow groove in the top veneer.':'Une rainure peu profonde dans le placage supérieur.'}</div>
 		<div class="tools">
 			<button data-play={play} type="button">{play}</button>
 			<button data-reset type="button">{en?'Reset':'Réinitialiser'}</button>
-			<label><span data-pass>{en?'Pass':'Passe'}</span><input type="range" min="0" max="100" value="100"/></label>
+			<div class="scrub">
+				<div class="scrub-heading"><span><span data-pass>{en?'Pass 1 / 1':'Passe 1 / 1'}</span></span><output aria-hidden="true" aria-live="off">100 %</output></div>
+				<button type="button" data-nudge="-25" aria-label={en?'Back a quarter pass':'Reculer d’un quart de passe'}>−</button>
+				<input type="range" aria-label={en?'Path progress':'Progression du tracé'} min="0" max="100" value="100"/>
+				<button type="button" data-nudge="25" aria-label={en?'Forward a quarter pass':'Avancer d’un quart de passe'}>+</button>
+			</div>
 		</div>
+		<div class="lesson-note">{en?'Illustrative passes and depths. Results depend on material, thickness and focus.':'Passes et profondeurs indicatives. Le résultat dépend du matériau, de son épaisseur et de la mise au point.'}</div>
 	</laser-passes>
 </VisualFrame>
 <script>
@@ -95,11 +102,13 @@ const play = en?'Simulate':'Simuler';
 			}
 			show(root.querySelector('[data-bridge]')!,!fill && left>100 && right<100);
 			range.max=String(max*100);
-			range.value=String(Math.round(progress*100));
-			const step = (en?'Pass ':'Passe ')+Math.max(1,Math.ceil(turns))+' / '+max;
+			range.value=String(Math.floor(progress*100+1e-8));
+			const pct = Math.floor(range.valueAsNumber/max)+' %';
+			root.querySelector('output')!.textContent=pct;
+			const step = (en?'Pass ':'Passe ')+Math.min(max,1+Math.floor(range.valueAsNumber/100))+' / '+max;
 			const label = root.querySelector('[data-pass]')!;
 			if (label.textContent!==step) label.textContent=step;
-			range.setAttribute('aria-valuetext',step+' · '+Math.round(100*progress/max)+' %');
+			range.setAttribute('aria-valuetext',step+' · '+pct);
 			const fn = fill?'Laser Fill Path':'Laser Cut Outside';
 			const name = root.querySelector('[data-function]')!;
 			if (name.textContent!==fn) name.textContent=fn;
@@ -111,6 +120,8 @@ const play = en?'Simulate':'Simuler';
 				left>100 ? (en?'The right side is still attached.':'Le côté droit est encore attaché.') :
 				(en?'The cut is partial.':'La découpe est partielle.');
 			section.setAttribute('aria-label',sectionLabel);
+			const status=root.querySelector('[role=status]')!;
+			if(status.textContent!==sectionLabel) status.textContent=sectionLabel;
 		}
 		const stop=playback(root,signal,dt=>{
 			progress=Math.min(fill?1:3,progress+dt/(fill?6:4));
@@ -133,8 +144,8 @@ const play = en?'Simulate':'Simuler';
 		}
 		engrave.addEventListener('click',()=>mode(true),{signal});
 		cut.addEventListener('click',()=>mode(false),{signal});
-		range.addEventListener('input',()=>{stop();preview=false;progress=range.valueAsNumber/100;draw();},{signal});
-		root.querySelector('[data-reset]')!.addEventListener('click',()=>{mode(fill);progress=0;draw();},{signal});
+		range.addEventListener('input',()=>{preview=false;progress=range.valueAsNumber/100;stop(progress>0 && progress<(fill?1:3));draw();},{signal});
+		root.querySelector('[data-reset]')!.addEventListener('click',()=>{mode(true);},{signal});
 		mode(true);
 	});
 </script>

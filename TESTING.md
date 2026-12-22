@@ -19,13 +19,16 @@ and fails on any error).
 
 ### CNC illustrations
 
-1. In Hardware reference, start a pass. It should repeat after the cutter
-   lifts. Turn Loop off to finish the current pass, then reset.
+1. In Hardware reference, start a pass. It should stop after the cutter
+   lifts. Enable Loop for a repeat, then reset. Check that Loop is off again.
 2. Try full screen on desktop and close with Escape. Check both languages.
    On a phone, the illustrations stay inline.
 3. Change units and verify the same depth. Check that exceeding a bit’s
    cutting height shows the warning and disables playback.
-4. Animate the three chip diagrams. Check that the comparison pauses off screen.
+4. Animate the three chip diagrams. Check that motion pauses off screen and finishes after three cycles. Select each face on a narrow phone.
+5. On the laser page, switch to cutting and step through each pass. Reset restores the engraving preview.
+6. On the printing page, step through a layer change and compare the active instruction, nozzle and layer number. Check all three orientations.
+7. Repeat in French and English with reduced motion. Check static and print views, touch targets, keyboard focus and no horizontal scrolling at 320, 360 and 390 px.
 
 ## Software page
 1. In the side menu, under **Ressources**, open **Logiciels et ressources** *(auto: opens without

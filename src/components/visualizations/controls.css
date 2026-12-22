@@ -22,7 +22,7 @@
 }
 :is(bit-cut, chip-flow, .workshop) button[aria-pressed="true"] {
 	border-color: var(--sl-color-text-accent);
-	color: var(--sl-color-text-accent);
+	color: var(--sl-color-accent-high);
 	background: var(--sl-color-accent-low);
 }
 :is(bit-cut, chip-flow, .workshop) button[data-play] {
@@ -37,4 +37,40 @@
 }
 @media (pointer: coarse) {
 	:is(visual-frame, bit-cut, chip-flow) button { min-height: 2.75rem; }
+}
+
+/* A second selection cue without changing button widths. */
+visual-frame button[aria-pressed="true"] {
+    box-shadow: inset 0 -3px currentColor;
+    font-weight: 650;
+}
+visual-frame .scrub {
+    display: grid;
+    grid-template-columns: auto minmax(0,1fr) auto;
+    align-items: center;
+    gap: .5rem;
+    width: 100%;
+    font-size: var(--sl-text-sm);
+    font-variant-numeric: tabular-nums;
+}
+visual-frame .scrub button { min-width: 2.75rem; font-size: 1.15rem; }
+visual-frame .scrub input[type=range] {
+    display: block; min-width: 0; width: 100%; height: 2.125rem;
+    margin: 0; accent-color: var(--sl-color-text-accent);
+}
+visual-frame .scrub-heading {
+    display:flex; justify-content:space-between; gap:.5rem; flex-wrap:wrap;
+    align-items:baseline; grid-column:1/-1;
+}
+visual-frame .scrub-heading output { font-weight:650; }
+visual-frame .lesson-note { color:var(--sl-color-text); font-size:var(--sl-text-sm); line-height:1.4; }
+visual-frame .lesson-answer { display:block; font-size:1.15rem; line-height:1.25; font-weight:650; }
+@media (pointer:coarse), (any-pointer:coarse) {
+    visual-frame .scrub input[type=range], visual-frame button { min-height:2.75rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+    visual-frame button:is([data-play],[data-loop]) { display:none; }
+}
+@media (forced-colors:active) {
+    visual-frame button[aria-pressed="true"] { outline:2px solid ButtonText; outline-offset:-5px; }
 }

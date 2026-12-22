@@ -4,7 +4,7 @@ import Model from './Model.astro';
 import './workshop.css';
 import {supportScene} from '../../scripts/visualizations/supports';
 const en=Astro.locals.starlightRoute.locale==='en';
-const title=en?'2 · Orientation and supports':'2 · Orientation et supports';
+const title=en?'Which orientation needs supports?':'Dans quel sens faut-il des supports ?';
 const poses=[
 	{
 		id:'upright', label:en?'Upright':'Debout',
@@ -30,24 +30,28 @@ const poses=[
 				<button type="button" data-pose={id} data-note={note} aria-pressed={id==='upright'?'true':'false'}>{label}</button>
 			)}
 		</div>
+		<strong class="lesson-answer" data-answer>{en?'Upright · Supports needed':'Debout · Avec supports'}</strong>
 		<Model faces={supportScene('upright')} label={poses[0].note}/>
 		<div class="key">
 			<span><i style="background:#429cef"></i>{en?'Part':'Pièce'}</span>
 			<span data-key><i style="background:#f89438"></i>Supports</span>
 		</div>
 		<div role="status" class="result">{poses[0].note}</div>
+		<div class="lesson-note">{en?'For this bracket, flipping it over or laying it on its side puts the long arm on the bed.':'Pour cette équerre, le grand bras touche le plateau si on la retourne ou si on la pose sur le côté.'}</div>
 	</part-orientation>
 </VisualFrame>
 <script>
 	import {lesson,pressed} from '../../scripts/visualizations/workshop';
 	import {paint} from '../../scripts/visualizations/scene';
 	import {supportScene,type Pose} from '../../scripts/visualizations/supports';
-	lesson('part-orientation',(root,signal)=>{
+	lesson('part-orientation',(root,signal,en)=>{
 		const model=root.querySelector('svg')!;
 		const poses=root.querySelectorAll<HTMLButtonElement>('[data-pose]');
 		for(const button of poses) button.addEventListener('click',()=>{
 			const pose=button.dataset.pose as Pose;
 			const note=button.dataset.note!;
+			const result=pose==='upright' ? (en?'Supports needed':'Avec supports') : (en?'No supports needed':'Sans support');
+			root.querySelector('[data-answer]')!.textContent=button.textContent+' · '+result;
 			for (const b of poses) pressed(b,b===button);
 			root.querySelector<HTMLElement>('[data-key]')!.hidden=pose!=='upright';
 			root.querySelector('[role=status]')!.textContent=note;
