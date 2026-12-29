@@ -3,3 +3,5 @@
 DOCS_DIR=.
 # Port of the existing pae-docs-preview service
 DOCS_PORT=4322
+# A merged feature is live only once it is pushed to GitHub (see `kit features`)
+PUBLISH=push

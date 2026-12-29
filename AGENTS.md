@@ -109,6 +109,7 @@ project's `node_modules` (`scripts/test.sh` links it).
 - Local preview: systemd service `pae-docs-preview` runs `astro preview` on port 4322 and
   serves the last build in `dist/`: http://10.10.10.248:4322/pae-docs/fr/
 - Public site: GitHub Pages, built by GitHub Actions on each push to `main`.
+  `kit features` shows a merged feature as "Merged, to publish" until that push (`.agentkit`: `PUBLISH=push`).
 - After a merge, `kit merge` rebuilds `dist/` (`.agentkit` sets `DOCS_DIR=.`), so the local
   preview shows the change right away. No restart needed. Manual rebuild: `kit docs build`.
 
