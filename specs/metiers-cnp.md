@@ -1,6 +1,6 @@
 # Jobs related to each machine (CNP codes)
 
-Status: tests passed
+Status: ready to merge
 Idea: F-1
 Size: normal
 Database change: no
@@ -102,18 +102,28 @@ Names on the French pages use the full form of Service Québec (masculine and fe
 4. Switch to English: the same jobs, same codes. (auto: checkJobs)
 
 ## Acceptance checks
-- [ ] Every guide has the section in fr and en, same codes (checkJobs)
-- [ ] Every quebec.ca link answers 200 (one-time command)
-- [ ] Every code and program on the pages is on the matching Service Québec page (one-time command)
-- [ ] The tables read well on a computer and a phone, light and dark (screenshots)
-- [ ] "Copier la page" text contains the table (check in `links`)
-- [ ] `scripts/test.sh` passes
+- [x] Every guide has the section in fr and en, same codes - `checkJobs` in `check-site.mjs pages`: ok; it failed before the sections existed
+- [x] Every quebec.ca link opens (200, no error page) - one-time script, 2026-12-29: 40 pages, 0 problems
+- [x] Every code, name and program is on the matching Service Québec page - same script: 42 rows, 0 problems. Entries without a program code (CQP Enseigniste, baccalauréat, on-the-job training) read by eye
+- [x] The tables read well on a computer (light) and a phone (dark) - `.kit/shots/jobs-*.png`; printed page: `.kit/shots/print-laser-24.png`
+- [x] "Copier la page" text contains the table - `check-site.mjs links` (built .md files): ok
+- [x] `scripts/test.sh` passes - `kit test` on the final version: "All checks passed", 28 page views
 
 ## Team check
 - Architect + QA: the soldering guide's exact section list in `check-site.mjs` must include the new heading.
 - QA: the test lists the exact codes per guide; the `.md` version is tested; the web check compares content, not only 200.
 - Architect: labels on phones (hidden header), links written as `<a>`, plastic moulding (94111) dropped: weak link.
 - Product: CQP explained, every program has its name and code.
+
+## Review
+- Code review (medium): no bug; 2 small gaps in the tests, both fixed (number of programs compared between fr and
+  en; the soldering title accepted only in the soldering guide). Each new check was seen failing on a broken page.
+- Found while checking the links: Service Québec's English page for 3D printing technicians (22302.010) shows an error;
+  the English guide links to the French page and says so.
+- The CQP Enseigniste page gives no CNP code: it is placed under 94219 because that group lists "fabricant d'enseignes".
+
+## Homelab docs
+none
 
 ## Implementation notes
 Plain, friendly words. Don't touch the safety sheets. Keep the CNC guide honest: wood only at the FabLab.
