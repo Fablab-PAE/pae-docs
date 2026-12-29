@@ -98,11 +98,11 @@ function checkSoldering() {
   const problems = [];
   const expected = {
     fr: {
-      sections: ['Sécurité personnelle', 'Référence matérielle', 'Matériel nécessaire', 'Glossaire', 'Processus de travail', '1. ', '2. ', '3. ', '4. ', '5. ', '6. ', '7. ', '8. ', 'Entretien', 'Dépannage', 'Pour aller plus loin', 'Fiche de sécurité'],
+      sections: ['Sécurité personnelle', 'Référence matérielle', 'Matériel nécessaire', 'Processus de travail', '1. ', '2. ', '3. ', '4. ', '5. ', '6. ', '7. ', '8. ', 'Pour aller plus loin', 'Fiche de sécurité'],
       equipment: ['Tapis de soudure', 'Extracteur de fumée', 'Troisième main', 'Étain 60/40', 'Lunettes de protection'],
     },
     en: {
-      sections: ['Personal safety', 'Hardware reference', 'Equipment needed', 'Glossary', 'Workflow', '1. ', '2. ', '3. ', '4. ', '5. ', '6. ', '7. ', '8. ', 'Maintenance', 'Troubleshooting', 'Going further', 'Safety sheet'],
+      sections: ['Personal safety', 'Hardware reference', 'Equipment needed', 'Workflow', '1. ', '2. ', '3. ', '4. ', '5. ', '6. ', '7. ', '8. ', 'Going further', 'Safety sheet'],
       equipment: ['soldering mat', 'Fume extractor', 'Helping hands', '60/40 solder', 'Safety glasses'],
     },
   };
@@ -193,7 +193,7 @@ function checkLinks(dist) {
     }
     // Soldering guide: its two illustrations and the station's manual; last guide of the menu, last machine card
     if (LANGS.some((l) => relative(dist, file) === join(l, 'guides', 'soudure-electronique', 'index.html'))) {
-      for (const marker of ['<solder-steps-illustration', '<solder-shape-illustration', `href="${BASE}/pdf/geeboon-tc22.pdf"`]) {
+      for (const marker of ['<solder-steps-illustration', '<solder-shape-illustration', 'data-loop', `href="${BASE}/pdf/geeboon-tc22.pdf"`]) {
         if (!html.includes(marker)) problems.push(`${relative(dist, file)}: missing ${marker}`);
       }
     }

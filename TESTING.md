@@ -28,8 +28,9 @@ and fails on any error).
 4. Animate the three chip diagrams. Check that the comparison pauses off screen.
 
 ### Soldering guide
-1. In step 4, press **Simuler**: the tip heats, the solder flows, the tip leaves, in 5 seconds. The last
-   picture is a small volcano around the pin *(auto: Play, slider, phone, dark mode)*.
+1. In step 4, press **Simuler**: the tip heats, the solder flows, the tip leaves, in 5 seconds, then
+   it starts again. Turn **En boucle** off: it stops on a small volcano around the pin *(auto: Play, slider,
+   loop, phone, dark mode)*.
 2. In step 5, press each of the five choices: the shape and the advice change.
 3. In "Référence matérielle", the official manual opens in a new tab *(auto: the file exists)*.
 4. At the bottom, print the safety sheet: one A4 page.
