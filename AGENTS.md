@@ -48,6 +48,10 @@ no logins, no forms); nothing in this container is reachable from the internet. 
 - `public/sidebar-open.js` - keeps the side menu groups always open (no folding)
 - Each guide ends with a printable "Fiche de sécurité" (`<div class="safety-sheet">`, styles in
   `custom.css`); its button prints only the sheet on one A4 page (`public/print.js`).
+- Each guide has a jobs table, "Métiers liés à cette machine" (`<div class="jobs-table">`, right before "Pour aller
+  plus loin"): job, CNP code, link with the machine, example programs, all taken from Service Québec's pages
+  ("Explorer des métiers et des professions", quebec.ca; the English pages have the English-language programs and their codes). Job added,
+  removed or moved: same change in fr and en, and in `JOBS` in `scripts/check-site.mjs`. New guide: add its list there
 - Guide page actions, right of each guide's title (`src/components/PageActions.astro`, via
   `PageTitle.astro`): "Copier la page" (Markdown) + menu: copy, print (whole guide,
   `public/print.js`), open in ChatGPT / Claude (public .md address).

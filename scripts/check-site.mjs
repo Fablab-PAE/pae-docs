@@ -7,7 +7,8 @@
 //                                                 homepage rules are a plain section; the
 //                                                 homepage ends with its FAQ (fr = en); the
 //                                                 soldering guide has its sections, equipment
-//                                                 and figures in both languages
+//                                                 and figures in both languages; every guide has
+//                                                 its jobs table (CNP codes), same in fr and en
 //   node scripts/check-site.mjs links <dist>   -> every internal link/image in the built site exists;
 //                                                 every page has the footer's photo credits link;
 //                                                 guide pages (only) have the page actions menu and
@@ -89,7 +90,7 @@ function checkPages() {
       }
     }
   }
-  return [...problems, ...checkSoldering()];
+  return [...problems, ...checkSoldering(), ...checkJobs()];
 }
 
 // The soldering guide: same sections in both languages, the equipment the owner asked for, and the
@@ -98,11 +99,11 @@ function checkSoldering() {
   const problems = [];
   const expected = {
     fr: {
-      sections: ['Sécurité personnelle', 'Référence matérielle', 'Matériel nécessaire', 'Processus de travail', '1. ', '2. ', '3. ', '4. ', '5. ', '6. ', '7. ', '8. ', 'Pour aller plus loin', 'Fiche de sécurité'],
+      sections: ['Sécurité personnelle', 'Référence matérielle', 'Matériel nécessaire', 'Processus de travail', '1. ', '2. ', '3. ', '4. ', '5. ', '6. ', '7. ', '8. ', 'Métiers liés à la soudure électronique', 'Pour aller plus loin', 'Fiche de sécurité'],
       equipment: ['Tapis de soudure', 'Extracteur de fumée', 'Troisième main', 'Étain 60/40', 'Lunettes de protection'],
     },
     en: {
-      sections: ['Personal safety', 'Hardware reference', 'Equipment needed', 'Workflow', '1. ', '2. ', '3. ', '4. ', '5. ', '6. ', '7. ', '8. ', 'Going further', 'Safety sheet'],
+      sections: ['Personal safety', 'Hardware reference', 'Equipment needed', 'Workflow', '1. ', '2. ', '3. ', '4. ', '5. ', '6. ', '7. ', '8. ', 'Jobs related to electronics soldering', 'Going further', 'Safety sheet'],
       equipment: ['soldering mat', 'Fume extractor', 'Helping hands', '60/40 solder', 'Safety glasses'],
     },
   };
@@ -119,6 +120,50 @@ function checkSoldering() {
     const station = text.split(/^## 2\. .+$/m)[1]?.split('\n## ')[0] ?? '';
     for (const f of ['350 °C', '5 °C', '160 °C', '10 minutes']) {
       if (!new RegExp(`(?<!\\d)${f}`).test(station)) problems.push(`${name}: "${f}" is missing from section 2 (the station)`);
+    }
+  }
+  return problems;
+}
+
+// Each guide's jobs table: the expected CNP codes (Classification nationale des professions), in order.
+// Job added or removed in a guide: change the list here too.
+const JOBS = {
+  'impression-3d': ['22302', '22211', '22212', '22301'],
+  'gravure-laser': ['94105', '53124', '94219', '52120'],
+  'decoupe-vinyle': ['52111', '94219', '73200', '52120', '94150'],
+  'cnc-machine': ['72311', '94124', '72100', '94106', '22301'],
+  'soudure-electronique': ['94201', '22311', '22310'],
+};
+const JOBS_HEADING = { fr: /^Métiers liés à (?:cette machine|la soudure électronique)$/, en: /^Jobs related to (?:this machine|electronics soldering)$/ };
+const JOBS_NEXT = { fr: ['Pour aller plus loin'], en: ['To go further', 'Going further'] };
+const JOBS_URL = {
+  fr: 'https://www.quebec.ca/emploi/informer-metier-profession/explorer-metiers-professions/',
+  en: 'https://www.quebec.ca/en/employment/learn-trade-occupation/exploring-trades-occupations/',
+};
+
+// Jobs section of every guide (fr and en): right before "Pour aller plus loin", the expected codes, no
+// empty cell, links to the job's Service Québec page in a new tab, one name and link per code
+function checkJobs() {
+  const problems = [];
+  for (const l of LANGS) {
+    const seen = {}; // code -> name and link, the same in every guide
+    for (const f of walk(join(DOCS, l, 'guides'))) {
+      const name = relative(DOCS, f);
+      const codes = JOBS[relative(join(DOCS, l, 'guides'), f).replace(/\.mdx?$/, '')];
+      if (!codes) { problems.push(`${name}: no expected jobs for this guide (JOBS in scripts/check-site.mjs)`); continue; }
+      const sections = readFileSync(f, 'utf8').split(/^## /m).slice(1).map((s) => [s.split('\n')[0], s]);
+      const at = sections.findIndex(([title]) => JOBS_HEADING[l].test(title));
+      if (at < 0) { problems.push(`${name}: no jobs section (CNP codes)`); continue; }
+      if (!JOBS_NEXT[l].includes(sections[at + 1]?.[0])) problems.push(`${name}: the jobs section should be right before "${JOBS_NEXT[l][0]}"`);
+      const table = sections[at][1].match(/<div class="jobs-table">\n\n([\s\S]*?)\n\n<\/div>/)?.[1] ?? '';
+      const rows = table.split('\n').slice(2).map((row) => row.split('|').slice(1, -1).map((c) => c.trim()));
+      if (rows.map((r) => r[1]).join(' ') !== codes.join(' ')) problems.push(`${name}: jobs should be ${codes.join(' ')}; found ${rows.map((r) => r[1]).join(' ')}`);
+      for (const [job = '', code, ...rest] of rows) {
+        if (rest.length !== 2 || rest.some((c) => !c)) problems.push(`${name}: job ${code} should have 4 filled cells`);
+        const url = job.match(/^<a href="([^"]+)" target="_blank" rel="noopener noreferrer">[^<]+<\/a>$/)?.[1] ?? '';
+        if (!url.startsWith(`${JOBS_URL[l]}${code}-`)) problems.push(`${name}: job ${code} should link to its Service Québec page, in a new tab`);
+        if ((seen[code] ??= job) !== job) problems.push(`${name}: job ${code} has another name or link in another guide`);
+      }
     }
   }
   return problems;
@@ -190,6 +235,10 @@ function checkLinks(dist) {
     if (isGuide && exists(dirname(file) + '.md')) {
       const leak = readFileSync(dirname(file) + '.md', 'utf8').match(/^(?:import .+ from |<[A-Z]\w*[ />]).*$/m);
       if (leak) problems.push(`${relative(dist, dirname(file))}.md: component code leaked into Markdown: ${leak[0]}`);
+      // "Copier la page" includes the jobs table
+      const jobs = readFileSync(dirname(file) + '.md', 'utf8').split(/^## /m).find((s) => JOBS_HEADING[lang].test(s.split('\n')[0])) ?? '';
+      const missing = (JOBS[relative(join(dist, lang, 'guides'), dirname(file))] ?? []).filter((c) => !jobs.includes(`| ${c} |`));
+      if (missing.length) problems.push(`${relative(dist, dirname(file))}.md: jobs missing: ${missing.join(' ')}`);
     }
     // Soldering guide: its two illustrations and the station's manual; last guide of the menu, last machine card
     if (LANGS.some((l) => relative(dist, file) === join(l, 'guides', 'soudure-electronique', 'index.html'))) {

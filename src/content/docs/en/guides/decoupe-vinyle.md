@@ -189,6 +189,30 @@ Common problems and solutions:
 - **The plotter does not detect the media**: the vinyl must cover the sensor at the front of the machine, and the lever must be raised.
 - **Nothing happens when sending**: check that the plotter shows **READY**, that the USB cable is plugged in and that the right plotter is selected in Graphtec Studio 2.
 
+## Jobs related to this machine
+
+What you learn with this machine is also used in these jobs. The **NOC code** (National Occupational Classification, *CNP* in French) is the official number of a group of jobs in Canada: it helps you look for a training program or a job.
+
+<div class="jobs-table">
+
+| Job | NOC code | Link with the machine | Programs (examples) |
+| --- | --- | --- | --- |
+| <a href="https://www.quebec.ca/en/employment/learn-trade-occupation/exploring-trades-occupations/52111-graphic-arts-technicians" target="_blank" rel="noopener noreferrer">Graphic arts technicians</a> | 52111 | This group includes **vinyl lettering artists**. | DVS Computer Graphics (5844)<br />DCS Graphic Design (570G0) |
+| <a href="https://www.quebec.ca/en/employment/learn-trade-occupation/exploring-trades-occupations/94219-various-product-assemblers-finishers-and-inspectors" target="_blank" rel="noopener noreferrer">Various product assemblers, finishers, and inspectors</a> | 94219 | This group includes **sign makers**, who also apply adhesive films. | Vocational qualification certificate <a href="https://www.quebec.ca/emploi/perfectionner/gagner-experience/obtenir-certificat-metier-non-reglemente/certificat-qualification-professionnelle/enseigniste" target="_blank" rel="noopener noreferrer">Enseigniste</a> (sign maker, page in French)<br />DVS Production Equipment Operation (5862) |
+| <a href="https://www.quebec.ca/en/employment/learn-trade-occupation/exploring-trades-occupations/73200-residential-and-commercial-equipment-installers" target="_blank" rel="noopener noreferrer">Residential and commercial equipment installers</a> | 73200 | This group includes **sign installers**. | Most often, on-the-job training |
+| <a href="https://www.quebec.ca/en/employment/learn-trade-occupation/exploring-trades-occupations/52120-graphic-designers-and-illustrators" target="_blank" rel="noopener noreferrer">Graphic designers and illustrators</a> | 52120 | Draw the logos, texts and illustrations to cut. | DCS Graphic Design (570G0)<br />DVS Computer Graphics (5844) |
+| <a href="https://www.quebec.ca/en/employment/learn-trade-occupation/exploring-trades-occupations/94150-plateless-printing-equipment-operators" target="_blank" rel="noopener noreferrer">Plateless printing equipment operators</a> | 94150 | Print texts and patterns on all kinds of materials, for example by **screen printing**. | DVS Printing (5813) |
+
+</div>
+
+:::note[Good to know]
+This guide is a first step: it does not replace a training program. The list gives examples, there are other jobs and other programs. Click a job to read its full page.
+
+**DVS** (DEP in French): diploma of vocational studies; **DCS** (DEC): diploma of college studies (CEGEP); **vocational qualification certificate** (CQP): earned by learning the trade at work. The number in brackets is the program's code. Some programs keep their French name, as on the Service Québec pages.
+
+Source: <a href="https://www.quebec.ca/en/employment/learn-trade-occupation/exploring-trades-occupations" target="_blank" rel="noopener noreferrer">Exploring trades and occupations</a>, Service Québec (read in December 2026).
+:::
+
 ## Going further
 
 - Read the <a href="https://mygraphtec.jp/site_download/02_manual/data/CE6000_UserManual(CE6000-UM-154).pdf" target="_blank" rel="noopener noreferrer">full CE6000 manual</a> for advanced functions: cutting around a printed design with registration marks (ARMS), cutting large panels, multiple copies.
