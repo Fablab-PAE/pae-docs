@@ -22,7 +22,8 @@ and fails on any error).
 5. In "Sur cette page", "Les métiers liés à cette machine" has a small blue briefcase *(auto:
    `check-toc-icons`)*. Click it: a table of jobs with their CNP codes, the same in
    English *(auto: codes, links and both languages, all guides)*. Click a job: its Service Québec page opens in a new
-   tab, with the same code in the address. On a phone each job is a small block.
+   tab, with the same code in the address. On a phone each job is a small block. In the CNC guide, "Ébénistes" also
+   has a paid apprenticeship (PAMT) *(auto: program links, all guides)*: click it, its Québec.ca page opens.
 
 ### CNC illustrations
 
