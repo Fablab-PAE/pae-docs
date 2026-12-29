@@ -1,6 +1,6 @@
 # Fifth guide: soldering (GEEBOON TC22 station)
 
-Status: building
+Status: docs
 Size: normal
 Database change: no
 New settings (.env keys): none

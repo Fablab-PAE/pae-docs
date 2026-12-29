@@ -27,6 +27,7 @@ Ce guide vous accompagne pas à pas pour souder des composants électroniques av
 - Modèle de station utilisée : **GEEBOON TC22** (<a href="/pae-docs/pdf/geeboon-tc22.pdf" target="_blank" rel="noopener noreferrer">manuel officiel, en chinois puis en anglais à partir de la page 14</a>)
   - Température réglable : **de 100 à 480 °C**
   - Branchement : prise à **3 broches avec mise à la terre**, obligatoire
+  - Avant la toute première utilisation, le responsable vérifie que l'étiquette de la station accepte le **110-120 V** : certaines versions sont prévues pour le 220 V.
 - Support **SDC02** : tient le fer chaud, contient la laine de laiton pour nettoyer la panne et met la station en veille quand le fer est posé.
 - Deux poignées, chacune avec ses propres pannes :
   - **T245** (pannes C245) : la plus puissante. C'est celle à utiliser pour **les broches, les fils et la plupart des soudures**.
@@ -131,7 +132,7 @@ Choisissez et mettez en place la panne **quand la station est éteinte et la pan
   8. **État et température réglée**
   9. Poignée branchée
 
-- **Mise en veille** : quand le fer est dans son support, la station descend à **160 °C** (*Sleeping*). Reprenez le fer : il chauffe de nouveau en quelques secondes.
+- **Mise en veille** : après environ **une minute** dans son support, le fer descend à **160 °C** (*Sleeping*). Reprenez le fer : il chauffe de nouveau en quelques secondes.
   - Après **10 minutes** de veille, elle arrête de chauffer (*Shutdown*). Reprenez le fer ou appuyez sur le bouton pour la relancer.
 
   ![Illustration](../../../../assets/img/soudure/tc22_veille.webp)
@@ -148,7 +149,7 @@ Exemple : souder un module **ESP32** sur une plaque de prototypage.
 
 1. Glissez les broches dans les trous **depuis le côté sans cuivre**. Elles ressortent du **côté des pastilles** : c'est là que l'on soude.
 2. Retournez la plaque et bloquez-la dans la troisième main ou l'étau. Le module doit rester bien à plat contre la plaque.
-3. Soudez d'abord **une seule broche, dans un coin**. Vérifiez que le module est droit. S'il penche, faites fondre cette soudure et redressez-le.
+3. Soudez d'abord **une seule broche, dans un coin**. Vérifiez que le module est droit. S'il penche, faites fondre cette soudure et redressez-le **en le tenant par sa plaque** : la broche que vous chauffez est brûlante.
 4. Soudez la broche du **coin opposé**, puis toutes les autres.
 
 - Pour un composant à longues pattes (résistance, DEL), écartez légèrement les pattes derrière la plaque pour qu'il ne tombe pas. Vérifiez le sens des composants qui en ont un (DEL, condensateur chimique).
@@ -220,7 +221,7 @@ Il y a beaucoup de marge entre « pas assez » et « trop » : la soudure n'a pa
 1. Nettoyez la panne, puis **faites fondre un peu d'étain dessus** : cette couche la protège de la rouille.
 2. Posez le fer dans son support et éteignez la station avec l'**interrupteur**. Laissez refroidir la panne avant de ranger.
 3. Ramassez les pattes coupées et les restes d'étain. Ils contiennent du plomb : mettez-les dans le **contenant réservé aux déchets de soudure**, pas à la poubelle ordinaire.
-4. Essuyez le tapis avec un essuie-tout humide et arrêtez l'extracteur de fumée.
+4. Essuyez le tapis avec un essuie-tout humide, jetez celui-ci dans le même contenant et arrêtez l'extracteur de fumée.
 5. **Lavez-vous les mains** avec de l'eau et du savon.
 
 ## Entretien

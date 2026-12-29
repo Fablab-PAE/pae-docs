@@ -27,6 +27,7 @@ This guide takes you step by step through soldering electronic components with t
 - Station model: **GEEBOON TC22** (<a href="/pae-docs/pdf/geeboon-tc22.pdf" target="_blank" rel="noopener noreferrer">official manual, in Chinese, then in English from page 14</a>)
   - Adjustable temperature: **from 100 to 480 °C**
   - Power: **grounded 3-pin outlet**, mandatory
+  - Before the very first use, the person in charge checks that the station's label accepts **110-120 V**: some versions are made for 220 V.
 - **SDC02** stand: holds the hot iron, contains the brass wool used to clean the tip, and puts the station to sleep when the iron is resting in it.
 - Two handles, each with its own tips:
   - **T245** (C245 tips): the more powerful one. Use it for **pins, wires and most joints**.
@@ -131,7 +132,7 @@ Choose and fit the tip **while the station is off and the tip is cold**.
   8. **State and set temperature**
   9. Connected handle
 
-- **Sleep mode**: when the iron is in its stand, the station drops to **160 °C** (*Sleeping*). Pick up the iron: it heats up again in a few seconds.
+- **Sleep mode**: after about **one minute** in its stand, the iron drops to **160 °C** (*Sleeping*). Pick up the iron: it heats up again in a few seconds.
   - After **10 minutes** of sleep, it stops heating (*Shutdown*). Pick up the iron or press the knob to restart it.
 
   ![Illustration](../../../../assets/img/soudure/tc22_veille.webp)
@@ -148,7 +149,7 @@ Example: soldering an **ESP32** module onto a protoboard.
 
 1. Slide the pins into the holes **from the side without copper**. They come out on the **side with the pads**: that is where you solder.
 2. Turn the board over and clamp it in the helping hands or the vise. The module must stay flat against the board.
-3. First solder **a single pin, in a corner**. Check that the module is straight. If it leans, melt that joint and straighten the module.
+3. First solder **a single pin, in a corner**. Check that the module is straight. If it leans, melt that joint and straighten the module **while holding it by its board**: the pin you are heating is burning hot.
 4. Solder the pin in the **opposite corner**, then all the others.
 
 - For a component with long leads (resistor, LED), bend the leads slightly apart behind the board so it does not fall out. Check the direction of components that have one (LED, electrolytic capacitor).
@@ -220,7 +221,7 @@ There is a lot of room between "not enough" and "too much": a joint does not hav
 1. Clean the tip, then **melt a little solder onto it**: this layer protects it from rust.
 2. Put the iron in its stand and turn off the station with the **power switch**. Let the tip cool down before putting it away.
 3. Pick up the cut leads and leftover solder. They contain lead: put them in the **container for solder waste**, not in the ordinary bin.
-4. Wipe the mat with a damp paper towel and turn off the fume extractor.
+4. Wipe the mat with a damp paper towel, put the towel in the same container and turn off the fume extractor.
 5. **Wash your hands** with soap and water.
 
 ## Maintenance
