@@ -37,7 +37,7 @@ export const texts = {
 			little: { name: 'Pas assez', label: 'Cuivre nu', advice: 'Pas assez d’étain : on voit le cuivre ou le trou. Rechauffer et ajouter 1 à 3 mm d’étain.' },
 			much: { name: 'Trop', label: 'Boule', advice: 'Trop d’étain : une boule cache la broche. Chauffer et aspirer le surplus.' },
 			bridge: { name: 'Pont', label: 'Pont', advice: 'Pont : l’étain relie deux broches (court-circuit). Chauffer et retirer l’étain entre les deux.' },
-			cold: { name: 'Froide', label: 'Vide', advice: 'Soudure froide : amas terne, mal collé à la pastille. Rechauffer pastille et broche avec un peu de flux.' },
+			cold: { name: 'Froide', label: 'Vide', advice: 'Soudure froide : amas terne, mal collé. Rechauffer pastille et broche avec un peu de flux.' },
 		},
 	},
 	en: {

@@ -12,7 +12,7 @@ cd "$ROOT"; export ROOT MAIN
 mkdir -p .kit
 export ASTRO_TELEMETRY_DISABLED=1
 # Ports: this work copy's own block (`kit test` gives KIT_PORT_BASE): the browser check serves the
-# test build on BASE+1, so two sessions can test at once
+# test build on BASE+1 (and BASE+2, the illustration check), so two sessions can test at once
 BASE="${KIT_PORT_BASE:-18000}"
 
 # Work copies have no node_modules of their own: borrow the real project's.
@@ -26,7 +26,7 @@ node scripts/check-site.mjs pages
 echo "== 2/6 Pictures: originals at most 2000 px and 500 KB, no duplicate, all used, none in public/"
 node scripts/check-images.mjs
 
-node --test tests/bit-cut.test.mjs tests/workshop.test.mjs
+node --test tests/bit-cut.test.mjs tests/workshop.test.mjs tests/soldering.test.mjs
 
 echo "== 3/6 astro check (page and config errors)"
 npx --no-install astro check > .kit/test-check.log 2>&1 \
@@ -39,21 +39,30 @@ npx --no-install astro build --outDir "$ROOT/.kit/test-build" > .kit/test-build.
 
 echo "== 5/6 Internal links and images point to real files"
 node scripts/check-site.mjs links .kit/test-build
-echo "== 6/6 Browser check: the homepages, a guide and the software page, on a computer and a phone"
+echo "== 6/6 Browser check: the homepages, the guides and the software page, on a computer and a phone"
 P=$((BASE + 1))
 # astro itself (not through npx), so that stopping $PREVIEW stops the server; --ignore-lock keeps it
 # in the foreground (Astro 7 moves it to the background when an AI agent runs it)
 "$ROOT/node_modules/.bin/astro" preview --ignore-lock --outDir "$ROOT/.kit/test-build" --host 127.0.0.1 --port "$P" > .kit/test-preview.log 2>&1 &
 PREVIEW=$!
-trap 'kill $PREVIEW 2>/dev/null || true' EXIT
+PROXY=
+trap 'kill $PREVIEW $PROXY 2>/dev/null || true' EXIT
 for _ in $(seq 1 60); do grep -q "ready in" .kit/test-preview.log && break; kill -0 $PREVIEW 2>/dev/null || break; sleep 0.25; done
 kill -0 $PREVIEW 2>/dev/null || { tail -20 .kit/test-preview.log; echo "Browser check FAILED: the test site did not start (port $P busy?)"; exit 1; }
 U="http://127.0.0.1:$P/pae-docs"
-kit shots --check "$U"/{fr,en}/guides/{impression-3d,gravure-laser,decoupe-vinyle}/ "$U/fr/" "$U/en/" "$U/fr/guides/cnc-machine/" "$U/en/guides/cnc-machine/" "$U/fr/ressources/logiciels/" "$U/en/ressources/logiciels/" > .kit/test-browser.log 2>&1 \
+kit shots --check "$U"/{fr,en}/guides/{impression-3d,gravure-laser,decoupe-vinyle,soudure-electronique}/ "$U/fr/" "$U/en/" "$U/fr/guides/cnc-machine/" "$U/en/guides/cnc-machine/" "$U/fr/ressources/logiciels/" "$U/en/ressources/logiciels/" > .kit/test-browser.log 2>&1 \
   || { grep -E "FAILED|NO PLAYWRIGHT|NO BROWSER" .kit/test-browser.log; tail -5 .kit/test-preview.log
        echo "Browser check FAILED (full log: .kit/test-browser.log)"; exit 1; }
 echo "  $(grep -c "CHECK OK" .kit/test-browser.log) page views OK (computer and phone)"
-kill $PREVIEW 2>/dev/null || true; trap - EXIT
+# The soldering pictures follow the kit's illustration rules (size, text, phone, dark, keyboard, paper)
+node scripts/illustration-proxy.mjs "$((P + 1))" "$P" > .kit/test-proxy.log 2>&1 &
+PROXY=$!
+for _ in $(seq 1 40); do grep -q ready .kit/test-proxy.log && break; kill -0 $PROXY 2>/dev/null || break; sleep 0.25; done
+kit docs illustrations check "http://127.0.0.1:$((P + 1))/pae-docs"/{fr,en}/guides/soudure-electronique/ > .kit/test-illustrations.log 2>&1 \
+  || { grep -E "FAILED|ERROR|NO PLAYWRIGHT|NO BROWSER" .kit/test-illustrations.log; tail -5 .kit/test-proxy.log
+       echo "Illustration check FAILED (full log: .kit/test-illustrations.log)"; exit 1; }
+echo "  soldering illustrations OK (fr, en, computer, phone, light, dark)"
+kill $PREVIEW $PROXY 2>/dev/null || true; trap - EXIT
 rm -rf .kit/test-build
 
 echo "All checks passed."
