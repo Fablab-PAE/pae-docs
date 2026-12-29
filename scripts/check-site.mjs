@@ -99,7 +99,7 @@ function checkSoldering() {
   const problems = [];
   const expected = {
     fr: {
-      sections: ['Sécurité personnelle', 'Référence matérielle', 'Matériel nécessaire', 'Processus de travail', '1. ', '2. ', '3. ', '4. ', '5. ', '6. ', '7. ', '8. ', 'Métiers liés à la soudure électronique', 'Pour aller plus loin', 'Fiche de sécurité'],
+      sections: ['Sécurité personnelle', 'Référence matérielle', 'Matériel nécessaire', 'Processus de travail', '1. ', '2. ', '3. ', '4. ', '5. ', '6. ', '7. ', '8. ', 'Les métiers liés à la soudure électronique', 'Pour aller plus loin', 'Fiche de sécurité'],
       equipment: ['Tapis de soudure', 'Extracteur de fumée', 'Troisième main', 'Étain 60/40', 'Lunettes de protection'],
     },
     en: {
@@ -135,8 +135,13 @@ const JOBS = {
   'soudure-electronique': ['94201', '22311', '22310'],
 };
 const jobsHeading = (l, guide) => (guide === 'soudure-electronique'
-  ? { fr: 'Métiers liés à la soudure électronique', en: 'Jobs related to electronics soldering' }
-  : { fr: 'Métiers liés à cette machine', en: 'Jobs related to this machine' })[l];
+  ? { fr: 'Les métiers liés à la soudure électronique', en: 'Jobs related to electronics soldering' }
+  : { fr: 'Les métiers liés à cette machine', en: 'Jobs related to this machine' })[l];
+// The note under the table: this paragraph only (owner's words)
+const JOBS_NOTE = {
+  fr: ":::note[Bon à savoir]\nCe guide est une première découverte : il ne remplace pas une formation. La liste donne des exemples, il existe d'autres métiers et d'autres formations. Cliquez sur un métier pour lire sa fiche complète.\n:::",
+  en: ':::note[Good to know]\nThis guide is a first step: it does not replace a training program. The list gives examples, there are other jobs and other programs. Click a job to read its full page.\n:::',
+};
 const JOBS_NEXT = { fr: ['Pour aller plus loin'], en: ['To go further', 'Going further'] };
 const JOBS_URL = {
   fr: 'https://www.quebec.ca/emploi/informer-metier-profession/explorer-metiers-professions/',
@@ -161,6 +166,7 @@ function checkJobs() {
       if (at < 0) { problems.push(`${name}: no jobs section (CNP codes)`); continue; }
       if (!JOBS_NEXT[l].includes(sections[at + 1]?.[0])) problems.push(`${name}: the jobs section should be right before "${JOBS_NEXT[l][0]}"`);
       const table = sections[at][1].match(/<div class="jobs-table">\n\n([\s\S]*?)\n\n<\/div>/)?.[1] ?? '';
+      if (sections[at][1].split('</div>')[1]?.trim() !== JOBS_NOTE[l]) problems.push(`${name}: the note under the jobs table should be only JOBS_NOTE`);
       const rows = table.split('\n').slice(2).map((row) => row.split('|').slice(1, -1).map((c) => c.trim()));
       if (rows.map((r) => r[1]).join(' ') !== codes.join(' ')) problems.push(`${name}: jobs should be ${codes.join(' ')}; found ${rows.map((r) => r[1]).join(' ')}`);
       for (const [job = '', code, ...rest] of rows) {

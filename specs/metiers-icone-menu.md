@@ -1,6 +1,6 @@
 # Jobs section: icon in the page menu, new title, shorter note
 
-Status: plan ready
+Status: building
 Size: small
 Database change: no
 New settings (.env keys): none

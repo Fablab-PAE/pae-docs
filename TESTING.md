@@ -19,7 +19,8 @@ and fails on any error).
 4. In "Sur cette page" (3D printing guide), "Du filament à l'objet" and "Orientation et supports" have a small
    blue icon: hover it to read "Illustration interactive", click to go to the illustration *(auto:
    `check-toc-icons`, all guides, fr and en, computer and phone)*.
-5. In "Sur cette page", open "Métiers liés à cette machine": a table of jobs with their CNP codes, the same in
+5. In "Sur cette page", "Les métiers liés à cette machine" has a small blue briefcase *(auto:
+   `check-toc-icons`)*. Click it: a table of jobs with their CNP codes, the same in
    English *(auto: codes, links and both languages, all guides)*. Click a job: its Service Québec page opens in a new
    tab, with the same code in the address. On a phone each job is a small block.
 

@@ -207,10 +207,6 @@ What you learn with this machine is also used in these jobs. The **NOC code** (N
 
 :::note[Good to know]
 This guide is a first step: it does not replace a training program. The list gives examples, there are other jobs and other programs. Click a job to read its full page.
-
-**DVS** (DEP in French): diploma of vocational studies; **DCS** (DEC): diploma of college studies (CEGEP); **vocational qualification certificate** (CQP): earned by learning the trade at work. The number in brackets is the program's code. Some programs keep their French name, as on the Service Québec pages.
-
-Source: <a href="https://www.quebec.ca/en/employment/learn-trade-occupation/exploring-trades-occupations" target="_blank" rel="noopener noreferrer">Exploring trades and occupations</a>, Service Québec (read in December 2026).
 :::
 
 ## Going further

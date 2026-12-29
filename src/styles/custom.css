@@ -311,7 +311,7 @@
 	}
 }
 
-/* Guides, "Métiers liés à cette machine": jobs table (job, CNP code, link with the machine, programs).
+/* Guides, "Les métiers liés à cette machine": jobs table (job, CNP code, link with the machine, programs).
    On a phone it becomes a list, one block per job; the table's header is hidden there, so the code and
    the programs get a small label. */
 .sl-markdown-content .jobs-table td {
