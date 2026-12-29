@@ -189,7 +189,7 @@ Problèmes courants et solutions :
 - **Le plotter ne détecte pas le support** : le vinyle doit recouvrir le capteur à l'avant de la machine, et le levier doit être relevé.
 - **Rien ne se passe à l'envoi** : vérifiez que le plotter affiche **READY**, que le câble USB est branché et que le bon plotter est sélectionné dans Graphtec Studio 2.
 
-## Métiers liés à cette machine
+## Les métiers liés à cette machine
 
 Ce que vous apprenez avec cette machine sert aussi dans ces métiers. Le **code CNP** (Classification nationale des professions) est le numéro officiel d'un groupe de métiers au Canada : il est utile pour chercher une formation ou un emploi.
 
@@ -207,10 +207,6 @@ Ce que vous apprenez avec cette machine sert aussi dans ces métiers. Le **code 
 
 :::note[Bon à savoir]
 Ce guide est une première découverte : il ne remplace pas une formation. La liste donne des exemples, il existe d'autres métiers et d'autres formations. Cliquez sur un métier pour lire sa fiche complète.
-
-**DEP** : diplôme d'études professionnelles ; **DEC** : diplôme d'études collégiales (cégep) ; **CQP** : certificat obtenu en apprenant le métier au travail. Le numéro entre parenthèses est le code du programme.
-
-Source : <a href="https://www.quebec.ca/emploi/informer-metier-profession/explorer-metiers-professions" target="_blank" rel="noopener noreferrer">Explorer des métiers et des professions</a>, Service Québec (consulté en décembre 2026).
 :::
 
 ## Pour aller plus loin

@@ -42,16 +42,17 @@ no logins, no forms); nothing in this container is reachable from the internet. 
   skill; add its name to both patterns in `src/pages/[...slug].md.ts`. `scripts/illustration-proxy.mjs`: the test's
   stand-in that sends `/` to the homepage, so the kit's check measures the pictures' JavaScript only
 - `src/components/TocIllustrations.astro` - the small "click" icon in "Sur cette page" for the sections with an
-  interactive illustration (guides only; found automatically). Illustration added, moved or its section renamed:
+  interactive illustration, and the small briefcase for the jobs section (guides only; both found automatically). Illustration added, moved or its section renamed:
   update the expected list in `scripts/check-toc-icons.mjs`
 - `public/redirect.js` - sends `/pae-docs/` to `/pae-docs/fr/`
 - `public/sidebar-open.js` - keeps the side menu groups always open (no folding)
 - Each guide ends with a printable "Fiche de sécurité" (`<div class="safety-sheet">`, styles in
   `custom.css`); its button prints only the sheet on one A4 page (`public/print.js`).
-- Each guide has a jobs table, "Métiers liés à cette machine" (`<div class="jobs-table">`, right before "Pour aller
+- Each guide has a jobs table, "Les métiers liés à cette machine" (`<div class="jobs-table">`, right before "Pour aller
   plus loin"): job, CNP code, link with the machine, example programs, all taken from Service Québec's pages
   ("Explorer des métiers et des professions", quebec.ca; the English pages have the English-language programs and their codes). Job added,
-  removed or moved: same change in fr and en, and in `JOBS` in `scripts/check-site.mjs`. New guide: add its list there
+  removed or moved: same change in fr and en, and in `JOBS` in `scripts/check-site.mjs`. New guide: add its list there.
+  The note under the table is one paragraph, the same everywhere (`JOBS_NOTE` in the same file)
 - Guide page actions, right of each guide's title (`src/components/PageActions.astro`, via
   `PageTitle.astro`): "Copier la page" (Markdown) + menu: copy, print (whole guide,
   `public/print.js`), open in ChatGPT / Claude (public .md address).

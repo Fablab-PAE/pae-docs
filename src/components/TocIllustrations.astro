@@ -2,52 +2,68 @@
 /**
  * "Sur cette page": a small "click" icon after the name of each section that holds an interactive
  * illustration, in the list on the right (computer) and in the drop-down at the top (phone).
- * The illustrations are found in the page itself: a new one gets its icon with nothing to do here.
+ * A small briefcase does the same for the section with the jobs table (`.jobs-table`, CNP codes).
+ * Both are found in the page itself: a new one gets its icon with nothing to do here.
  *
  * Put on the guide pages by PageTitle.astro. Tests: tests/toc-illustrations.test.mjs (which
  * sections) and scripts/check-toc-icons.mjs (in a browser).
  */
-const label = Astro.locals.starlightRoute.locale === 'en' ? 'Interactive illustration' : 'Illustration interactive';
+const english = Astro.locals.starlightRoute.locale === 'en';
+const label = english ? 'Interactive illustration' : 'Illustration interactive';
+const jobsLabel = english ? 'Jobs and programs' : 'Métiers et formations';
 ---
 
 <template id="toc-illustration-icon">
 	<span class="toc-illustration" role="img" aria-label={label} title={label}></span>
 </template>
+<template id="toc-jobs-icon">
+	<span class="toc-jobs" role="img" aria-label={jobsLabel} title={jobsLabel}></span>
+</template>
 
 <script>
 	import { illustratedSections, type PageItem } from '../scripts/toc-illustrations';
 
-	const icon = document.querySelector<HTMLTemplateElement>('#toc-illustration-icon')!.content.firstElementChild!;
 	const links = [...document.querySelectorAll<HTMLAnchorElement>(':is(starlight-toc, mobile-starlight-toc) a[href^="#"]')];
 	const slugOf = (link: HTMLAnchorElement) => decodeURIComponent(link.hash.slice(1));
 	const listed = new Set(links.map(slugOf));
 
-	const items: PageItem[] = [];
-	const inPage = '.sl-markdown-content :is(h2, h3, h4, h5, h6, visual-frame, kit-illustration)';
-	for (const element of document.querySelectorAll(inPage)) {
-		if (element.matches('visual-frame, kit-illustration')) items.push({ illustration: true });
-		else if (listed.has(element.id)) items.push({ slug: element.id });
+	/** Adds the icon of a <template> after the name of each section that holds one of these elements. */
+	function markSections(template: string, holds: string) {
+		const icon = document.querySelector<HTMLTemplateElement>(template)!.content.firstElementChild!;
+		const items: PageItem[] = [];
+		for (const element of document.querySelectorAll(`.sl-markdown-content :is(h2, h3, h4, h5, h6, ${holds})`)) {
+			if (element.matches(holds)) items.push({ illustration: true });
+			else if (listed.has(element.id)) items.push({ slug: element.id });
+		}
+		const sections = new Set(illustratedSections(items));
+		for (const link of links) {
+			// The no-break space keeps the icon on the line of the last word
+			if (sections.has(slugOf(link))) (link.querySelector('span') ?? link).append('\u00a0', icon.cloneNode(true));
+		}
 	}
 
-	const sections = new Set(illustratedSections(items));
-	for (const link of links) {
-		// The no-break space keeps the icon on the line of the last word
-		if (sections.has(slugOf(link))) (link.querySelector('span') ?? link).append('\u00a0', icon.cloneNode(true));
-	}
+	markSections('#toc-illustration-icon', 'visual-frame, kit-illustration');
+	markSections('#toc-jobs-icon', '.jobs-table');
 </script>
 
 <style is:global>
-	.toc-illustration {
+	.toc-illustration,
+	.toc-jobs {
 		display: inline-block;
 		width: 1.1em;
 		height: 1.1em;
 		vertical-align: -0.2em;
 		background: var(--sl-color-text-accent);
-		-webkit-mask: var(--click-icon) no-repeat center / contain;
-		mask: var(--click-icon) no-repeat center / contain;
-		--click-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 10l4 11 2-5 5-2zM8 2v3M2 8h3M3.8 3.8l2 2M12.2 3.8l-2 2M3.8 12.2l2-2'/%3E%3C/svg%3E");
+		-webkit-mask: var(--toc-icon) no-repeat center / contain;
+		mask: var(--toc-icon) no-repeat center / contain;
+	}
+	.toc-illustration {
+		--toc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 10l4 11 2-5 5-2zM8 2v3M2 8h3M3.8 3.8l2 2M12.2 3.8l-2 2M3.8 12.2l2-2'/%3E%3C/svg%3E");
+	}
+	.toc-jobs {
+		--toc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zM8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 13h18M12 12v2'/%3E%3C/svg%3E");
 	}
 	@media (forced-colors: active) {
-		.toc-illustration { forced-color-adjust: none; background: LinkText; }
+		.toc-illustration, .toc-jobs { forced-color-adjust: none; background: LinkText; }
 	}
 </style>
