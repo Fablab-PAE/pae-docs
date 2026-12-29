@@ -1,6 +1,6 @@
 # Jobs related to each machine (CNP codes)
 
-Status: planning
+Status: plan ready
 Idea: F-1
 Size: normal
 Database change: no
@@ -22,9 +22,10 @@ The lists are the base of a later 18 × 24 inch poster (machines, CNP codes, DEP
 - Source: Service Québec, "Explorer des métiers et des professions" (quebec.ca), read on 2026-12-29.
   Every code, name and program below comes from those pages (French and English versions).
 - Section placed just before "Pour aller plus loin", so it shows in "Sur cette page".
-- The programs are shown next to each job (to confirm with the owner).
-- Soldering: the owner thought no job fits. Service Québec has one whose first listed task is
-  soldering components on circuits (CNP 94201). To confirm with the owner.
+- Owner's decision: the programs are shown now, next to each job.
+- Owner's decision: the soldering guide gets the section too, with 3 jobs (Service Québec has a job whose
+  first listed task is soldering components on circuits, CNP 94201).
+- The section also appears in the printed guide and in "Copier la page"; the safety sheet does not change.
 
 ## Current situation
 - Guides: `src/content/docs/{fr,en}/guides/*.md(x)`; plain Markdown tables are used in the guides and
@@ -33,17 +34,19 @@ The lists are the base of a later 18 × 24 inch poster (machines, CNP codes, DEP
   Markdown is copied as is, a component would be lost. So: Markdown tables, no component.
 
 ## Changes
-- `src/content/docs/fr/guides/{impression-3d,gravure-laser,decoupe-vinyle,cnc-machine}` (+ `soudure-electronique`
-  if the owner agrees): section `## Métiers liés à cette machine` before "Pour aller plus loin":
+- `src/content/docs/fr/guides/{impression-3d,gravure-laser,decoupe-vinyle,cnc-machine}` + `soudure-electronique`: section `## Métiers liés à cette machine` before "Pour aller plus loin":
   one intro sentence (skills useful in these jobs; what a CNP code is), then `<div class="jobs-table">` with a
   table `Métier | Code CNP | Lien avec la machine | Formations (exemples)`, then one note: list is not
-  complete, not a promise that the guide qualifies for the job, source + date, short meaning of DEP / AEP / ASP / DEC.
+  complete, not a promise that the guide qualifies for the job, source + date, short meaning of DEP / AEP / ASP / DEC / CQP.
+  Links are raw `<a target="_blank" rel="noopener noreferrer">`; blank lines around the table in the div.
   The job name links to its Service Québec page (new tab, `rel="noopener noreferrer"`, like other links).
 - `src/content/docs/en/guides/` same files: `## Jobs related to this machine`, same codes in the same order,
   English Service Québec pages, NOC code, DVS / STC / AVS / DCS, the English-language program and its code
   when Service Québec lists one, else the French program.
-- `src/styles/custom.css`: `.jobs-table` becomes a list on phones, like `.software-table`; code never wraps.
-- `scripts/check-site.mjs` `pages`: new check `checkJobs` (see Test plan).
+- `src/styles/custom.css`: `.jobs-table` becomes a list on phones, with its own rules: labels "CNP" / "NOC" before the
+  code and "Formations" / "Programs" before the programs (the table's header is hidden there); code never wraps.
+- `scripts/check-site.mjs`: new check `checkJobs` in `pages`, `.md` check in `links` (see Test plan); the soldering
+  guide's exact section list gets the new heading (fr, en).
 - `AGENTS.md` (where the job tables are, how to update them), `TESTING.md`, `specs/backlog.md` (poster).
 
 ### Content (code: French name / English name - link with the machine - programs fr / en)
@@ -53,7 +56,6 @@ The lists are the base of a later 18 × 24 inch poster (machines, CNP codes, DEP
 - 22211 Designers industriels / Industrial designers - draw products, build prototypes - DEC Techniques de design industriel 570C0, baccalauréat en design industriel
 - 22212 Technologues et techniciens en dessin / Drafting technologists and technicians - computer-aided drawing (CAD) - DEP Dessin industriel 5225 / Industrial Drafting 5725
 - 22301 Technologues et techniciens en génie mécanique / Mechanical engineering technologists and technicians - design prototypes, moulds, tools - DEC 241A0
-- 94111 Opérateurs de machines de traitement des matières plastiques / Plastics processing machine operators - run machines that melt and shape plastic - DEP Conduite et réglage de machines à mouler 5193 / Moulding Machine Set-up and Operation 5693
 Laser
 - 94105 Opérateurs de machines à forger et à travailler les métaux / Metalworking machine operators - includes "découpeur au laser" - DEP Tôlerie de précision 5244 / Precision Sheet Metal Work 5744
 - 53124 Artisans / Artisans - includes engravers (jewellery, glass, metal, nameplates) - DEC Techniques de métiers d'art 573A0
@@ -71,10 +73,10 @@ CNC
 - 72100 Machinistes et vérificateurs d'usinage et d'outillage / Machinists and machining & tooling inspectors - includes CNC machinists; same principles, on metal - DEP Usinage 5371 / Machining 5871, ASP Usinage sur machines-outils à commande numérique 5224 / 5724, AEP Opérations sur machines-outils à commande numérique 4214
 - 94106 Opérateurs de machines d'usinage / Machining tool operators - DEP 5371 / 5871, ASP 5224 / 5724
 - 22301 (as above) - program numerically controlled machines - DEC 241A0
-Soldering (if agreed; title "Métiers liés à la soudure électronique" / "Jobs related to electronics soldering")
+Soldering (title "Métiers liés à la soudure électronique" / "Jobs related to electronics soldering")
 - 94201 Assembleurs et vérificateurs de matériel électronique / Electronics assemblers and testers - DEP Montage de câbles et de circuits 5384 / Cable and Circuit Assembly 5884
 - 22311 Électroniciens d'entretien / Electronic maintenance technicians - DEP Réparation et service en électronique 5377
-- 22310 Technologues et techniciens en génie électronique et électrique / Electrical and electronics engineering technologists and technicians - DEC Technologie du génie électrique (243D0, 243G0)
+- 22310 Technologues et techniciens en génie électronique et électrique / Electrical and electronics engineering technologists and technicians - DEC Technologie du génie électrique : automatisation et contrôle 243D0, DEC Technologie du génie électrique : électronique programmable 243G0
 Names on the French pages use the full form of Service Québec (masculine and feminine).
 
 ## Tasks
@@ -85,11 +87,13 @@ Names on the French pages use the full form of Service Québec (masculine and fe
 
 ## Test plan
 - `checkJobs` (in `check-site.mjs pages`, no network): each listed guide has the section in fr and en, before
-  "Pour aller plus loin" / its English twin; 3 to 5 rows; each code is 5 digits and equals the code at the start of its
+  "Pour aller plus loin" / its English twin; the exact expected codes in order; 4 filled cells per row; links open in a new tab with `rel`; each code equals the code at the start of its
   quebec.ca link; fr links go to the French pages, en links to the English ones; same codes, same order in fr
   and en; one code has the same name and link in every guide of a language.
+- `links`: each guide's built `.md` holds the heading and every expected code.
 - Existing: links, `astro check`, `kit shots --check` on every guide (phone: nothing wider than the screen).
-- One time by hand, not in the tests (they never use the internet): every quebec.ca link answers 200.
+- One time by hand, not in the tests (they never use the internet): for every link (fr, en), the page answers 200 and holds the code, the job
+  name, and each program's code.
 
 ## Try it
 1. Open the CNC guide, click "Métiers liés à cette machine" in "Sur cette page": a table of 5 jobs with CNP codes. (auto: checkJobs)
@@ -98,12 +102,18 @@ Names on the French pages use the full form of Service Québec (masculine and fe
 4. Switch to English: the same jobs, same codes. (auto: checkJobs)
 
 ## Acceptance checks
-- [ ] Every agreed guide has the section in fr and en, same codes (checkJobs)
+- [ ] Every guide has the section in fr and en, same codes (checkJobs)
 - [ ] Every quebec.ca link answers 200 (one-time command)
 - [ ] Every code and program on the pages is on the matching Service Québec page (one-time command)
 - [ ] The tables read well on a computer and a phone, light and dark (screenshots)
-- [ ] "Copier la page" text contains the table (built .md file)
+- [ ] "Copier la page" text contains the table (check in `links`)
 - [ ] `scripts/test.sh` passes
+
+## Team check
+- Architect + QA: the soldering guide's exact section list in `check-site.mjs` must include the new heading.
+- QA: the test lists the exact codes per guide; the `.md` version is tested; the web check compares content, not only 200.
+- Architect: labels on phones (hidden header), links written as `<a>`, plastic moulding (94111) dropped: weak link.
+- Product: CQP explained, every program has its name and code.
 
 ## Implementation notes
 Plain, friendly words. Don't touch the safety sheets. Keep the CNC guide honest: wood only at the FabLab.
