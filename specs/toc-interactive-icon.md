@@ -1,6 +1,6 @@
 # An icon in "Sur cette page" for the sections with an interactive illustration
 
-Status: approved
+Status: building
 Idea: F-4
 Size: small
 Database change: no

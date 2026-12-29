@@ -26,7 +26,7 @@ node scripts/check-site.mjs pages
 echo "== 2/6 Pictures: originals at most 2000 px and 500 KB, no duplicate, all used, none in public/"
 node scripts/check-images.mjs
 
-node --test tests/bit-cut.test.mjs tests/workshop.test.mjs tests/soldering.test.mjs
+node --test tests/bit-cut.test.mjs tests/workshop.test.mjs tests/soldering.test.mjs tests/toc-illustrations.test.mjs
 
 echo "== 3/6 astro check (page and config errors)"
 npx --no-install astro check > .kit/test-check.log 2>&1 \
@@ -51,7 +51,7 @@ trap 'kill $PREVIEW $PROXY $PICTURES 2>/dev/null || true' EXIT
 for _ in $(seq 1 60); do grep -q "ready in" .kit/test-preview.log && break; kill -0 $PREVIEW 2>/dev/null || break; sleep 0.25; done
 kill -0 $PREVIEW 2>/dev/null || { tail -20 .kit/test-preview.log; echo "Browser check FAILED: the test site did not start (port $P busy?)"; exit 1; }
 U="http://127.0.0.1:$P/pae-docs"
-# Two independent browser checks, side by side (each has its own log; both must pass):
+# Three browser checks, the first beside the others (each has its own log; all must pass):
 # 1. the soldering pictures follow the kit's illustration rules (size, text, phone, dark, keyboard, paper)
 node scripts/illustration-proxy.mjs "$((P + 1))" "$P" > .kit/test-proxy.log 2>&1 &
 PROXY=$!
@@ -63,12 +63,17 @@ FAILED=0
 kit shots --check "$U"/{fr,en}/guides/{impression-3d,gravure-laser,decoupe-vinyle,soudure-electronique}/ "$U/fr/" "$U/en/" "$U/fr/guides/cnc-machine/" "$U/en/guides/cnc-machine/" "$U/fr/ressources/logiciels/" "$U/en/ressources/logiciels/" > .kit/test-browser.log 2>&1 \
   || { grep -E "FAILED|NO PLAYWRIGHT|NO BROWSER" .kit/test-browser.log || true; tail -5 .kit/test-preview.log
        echo "Browser check FAILED (full log: .kit/test-browser.log)"; FAILED=1; }
+# 3. "Sur cette page": the icon of the sections with an interactive illustration
+node scripts/check-toc-icons.mjs "$U" > .kit/test-toc-icons.log 2>&1 \
+  || { grep -E "FAILED|NO PLAYWRIGHT|Error" .kit/test-toc-icons.log || true
+       echo "Section icons check FAILED (full log: .kit/test-toc-icons.log)"; FAILED=1; }
 wait $PICTURES \
   || { grep -E "FAILED|ERROR|NO PLAYWRIGHT|NO BROWSER" .kit/test-illustrations.log || true; tail -5 .kit/test-proxy.log
        echo "Illustration check FAILED (full log: .kit/test-illustrations.log)"; FAILED=1; }
 [ $FAILED -eq 0 ] || exit 1
 echo "  $(grep -c "CHECK OK" .kit/test-browser.log) page views OK (computer and phone)"
 echo "  soldering illustrations OK (fr, en, computer, phone, light, dark)"
+echo "  section icons OK on $(grep -c "CHECK OK" .kit/test-toc-icons.log) guide views"
 kill $PREVIEW $PROXY 2>/dev/null || true; trap - EXIT
 rm -rf .kit/test-build
 
