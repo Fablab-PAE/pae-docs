@@ -1,6 +1,6 @@
 # Jobs and programs: add the owner's own list
 
-Status: tests passed
+Status: ready to merge
 Idea: F-5
 Size: normal
 Database change: no
@@ -52,7 +52,7 @@ PAMT links go into the laser, vinyl, CNC and soldering guides, each for the trad
 
 ## Changes
 Link form, as today: `<a href="..." target="_blank" rel="noopener noreferrer">`. English cells: "(page in French)" after a French page.
-PAMT cells: fr `Apprentissage payé en entreprise (PAMT) : <a>Ébéniste</a>`; en `Paid workplace apprenticeship (PAMT): <a>Ébéniste</a> (cabinetmaker, page in French)`.
+PAMT cells (after the review): `PAMT : <a>Ébéniste</a>`, en `PAMT: <a>Ébéniste</a> (cabinetmaker, page in French)`; one sentence above the table says what the PAMT is.
 CQP = `https://www.quebec.ca/emploi/perfectionner/gagner-experience/obtenir-certificat-metier-non-reglemente/certificat-qualification-professionnelle/`
 
 - `impression-3d.mdx`
@@ -68,7 +68,7 @@ CQP = `https://www.quebec.ca/emploi/perfectionner/gagner-experience/obtenir-cert
   - 72311: + PAMT Ébéniste - CQP`ebeniste`
   - 72100: + PAMT Machiniste sur machine-outil à commande numérique - CQP`machiniste-machine-outil-commande-numerique`
   - 22301: + Cours Programmation CNC avec CATIA v5, ÉNA (Longueuil) - same ÉNA page
-  - new last row 22302 (same name and link as in the 3D guide): improve production, program machines and robots driven by computer - DEC Technologie du génie industriel (235B0)
+  - new last row 22302 (same name and link as in the 3D guide): improve production, program machines and robots driven by computer - DEC Techniques de génie mécanique (241A0), DEC Technologie du génie industriel (235B0)
 - `soudure-electronique.mdx`
   - 94201: + PAMT Assembleur / assembleuse en électronique - CQP`assembleuse-assembleur-electronique`
   - 22310: + AEC Robotique industrielle (ELJ.3Q), ÉNA (Longueuil) - https://www.ena.ca/formation-adultes/attestations-etudes-collegiales/robotique-industrielle
@@ -76,7 +76,7 @@ CQP = `https://www.quebec.ca/emploi/perfectionner/gagner-experience/obtenir-cert
   - `JOBS`: 22302 at the end of the CNC list
   - every `<a` of every cell: https, exact host in an allowed list (www.quebec.ca, www.collegeahuntsic.qc.ca, www.ena.ca), new tab, `rel`; the job name stays on quebec.ca only
   - `JOBS_PROGRAMS`: guide -> code -> links of the programs cell; the exact set is compared, in fr and en
-  - a link of the CQP pages must come right after "(PAMT) : " / "(PAMT): "
+  - a link of the CQP pages must start its entry with "PAMT : " / "PAMT: "; the sentence on the PAMT is above every table that has one
 - `specs/backlog.md`: line for the Thetford program.
 - `src/styles/custom.css`: only if the longer cells read badly.
 - `AGENTS.md` (jobs line: sources now include the colleges and PAMT), `TESTING.md` (step 5).
@@ -100,12 +100,17 @@ CQP = `https://www.quebec.ca/emploi/perfectionner/gagner-experience/obtenir-cert
 5. Switch to English: same jobs, same codes. (auto: checkJobs)
 
 ## Acceptance checks
-- [ ] Every program in "Changes" is in the fr and en pages (`checkJobs`, seen failing first)
-- [ ] Every program link answers 200 and shows the program (one-time script)
-- [ ] The tables read well on a computer and a phone (screenshots)
-- [ ] `scripts/test.sh` passes
+- [x] Every program in "Changes" is in the fr and en pages (`checkJobs`, seen failing first): 20 problems before, ok after; 2 broken pages refused
+- [x] Every program link answers 200 and shows the program - one-time script, 2026-12-29: 12 addresses, 0 problems
+- [x] The tables read well on a computer (light) and a phone (dark), 5 guides, fr and en - `.kit/shots/jobs-*.png`; printed: `.kit/shots/print-cnc.pdf`, page 44
+- [x] `scripts/test.sh` passes - `kit test` on the final pages: "All checks passed", 28 page views
 
 ## Team check
 - Product: table "Where each entry of the owner's list goes"; one more "Try it" step.
 - All three asked where robotics and coding go: owner chose no coding, robotics in the soldering guide.
 - Architect: exact list of allowed sites. QA: "(PAMT)" and each cell's exact links are tested.
+
+## Review
+Code review (medium): no bug. Fixed: PAMT explained above the table and shorter cells; full trade names in English;
+DEC 241A0 also in the CNC row of job 22302; college sites allowed in the programs column only.
+Not changed: DVS 5362 (French name) for job 94219 in English: Service Québec's English page lists only that one.
