@@ -160,6 +160,7 @@ function checkJobs() {
       if (rows.map((r) => r[1]).join(' ') !== codes.join(' ')) problems.push(`${name}: jobs should be ${codes.join(' ')}; found ${rows.map((r) => r[1]).join(' ')}`);
       for (const [job = '', code, ...rest] of rows) {
         if (rest.length !== 2 || rest.some((c) => !c)) problems.push(`${name}: job ${code} should have 4 filled cells`);
+        if ([job, ...rest].join(' ').match(/<a href="(?!https:\/\/www\.quebec\.ca\/)/)) problems.push(`${name}: job ${code} has an empty or wrong link`);
         const url = job.match(/^<a href="([^"]+)" target="_blank" rel="noopener noreferrer">[^<]+<\/a>$/)?.[1] ?? '';
         if (!url.startsWith(`${JOBS_URL[l]}${code}-`)) problems.push(`${name}: job ${code} should link to its Service Québec page, in a new tab`);
         if ((seen[code] ??= job) !== job) problems.push(`${name}: job ${code} has another name or link in another guide`);
