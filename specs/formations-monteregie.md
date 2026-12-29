@@ -1,6 +1,6 @@
 # Where to train near Longueuil, in every guide
 
-Status: planning
+Status: plan ready
 Size: normal
 Database change: no
 New settings (.env keys): none
@@ -57,7 +57,7 @@ company, through a Services Québec office.
     d'équipements de production (5362), 5884 -> DVS Montage de câbles et de circuits (5384).
 - The 5 guides, fr + en: after the jobs table and before the "Bon à savoir" note:
   `### Où suivre ces formations près de Longueuil` / `### Where to take these programs near Longueuil`; one sentence
-  (what the list is, checked in December 2026, click a centre for the next dates and to register); in guides with a PAMT, one
+  (vocational programs only, not college or university, checked in December 2026, click a centre for the next dates and to register); in guides with a PAMT, one
   sentence: no centre, it is done in a company, link to Québec.ca "Devenir apprenti";
   then `<div class="training-table">` with a Markdown table: program | centres (`<br />` between centres,
   `<a target="_blank" rel="noopener noreferrer">centre</a> (city)`).
@@ -65,8 +65,11 @@ company, through a Services Québec office.
   en adds a row for the program in English when there is one (5844, 5871), first, and marks the others "in French".
 - `scripts/check-site.mjs`: `JOBS` 3D order; `TRAINING` (guide -> rows and centre ids, per language) and `checkTraining()`:
   heading, exact rows, exact links in order, new tab, city after each centre, every DEP/DVS of the jobs table has a row
-  and the reverse, no dropped code (5224, 5724, 4214, 5313) in any guide. `checkJobs()`: the note is after the new part.
-- `src/styles/custom.css`: `.training-table`: like the jobs table, blocks on a phone.
+  and the reverse (en pairs 5844 -> 5344 and 5871 -> 5371 declared: the French row comes with the English one), no dropped
+  code (5224, 5724, 4214, 5313, 5725, 5744, 5862, 5884) in any guide, the PAMT sentence and its exact link only in guides
+  with a PAMT, order jobs table / h3 / training table / note. `checkJobs()`: the note is read after the last `</div>`.
+  Built `.md` of each guide holds the heading and every centre link.
+- `src/styles/custom.css`: `.training-table`: its own class (`jobs-table` would add a second briefcase); on a phone: blocks, no header row, program in bold.
 - `AGENTS.md`: the training table, how to check it again (AdmissionFP). `TESTING.md`: one step. `specs/backlog.md`: DEC / AEC line.
 
 ## Tasks
@@ -83,13 +86,21 @@ opened once by hand before the merge.
 ## Try it
 1. 3D guide, "Les métiers liés à cette machine": "Designers industriels" is the last job. (auto: checkJobs)
 2. CNC guide, same section: under the jobs, "Où suivre ces formations près de Longueuil" lists 4 centres for "Usinage". (auto: checkTraining)
-3. Click "École professionnelle de Saint-Hyacinthe": its AdmissionFP page opens in a new tab with the next dates.
-4. Switch to English: the same part, plus the program in English at Rosemount Technology Centre. (auto: checkTraining)
+3. Same table: no more "ASP" or "AEP"; vinyl guide: "DEP Printing (5813), en anglais". (auto: checkTraining)
+4. Click "École professionnelle de Saint-Hyacinthe": its AdmissionFP page opens in a new tab with the next dates.
+5. On a phone: each program and its centres read without sliding sideways. (auto: browser check)
+6. Switch to English: the same part, plus the program in English at Rosemount Technology Centre. (auto: checkTraining)
 
 ## Acceptance checks
 - [ ] 22211 is the last row of the 3D jobs table, fr and en
 - [ ] Every guide has the training table, exact programs and centres, fr and en
-- [ ] Every link opens the right centre and program, with a group listed (opened again just before the merge)
+- [ ] Every link opens the right centre and program, with a group listed (all fr and en addresses opened again just before the merge, date and result noted here)
 - [ ] No program that is no longer offered is left
 - [ ] Tables readable on a computer and a phone
 - [ ] `scripts/test.sh` passes
+
+## Team check
+- QA: English versions no longer offered join the banned codes; the PAMT sentence and the "Copier la page" text are checked; every
+  fr and en address is opened again before the merge.
+- Architect: the en pages need program pairs (5844/5344, 5871/5371); the note check reads after the last block; own style class.
+- Product: say that college programs are not listed; tell the owner that "popular" was not measured (closest first).
