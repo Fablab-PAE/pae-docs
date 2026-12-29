@@ -134,7 +134,9 @@ const JOBS = {
   'cnc-machine': ['72311', '94124', '72100', '94106', '22301'],
   'soudure-electronique': ['94201', '22311', '22310'],
 };
-const JOBS_HEADING = { fr: /^Métiers liés à (?:cette machine|la soudure électronique)$/, en: /^Jobs related to (?:this machine|electronics soldering)$/ };
+const jobsHeading = (l, guide) => (guide === 'soudure-electronique'
+  ? { fr: 'Métiers liés à la soudure électronique', en: 'Jobs related to electronics soldering' }
+  : { fr: 'Métiers liés à cette machine', en: 'Jobs related to this machine' })[l];
 const JOBS_NEXT = { fr: ['Pour aller plus loin'], en: ['To go further', 'Going further'] };
 const JOBS_URL = {
   fr: 'https://www.quebec.ca/emploi/informer-metier-profession/explorer-metiers-professions/',
@@ -142,17 +144,20 @@ const JOBS_URL = {
 };
 
 // Jobs section of every guide (fr and en): right before "Pour aller plus loin", the expected codes, no
-// empty cell, links to the job's Service Québec page in a new tab, one name and link per code
+// empty cell, links to the job's Service Québec page in a new tab, one name and link per code, as many
+// programs per job in fr and en
 function checkJobs() {
   const problems = [];
+  const programs = {}; // guide and code -> number of programs, the same in fr and en
   for (const l of LANGS) {
     const seen = {}; // code -> name and link, the same in every guide
     for (const f of walk(join(DOCS, l, 'guides'))) {
       const name = relative(DOCS, f);
-      const codes = JOBS[relative(join(DOCS, l, 'guides'), f).replace(/\.mdx?$/, '')];
+      const guide = relative(join(DOCS, l, 'guides'), f).replace(/\.mdx?$/, '');
+      const codes = JOBS[guide];
       if (!codes) { problems.push(`${name}: no expected jobs for this guide (JOBS in scripts/check-site.mjs)`); continue; }
       const sections = readFileSync(f, 'utf8').split(/^## /m).slice(1).map((s) => [s.split('\n')[0], s]);
-      const at = sections.findIndex(([title]) => JOBS_HEADING[l].test(title));
+      const at = sections.findIndex(([title]) => title === jobsHeading(l, guide));
       if (at < 0) { problems.push(`${name}: no jobs section (CNP codes)`); continue; }
       if (!JOBS_NEXT[l].includes(sections[at + 1]?.[0])) problems.push(`${name}: the jobs section should be right before "${JOBS_NEXT[l][0]}"`);
       const table = sections[at][1].match(/<div class="jobs-table">\n\n([\s\S]*?)\n\n<\/div>/)?.[1] ?? '';
@@ -163,6 +168,8 @@ function checkJobs() {
         if ([job, ...rest].join(' ').match(/<a href="(?!https:\/\/www\.quebec\.ca\/)/)) problems.push(`${name}: job ${code} has an empty or wrong link`);
         const url = job.match(/^<a href="([^"]+)" target="_blank" rel="noopener noreferrer">[^<]+<\/a>$/)?.[1] ?? '';
         if (!url.startsWith(`${JOBS_URL[l]}${code}-`)) problems.push(`${name}: job ${code} should link to its Service Québec page, in a new tab`);
+        const count = rest[1]?.split('<br />').length;
+        if ((programs[`${guide} ${code}`] ??= count) !== count) problems.push(`${name}: job ${code} does not have the same number of programs as in ${LANGS[0]}`);
         if ((seen[code] ??= job) !== job) problems.push(`${name}: job ${code} has another name or link in another guide`);
       }
     }
@@ -237,8 +244,9 @@ function checkLinks(dist) {
       const leak = readFileSync(dirname(file) + '.md', 'utf8').match(/^(?:import .+ from |<[A-Z]\w*[ />]).*$/m);
       if (leak) problems.push(`${relative(dist, dirname(file))}.md: component code leaked into Markdown: ${leak[0]}`);
       // "Copier la page" includes the jobs table
-      const jobs = readFileSync(dirname(file) + '.md', 'utf8').split(/^## /m).find((s) => JOBS_HEADING[lang].test(s.split('\n')[0])) ?? '';
-      const missing = (JOBS[relative(join(dist, lang, 'guides'), dirname(file))] ?? []).filter((c) => !jobs.includes(`| ${c} |`));
+      const guide = relative(join(dist, lang, 'guides'), dirname(file));
+      const jobs = readFileSync(dirname(file) + '.md', 'utf8').split(/^## /m).find((s) => s.split('\n')[0] === jobsHeading(lang, guide)) ?? '';
+      const missing = (JOBS[guide] ?? []).filter((c) => !jobs.includes(`| ${c} |`));
       if (missing.length) problems.push(`${relative(dist, dirname(file))}.md: jobs missing: ${missing.join(' ')}`);
     }
     // Soldering guide: its two illustrations and the station's manual; last guide of the menu, last machine card
