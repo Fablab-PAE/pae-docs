@@ -204,6 +204,23 @@ What you learn with this machine is also used in these jobs. The **NOC code** (N
 
 </div>
 
+### Where to take these programs near Longueuil
+
+These centres in and around Longueuil offer the vocational programs (DVS, *DEP* in French) of the table (list checked in December 2026). College and university programs are not listed. Click a centre to see the next dates and to register.
+
+A PAMT is not done in a centre, but in a company: read on Québec.ca <a href="https://www.quebec.ca/en/employment/on-the-job-training/gaining-experience/obtaining-certificate-non-regulated-trade/workplace-apprenticeship/becoming-apprentice" target="_blank" rel="noopener noreferrer">how to become an apprentice</a>.
+
+<div class="training-table">
+
+| Program | Training centres |
+| --- | --- |
+| DVS Computer Graphics (5844), in English | <a href="https://www.admissionfp.com/organismes-scolaires/cfp/887405/dep/5844/groupes?langue=en" target="_blank" rel="noopener noreferrer">Rosemount Technology Centre</a> (Montréal) |
+| DVS Infographie (5344), in French | <a href="https://www.admissionfp.com/organismes-scolaires/cfp/864490/dep/5344/groupes?langue=en" target="_blank" rel="noopener noreferrer">CFP Pierre-Dupuy</a> (Longueuil)<br /><a href="https://www.admissionfp.com/organismes-scolaires/cfp/861430/dep/5344/groupes?langue=en" target="_blank" rel="noopener noreferrer">Centre Bernard-Gariépy</a> (Sorel-Tracy) |
+| DVS Opération d'équipements de production (5362), in French | <a href="https://www.admissionfp.com/organismes-scolaires/cfp/866470/dep/5362/groupes?langue=en" target="_blank" rel="noopener noreferrer">CRIF</a> (Granby, wood products)<br /><a href="https://www.admissionfp.com/organismes-scolaires/cfp/861430/dep/5362/groupes?langue=en" target="_blank" rel="noopener noreferrer">Centre Bernard-Gariépy</a> (Sorel-Tracy) |
+| DVS Printing (5813), in English | <a href="https://www.admissionfp.com/organismes-scolaires/cfp/887405/dep/5813/groupes?langue=en" target="_blank" rel="noopener noreferrer">Rosemount Technology Centre</a> (Montréal) |
+
+</div>
+
 :::note[Good to know]
 This guide is a first step: it does not replace a training program. The list gives examples, there are other jobs and other programs. Click a job to read its full page.
 :::

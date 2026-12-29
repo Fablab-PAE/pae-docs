@@ -311,6 +311,39 @@
 	}
 }
 
+/* Guides, under the jobs table: training centres near Longueuil (program, centres). On a phone, one block per program. */
+.sl-markdown-content .training-table td {
+	vertical-align: top;
+}
+.sl-markdown-content .training-table td:first-child {
+	width: 40%;
+	font-weight: 600;
+}
+@media (max-width: 50rem) {
+	.training-table :is(table, tbody, tr, td) {
+		display: block;
+		width: 100%;
+	}
+	.sl-markdown-content .training-table td:first-child {
+		width: 100%;
+	}
+	.training-table thead {
+		display: none;
+	}
+	.training-table tr {
+		padding-block: 0.75rem;
+		border-bottom: 1px solid var(--sl-color-hairline);
+		background: none;
+	}
+	.training-table td {
+		border: none;
+		padding: 0;
+	}
+	.training-table td + td {
+		margin-top: 0.25rem;
+	}
+}
+
 /* Guides, "Les métiers liés à cette machine": jobs table (job, CNP code, link with the machine, programs).
    On a phone it becomes a list, one block per job; the table's header is hidden there, so the code and
    the programs get a small label. */

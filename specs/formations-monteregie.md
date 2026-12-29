@@ -18,7 +18,7 @@ Restart needed after merge: no
 - Private colleges. Start dates and prices in the pages (they change; the linked page shows them).
 
 ## Assumptions
-- "Near": Longueuil and the Montérégie first, Granby next, then Montréal / Laval only when fewer than two centres are closer.
+- "Near": Longueuil and the Montérégie (and Granby); Montréal / Laval only when fewer than two of those offer the program. Closest first.
 - Under the jobs table, a second small table (program -> centres) instead of links inside the jobs table: the same
   program appears in several jobs, and the Machinistes cell is already long.
 - Link target: the centre's page for that program on AdmissionFP (the registration site of Québec's vocational training),
@@ -31,7 +31,7 @@ All 18 opened: right centre, right program, groups listed.
 | Program | Centres, in order (id) | Seen |
 | --- | --- | --- |
 | DEP Infographie 5344 | CFP Pierre-Dupuy, Longueuil (864490); Centre Bernard-Gariépy, Sorel-Tracy (861430) | places, continuous entry; 11 Jan 2027 |
-| DEP Dessin industriel 5225 | École professionnelle des métiers, Saint-Jean-sur-Richelieu (863460); CIMME, LaSalle (763413); École des métiers du Sud-Ouest-de-Montréal (762414) | places, continuous entry; 18 Jan; 11 Jan 2027 |
+| DEP Dessin industriel 5225 | École des métiers du Sud-Ouest-de-Montréal (762414); CIMME, LaSalle (763413); École professionnelle des métiers, Saint-Jean-sur-Richelieu (863460) | 11 Jan; 18 Jan 2027; places, continuous entry |
 | DEP Usinage 5371 | Pierre-Dupuy (864490); École professionnelle des métiers (863460); École professionnelle de Saint-Hyacinthe (862423); Bernard-Gariépy (861430) | current group FULL at Pierre-Dupuy; places at the others, 25 Jan 2027 |
 | DEP Opération d'équipements de production 5362 | CRIF, Granby (866470), wood products; Bernard-Gariépy (861430) | 27 Jan 2027; places, date to be set |
 | DEP Tôlerie de précision 5244 | École des métiers de l'aérospatiale de Montréal (762494), the only one in the region | places, continuous entry |

@@ -50,11 +50,17 @@ no logins, no forms); nothing in this container is reachable from the internet. 
   `custom.css`); its button prints only the sheet on one A4 page (`public/print.js`).
 - Each guide has a jobs table, "Les métiers liés à cette machine" (`<div class="jobs-table">`, right before "Pour aller
   plus loin"): job, CNP code, link with the machine, example programs. Jobs and most programs come from Service Québec's pages
-  ("Explorer des métiers et des professions", quebec.ca; the English pages have the English-language programs and their codes);
+  ("Explorer des métiers et des professions", quebec.ca; the English pages have the English-language program and its code
+  when it is offered around Longueuil, else the French one);
   a few link to a paid apprenticeship (PAMT, quebec.ca) or to a college program: check on the college's own site that it is
   still offered before adding it, and add its link to `JOBS_PROGRAMS` (new site: `PROGRAM_HOSTS`) in `scripts/check-site.mjs`. Job added,
   removed or moved: same change in fr and en, and in `JOBS` in `scripts/check-site.mjs`. New guide: add its list there.
-  The note under the table is one paragraph, the same everywhere (`JOBS_NOTE` in the same file)
+  The note at the end of the section is one paragraph, the same everywhere (`JOBS_NOTE` in the same file)
+- Between that table and the note: "Où suivre ces formations près de Longueuil" (`<div class="training-table">`): each DEP / DVS
+  of the jobs table and the centres that offer it, closest first (Longueuil, Montérégie, then Montréal / Laval). Links go to
+  AdmissionFP (`admissionfp.com/organismes-scolaires/cfp/<centre>/dep/<code>/groupes`, `?langue=en` in English). List only what
+  has a group there (not RAC only), never from memory. Last checked: December 2026; check it again once a year and change the
+  date in the 10 pages. Lists: `CENTRES`, `PROGRAMS`, `TRAINING`, `NOT_OFFERED` in `scripts/check-site.mjs`; same change in fr and en
 - Guide page actions, right of each guide's title (`src/components/PageActions.astro`, via
   `PageTitle.astro`): "Copier la page" (Markdown) + menu: copy, print (whole guide,
   `public/print.js`), open in ChatGPT / Claude (public .md address).
