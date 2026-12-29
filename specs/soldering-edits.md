@@ -1,6 +1,6 @@
 # Soldering guide: owner's edits
 
-Status: building
+Status: ready to merge
 Size: small
 Database change: no
 New settings (.env keys): none
@@ -29,7 +29,11 @@ off, it stops on the last picture. (The kit's rule is "no loop": owner's choice 
 3. Turn off "En boucle": it stops on the finished joint.
 
 ## Acceptance checks
-- [ ] Every edit of the owner's list is in fr, and its translation in en
-- [ ] The loop plays, pauses and stops as described
-- [ ] The safety sheet still prints on one page
-- [ ] `scripts/test.sh` passes
+- [x] Every edit of the owner's list is in fr, and its translation in en - proof: diff reread in fr and en; section list in check-site.mjs
+- [x] The loop plays, pauses and stops as described - proof: tests/soldering.test.mjs, and a real browser in fr and en (starts again, pauses, stops at 5.0 s when off)
+- [x] The safety sheet still prints on one page - proof: printed to PDF: 1 page in fr and en
+- [x] `scripts/test.sh` passes - proof: kit test: All checks passed
+
+## Review
+Code review (low): nothing found. With Troubleshooting (owner's choice) goes the advice to stop using the
+station when an error message comes back; the safety sheet still says to report any malfunction.
