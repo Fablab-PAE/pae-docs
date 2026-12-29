@@ -129,9 +129,9 @@ function checkSoldering() {
 // Job added or removed in a guide: change the list here too.
 const JOBS = {
   'impression-3d': ['22302', '22211', '22212', '22301'],
-  'gravure-laser': ['94105', '53124', '94219', '52120'],
-  'decoupe-vinyle': ['52111', '94219', '73200', '52120', '94150'],
-  'cnc-machine': ['72311', '94124', '72100', '94106', '22301', '22302'],
+  'gravure-laser': ['52120', '94105', '94219'],
+  'decoupe-vinyle': ['52111', '94219', '52120', '94150'],
+  'cnc-machine': ['94124', '72100', '94106', '22302'],
   'soudure-electronique': ['94201', '22311', '22310'],
 };
 const jobsHeading = (l, guide) => (guide === 'soudure-electronique'
@@ -159,9 +159,7 @@ const JOBS_PROGRAMS = {
   'gravure-laser 94105': [`${PAMT_URL}operateur-regleur-machines-tolerie`],
   'decoupe-vinyle 94219': [`${PAMT_URL}enseigniste`],
   'decoupe-vinyle 94150': [`${PAMT_URL}technicienne-technicien-impression-numerique`, `${PAMT_URL}pressiere-pressier-presse-serigraphique`],
-  'cnc-machine 72311': [`${PAMT_URL}ebeniste`],
-  'cnc-machine 72100': [`${PAMT_URL}machiniste-machine-outil-commande-numerique`],
-  'cnc-machine 22301': [`${ENA_URL}formations-courtes/catia-v5`],
+  'cnc-machine 72100': [`${ENA_URL}formations-courtes/catia-v5`, `${PAMT_URL}machiniste-machine-outil-commande-numerique`],
   'soudure-electronique 94201': [`${PAMT_URL}assembleuse-assembleur-electronique`],
   'soudure-electronique 22310': [`${ENA_URL}attestations-etudes-collegiales/robotique-industrielle`],
 };

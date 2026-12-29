@@ -1,6 +1,6 @@
 # Jobs tables: remove four jobs, graphic designers first in the laser guide
 
-Status: plan ready
+Status: building
 Size: small
 Database change: no
 New settings (.env keys): none
@@ -12,9 +12,9 @@ Shorter jobs tables, as the owner asked, in French and in English.
 ## Changes
 - `src/content/docs/{fr,en}/guides/gravure-laser.mdx`: remove 53124 (Artisans); 52120 (Designers graphiques) becomes the first row.
 - `src/content/docs/{fr,en}/guides/decoupe-vinyle.md`: remove 73200 (Installateurs d'équipement).
-- `src/content/docs/{fr,en}/guides/cnc-machine.mdx`: remove 72311 (Ébénistes, with its PAMT) and 22301 (génie mécanique, with its CATIA course).
+- `src/content/docs/{fr,en}/guides/cnc-machine.mdx`: remove 72311 (Ébénistes, with its PAMT) and 22301 (génie mécanique, its CATIA course moves to 72100, Machinistes, before the PAMT: owner's decision).
 - `scripts/check-site.mjs`: `JOBS` lists: laser 52120 94105 94219; vinyl 52111 94219 52120 94150; CNC 94124 72100 94106 22302.
-  `JOBS_PROGRAMS`: no more `cnc-machine 72311` and `cnc-machine 22301`.
+  `JOBS_PROGRAMS`: no more `cnc-machine 72311` and `cnc-machine 22301`; the CATIA link joins `cnc-machine 72100`.
 - `TESTING.md`: the PAMT example becomes "Machinistes".
 - 22301 stays in the 3D printing guide.
 
