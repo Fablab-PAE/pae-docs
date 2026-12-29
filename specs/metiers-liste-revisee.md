@@ -1,6 +1,6 @@
 # Jobs and programs: add the owner's own list
 
-Status: plan ready
+Status: building
 Idea: F-5
 Size: normal
 Database change: no
