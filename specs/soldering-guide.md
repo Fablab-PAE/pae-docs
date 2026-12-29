@@ -1,6 +1,6 @@
 # Fifth guide: soldering (GEEBOON TC22 station)
 
-Status: docs
+Status: ready to merge
 Size: normal
 Database change: no
 New settings (.env keys): none
@@ -118,13 +118,13 @@ small interactive pictures that show the right gesture and the right shape (the 
 6. At the bottom, print the safety sheet: one A4 page.
 
 ## Acceptance checks
-- [ ] The guide exists in fr and en with the same sections as the other guides
-- [ ] Equipment list has at least: mat, fume extractor, holder, 60/40 solder
-- [ ] Station steps match the official manual
-- [ ] Both illustrations pass `kit docs illustrations check` in fr and en
-- [ ] The safety sheet prints on one A4 page
-- [ ] "Copier la page" has no component code
-- [ ] `scripts/test.sh` passes
+- [x] The guide exists in fr and en with the same sections as the other guides - proof: check-site.mjs pages (sections in order, fr = en)
+- [x] Equipment list has at least: mat, fume extractor, holder, 60/40 solder - proof: check-site.mjs pages (equipment list)
+- [x] Station steps match the official manual - proof: compared with the manual (5 °C per notch, 160 °C, 60 s, 10 min); figures kept by check-site.mjs
+- [x] Both illustrations pass `kit docs illustrations check` in fr and en - proof: kit docs illustrations check in scripts/test.sh; every state looked at
+- [x] The safety sheet prints on one A4 page - proof: printed to PDF from the button: 1 page in fr and in en
+- [x] "Copier la page" has no component code - proof: check-site.mjs links (no component code in any guide's .md)
+- [x] `scripts/test.sh` passes - proof: kit test: All checks passed
 
 ## Team check
 - Product: the first illustration also shows the back of the board, as asked; the word "volcano" in
@@ -137,3 +137,10 @@ small interactive pictures that show the right gesture and the right shape (the 
 ## Implementation notes
 Copy the wording of existing guides (safety boxes, sheet, contacts). French: narrow style as in
 the others ("350 °C", "0,8 mm").
+
+## Review
+Code review (medium), all fixed: where to hold a module while straightening it (burn); voltage check
+before first use; sleep delay of about one minute; soldering added to REVIEW.md's machine order; used
+paper towel goes with the lead waste. Screens: safety sheet cut to one page, homepage picture redone.
+Extra file: `scripts/illustration-proxy.mjs`. The kit's illustration check compares with `/`, which is
+empty on this site; the kit itself could take the site's base into account.
