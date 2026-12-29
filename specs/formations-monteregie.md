@@ -1,6 +1,6 @@
 # Where to train near Longueuil, in every guide
 
-Status: building
+Status: ready to merge
 Size: normal
 Database change: no
 New settings (.env keys): none
@@ -92,15 +92,19 @@ opened once by hand before the merge.
 6. Switch to English: the same part, plus the program in English at Rosemount Technology Centre. (auto: checkTraining)
 
 ## Acceptance checks
-- [ ] 22211 is the last row of the 3D jobs table, fr and en
-- [ ] Every guide has the training table, exact programs and centres, fr and en
-- [ ] Every link opens the right centre and program, with a group listed (all fr and en addresses opened again just before the merge, date and result noted here)
-- [ ] No program that is no longer offered is left
-- [ ] Tables readable on a computer and a phone
-- [ ] `scripts/test.sh` passes
+- [x] 22211 is the last row of the 3D jobs table, fr and en: `checkJobs`; `.kit/shots/metiers-impression-3d-fr.png`
+- [x] Every guide has the training table, exact programs and centres, fr and en: `checkTraining`, failing first (21 problems), then ok; 3 broken pages refused
+- [x] Every link opens the right centre and program, with a group listed (2026-12-29: all 36 fr and en addresses opened again, right centre and program, at least one group each, RAC not counted)
+- [x] No program that is no longer offered is left: `checkTraining` (`NOT_OFFERED`)
+- [x] Tables readable on a computer and a phone: `.kit/shots/centres-*.png` (5 guides, fr, en, computer, phone), nothing too wide
+- [x] `scripts/test.sh` passes: `kit test`, "All checks passed"
 
 ## Team check
 - QA: English versions no longer offered join the banned codes; the PAMT sentence and the "Copier la page" text are checked; every
   fr and en address is opened again before the merge.
 - Architect: the en pages need program pairs (5844/5344, 5871/5371); the note check reads after the last block; own style class.
 - Product: say that college programs are not listed; tell the owner that "popular" was not measured (closest first).
+
+## Review
+Code review: no bug. Fixed: the sentence said "les centres" as if the list was complete ("des centres" now); the check now compares
+the whole text of each centre. College programs: follow-up in `specs/backlog.md`.
