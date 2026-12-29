@@ -1,6 +1,6 @@
 # Jobs section: icon in the page menu, new title, shorter note
 
-Status: building
+Status: ready to merge
 Size: small
 Database change: no
 New settings (.env keys): none
@@ -27,8 +27,14 @@ machine" and the "Bon à savoir" note keeps only its first paragraph (owner's wo
 3. On a phone, open "Sur cette page" at the top: same briefcase. (auto: check-toc-icons)
 
 ## Acceptance checks
-- [ ] One briefcase per guide, on the jobs section, fr and en, computer and phone (check-toc-icons)
-- [ ] The illustration icons did not change (check-toc-icons)
-- [ ] New titles and short note in all 10 pages (check-site)
-- [ ] The icon reads well in light and dark, computer and phone (screenshots)
-- [ ] `scripts/test.sh` passes
+- [x] One briefcase per guide, on the jobs section, fr and en, computer and phone: check-toc-icons, "section icons OK on 20 guide views"
+- [x] The illustration icons did not change: check-toc-icons, same expected list as before
+- [x] New titles and short note in all 10 pages: check-site (titles, `JOBS_NOTE`), ok
+- [x] The icon reads well in light and dark, computer and phone: `.kit/shots/menu-{fr-light,en-dark}-{desktop,phone}.png`
+- [x] `scripts/test.sh` passes: `kit test`, "All checks passed"
+
+## Review
+code-review (low): no finding.
+
+## Homelab docs
+none
