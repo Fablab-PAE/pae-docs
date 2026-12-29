@@ -220,14 +220,14 @@ function checkJobs() {
 }
 
 // The part under each jobs table: where to take its vocational programs (DEP / DVS) near Longueuil.
-// Each program's centres, closest first: [centre's number on AdmissionFP, name, city]. Checked on AdmissionFP
+// Each program's centres, closest first: [centre's number on AdmissionFP, name, city, what it is limited to]. Checked on AdmissionFP
 // (the registration site) in December 2026: a program or a centre is listed only when it takes registrations there.
 const CENTRES = {
   pierreDupuy: [864490, 'CFP Pierre-Dupuy', 'Longueuil'],
   metiers: [863460, 'École professionnelle des métiers', 'Saint-Jean-sur-Richelieu'],
   saintHyacinthe: [862423, 'École professionnelle de Saint-Hyacinthe', 'Saint-Hyacinthe'],
   gariepy: [861430, 'Centre Bernard-Gariépy', 'Sorel-Tracy'],
-  crif: [866470, 'CRIF', 'Granby'],
+  crif: [866470, 'CRIF', 'Granby', { fr: 'produits du bois', en: 'wood products' }],
   cimme: [763413, 'CIMME', 'Montréal, LaSalle'],
   sudOuest: [762414, 'École des métiers du Sud-Ouest-de-Montréal', 'Montréal'],
   aerospatiale: [762494, "École des métiers de l'aérospatiale de Montréal", 'Montréal'],
@@ -291,11 +291,10 @@ function checkTraining() {
     for (const c of codes) if (!named.has(c) && !(l === 'en' && named.has(ENGLISH_PROGRAMS[c]))) problems.push(`${name}: program ${c} is not in the jobs table`);
     rows.forEach(([, centres = ''], i) => {
       const expected = (PROGRAMS[found[i]] ?? []).map((key) => {
-        const [id, centre, city] = CENTRES[key];
-        return `<a href="${centreUrl(l, id, found[i])}" target="_blank" rel="noopener noreferrer">${centre}</a> (${city}`;
+        const [id, centre, city, only] = CENTRES[key];
+        return `<a href="${centreUrl(l, id, found[i])}" target="_blank" rel="noopener noreferrer">${centre}</a> (${city}${only ? `, ${only[l]}` : ''})`;
       });
-      const entries = centres.split('<br />');
-      if (entries.length !== expected.length || entries.some((e, n) => !e.startsWith(expected[n]) || !e.endsWith(')'))) {
+      if (centres !== expected.join('<br />')) {
         problems.push(`${name}: program ${found[i]}: wrong centre, link or order: ${centres}`);
       }
     });

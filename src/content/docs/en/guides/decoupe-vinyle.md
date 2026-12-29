@@ -206,7 +206,7 @@ What you learn with this machine is also used in these jobs. The **NOC code** (N
 
 ### Where to take these programs near Longueuil
 
-These centres in and around Longueuil offer the vocational programs (DVS, *DEP* in French) of the table (list checked in December 2026). College and university programs are not listed. Click a centre to see the next dates and to register.
+Here are centres in and around Longueuil that offer the vocational programs (DVS, *DEP* in French) of the table (list checked in December 2026). College and university programs are not listed. Click a centre to see the next dates and to register.
 
 A PAMT is not done in a centre, but in a company: read on Québec.ca <a href="https://www.quebec.ca/en/employment/on-the-job-training/gaining-experience/obtaining-certificate-non-regulated-trade/workplace-apprenticeship/becoming-apprentice" target="_blank" rel="noopener noreferrer">how to become an apprentice</a>.
 
