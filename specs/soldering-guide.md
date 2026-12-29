@@ -57,11 +57,12 @@ small interactive pictures that show the right gesture and the right shape (the 
 - `src/components/illustrations/SolderSteps.astro` + `solder-steps.ts`: "Comment faire une bonne
   soudure ?" / "How do you make a good solder joint?". Flat cut through a protoboard, copper side
   up, with the pin of an ESP32 module coming through from below. Slider "Temps" 0 to 5 s + Play in
-  real time. 0-1 s the tip heats pad and pin; 1-2 s solder is added; 2-3 s solder wire gone, tip
+  real time. A pair: the cut from the side, and the same moment seen on the back of the board
+  (pads from above). 0-1 s the tip heats pad and pin; 1-2 s solder is added; 2-3 s solder wire gone, tip
   stays; 3 s tip gone; until 5 s it hardens, don't move. Starts at 2 s. Labels: iron tip, solder,
   pin, pad, board. Result line: the step in words. Facts and geometry in the `.ts`.
 - `src/components/illustrations/SolderShape.astro` + `solder-shape.ts`: "Votre soudure a-t-elle la
-  bonne forme ?" / "Does your joint have the right shape?". Five choices: Bonne, Pas assez, Trop,
+  bonne forme ?" / "Does your joint have the right shape?". Five choices ("Good" says "volcano"): Bonne, Pas assez, Trop,
   Pont, Froide. A pair: the cut from the side, and the back of the board seen from above, three
   pins side by side, the middle one shown. Result line: what is seen and how to fix it.
 - `src/content/docs/{fr,en}/guides/soudure-electronique.mdx`: the guide. Sections:
@@ -77,14 +78,18 @@ small interactive pictures that show the right gesture and the right shape (the 
 - `src/assets/img/soudure/`: pictures from the official manual (station with SDC02, front, rear,
   sleep screen, tip change), WebP or PNG within the picture rules.
 - `public/pdf/geeboon-tc22.pdf`: the official manual (2.6 MB), linked from the guide.
-- `src/content/docs/{fr,en}/index.mdx`: fifth card "Soudure électronique" (beginner); FAQ answer
-  "where to start" names soldering too.
+- `src/content/docs/{fr,en}/index.mdx`: fifth card "Soudure électronique" (beginner), picture
+  `accueil/soudure.webp` (station + stand, official manual); FAQ answer
+  "where to start" names soldering among the beginner activities.
 - `src/content/docs/{fr,en}/credits-photos.md`: section for the guide + homepage row.
 - `astro.config.mjs`: menu entry, last of Guides.
 - `src/pages/[...slug].md.ts`: also remove `<SolderSteps />`, `<SolderShape />` and their imports.
 - `scripts/check-site.mjs`: 4 beginner badges; no illustration tag or import in ANY guide's .md;
-  the soldering page has its two illustrations.
-- `scripts/test.sh`: new unit tests; the guide in both languages in the browser check.
+  the soldering page has its two illustrations, the manual's link, its `##` sections in order,
+  mat / fume extractor / holder / 60/40 in the equipment section, and the station's figures
+  (350, 5, 160 °C, 10 min) in fr and en; soldering is the last card and menu entry of the guides.
+- `scripts/test.sh`: new unit tests (from task 1); the guide in both languages in the browser
+  check, and `kit docs illustrations check` on it.
 - `AGENTS.md`, `TESTING.md`: new guide, order, illustrations.
 
 ## Tasks
@@ -107,8 +112,10 @@ small interactive pictures that show the right gesture and the right shape (the 
 1. Open the homepage: a fifth card, "Soudure électronique", with the Débutant badge (auto: check-site).
 2. Open it: the menu shows the guide last; the station's pictures show (auto: browser check).
 3. In step 4, press Simuler: the tip heats, the solder flows, the tip leaves, in 5 seconds.
+   Last picture: a small shiny volcano around the pin.
 4. In step 5, press each choice: the shape and the advice change.
-5. At the bottom, print the safety sheet: one A4 page.
+5. On the phone, in English: both pictures fit the screen, the equipment table is readable.
+6. At the bottom, print the safety sheet: one A4 page.
 
 ## Acceptance checks
 - [ ] The guide exists in fr and en with the same sections as the other guides
@@ -118,6 +125,14 @@ small interactive pictures that show the right gesture and the right shape (the 
 - [ ] The safety sheet prints on one A4 page
 - [ ] "Copier la page" has no component code
 - [ ] `scripts/test.sh` passes
+
+## Team check
+- Product: the first illustration also shows the back of the board, as asked; the word "volcano" in
+  the good result; a phone step in "Try it"; the homepage picture is named.
+- QA: figures, sections and equipment are checked by the tests; the illustration check runs in
+  `scripts/test.sh`.
+- Architect: unit tests run from the first task; lead rules on the safety sheet (no eating or
+  drinking, solder waste kept apart).
 
 ## Implementation notes
 Copy the wording of existing guides (safety boxes, sheet, contacts). French: narrow style as in
