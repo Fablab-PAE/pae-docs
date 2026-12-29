@@ -69,3 +69,23 @@ test('solder texts: every step and every shape has its own words, in French and 
 	assert.equal(steps.seconds(1.5, 'fr'), '1,5 s');
 	assert.equal(steps.seconds(1.5, 'en'), '1.5 s');
 });
+
+test('solder steps: in a loop, the finished joint stays a moment, then it starts again; without, it stops', () => {
+	const run = (loop, seconds) => {
+		let now = { time: 0, rest: 0, playing: true };
+		const seen = [];
+		for (let i = 0; i < seconds * 10 && now.playing; i++) seen.push(now = steps.advance(now, 0.1, loop));
+		return seen;
+	};
+	const once = run(false, 20);
+	assert.equal(once.at(-1).time, steps.end);
+	assert.equal(once.at(-1).playing, false);
+	assert.ok(Math.abs(once.length - steps.end * 10) <= 1);
+	const looped = run(true, 20);
+	assert.ok(looped.every((s) => s.playing));
+	const finished = looped.filter((s) => s.time === steps.end).length;
+	assert.ok(finished >= 2 * steps.pause * 10, 'the finished joint is shown at the end of each round');
+	assert.ok(looped.filter((s, i) => i && s.time < looped[i - 1].time).length >= 2, 'it starts again');
+	// Loop turned off while the finished joint is shown: it stops there
+	assert.deepEqual(steps.advance({ time: steps.end, rest: 0.5 }, 0.1, false), { time: steps.end, rest: 0, playing: false });
+});

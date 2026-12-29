@@ -5,11 +5,11 @@
  */
 import Frame from '../../illustrations/Frame.astro';
 import Callout from '../../illustrations/Callout.astro';
-import Controls from '../../illustrations/Controls.astro';
-import { pick } from '../../illustrations/words';
+import { pick, wordsFor } from '../../illustrations/words';
 import { end, hole, pad, pin, pinHeight, pitch, seconds, start, stateAt, stepAt, texts, volcano } from './solder-steps';
 const lang = pick(Astro.locals.starlightRoute?.lang);
 const t = texts[lang];
+const words = wordsFor(lang);
 const id = 'solder-steps-' + crypto.randomUUID();
 const now = stateAt(start);
 const step = t.steps[stepAt(start)];
@@ -103,14 +103,27 @@ const thin = { stroke: 'var(--ill-outline)', 'stroke-width': 1.5 };
 			</div>
 		</div>
 		<p class="ill-result" role="status">{step}</p>
-		<Controls play label={t.time} min={0} max={end} step={0.1} value={start} text={seconds(start, lang)} />
+		{/* The kit's Controls row, plus the loop button (same as the CNC guide's) */}
+		<div class="ill-controls">
+			<button type="button" data-play={words.play} data-pause={words.pause} data-resume={words.resume}>{words.play}</button>
+			<button type="button" data-loop aria-pressed="true">
+				<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10V8a3 3 0 0 1 3-3h12m-3-3 3 3-3 3m4 2v2a3 3 0 0 1-3 3H3m3 3-3-3 3-3"></path></svg>
+				{t.loop}
+			</button>
+			<button type="button" data-reset>{words.reset}</button>
+			<label>
+				<span>{t.time}</span>
+				<input type="range" min={0} max={end} step={0.1} value={start} aria-valuetext={seconds(start, lang)} />
+				<output>{seconds(start, lang)}</output>
+			</label>
+		</div>
 	</solder-steps-illustration>
 </Frame>
 
 <script>
 	import { illustration, playback, say, show } from '../../illustrations/player';
 	import { pick } from '../../illustrations/words';
-	import { end, pad, seconds, start, stateAt, stepAt, texts, volcano } from './solder-steps';
+	import { advance, end, pad, seconds, start, stateAt, stepAt, texts, volcano } from './solder-steps';
 
 	illustration('solder-steps-illustration', (root, signal) => {
 		const lang = pick(root.lang);
@@ -120,7 +133,8 @@ const thin = { stroke: 'var(--ill-outline)', 'stroke-width': 1.5 };
 		const pictures = [...root.querySelectorAll('.ill-scene')];
 		const all = (name: string) => root.querySelectorAll(`[data-${name}]`);
 		const one = (name: string) => root.querySelector(`[data-${name}]`)!;
-		let time = start;
+		const loop = root.querySelector('[data-loop]')!;
+		let time = start, rest = 0; // rest: seconds spent on the finished joint, in a loop
 
 		function draw() {
 			const { heat, tip, wire, solder } = stateAt(time);
@@ -140,18 +154,23 @@ const thin = { stroke: 'var(--ill-outline)', 'stroke-width': 1.5 };
 			say(root, step);
 		}
 		const player = playback(root, signal, {
-			restart() { time = 0; },
+			restart() { time = 0; rest = 0; },
 			advance(dt) {
-				time = Math.min(end, time + dt);
+				const next = advance({ time, rest }, dt, loop.getAttribute('aria-pressed') === 'true');
+				({ time, rest } = next);
 				draw();
-				return time < end;
+				return next.playing;
 			},
 		});
 		slider.addEventListener('input', () => {
 			time = slider.valueAsNumber;
+			rest = 0;
 			player.hold(time >= end);
 			draw();
 		}, { signal });
-		root.querySelector('[data-reset]')!.addEventListener('click', () => { player.stop(); time = start; draw(); }, { signal });
+		loop.addEventListener('click', () => {
+			loop.setAttribute('aria-pressed', String(loop.getAttribute('aria-pressed') !== 'true'));
+		}, { signal });
+		root.querySelector('[data-reset]')!.addEventListener('click', () => { player.stop(); time = start; rest = 0; draw(); }, { signal });
 	});
 </script>

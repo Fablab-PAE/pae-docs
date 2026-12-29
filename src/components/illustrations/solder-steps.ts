@@ -4,6 +4,7 @@
 export type Step = 'heat' | 'add' | 'wait' | 'cool' | 'done';
 export const start = 1.5; // s: the first picture already shows the tip, the wire and the solder
 export const end = 5; // s
+export const pause = 1.5; // s: in a loop, how long the finished joint stays before the next round
 
 // The cut, in drawing units (not to scale). The joint is at x = 0, the top of the pad at y = 0, up is minus.
 export const pad = 19; // half width
@@ -32,6 +33,17 @@ export function stateAt(t: number) {
 	};
 }
 
+/** Move on by `dt` seconds. In a loop, the finished joint stays `pause` seconds, then it starts again. */
+export function advance({ time, rest }: { time: number; rest: number }, dt: number, loop: boolean) {
+	if (time < end) {
+		time = Math.min(end, time + dt);
+		return { time, rest: 0, playing: loop || time < end };
+	}
+	if (!loop) return { time, rest: 0, playing: false };
+	rest += dt;
+	return rest < pause ? { time, rest, playing: true } : { time: 0, rest: 0, playing: true };
+}
+
 /** The volcano seen from the side: hollow slopes from the pad up to the pin. */
 export function volcano(width: number, height: number, half = pin) {
 	const bend = half + (width - half) * 0.22;
@@ -45,7 +57,7 @@ export const texts = {
 	fr: {
 		title: 'Comment faire une bonne soudure ?',
 		side: 'Vue de côté, en coupe', back: 'Dos de la plaque',
-		time: 'Temps', tip: 'Panne', solder: 'Étain', pin: 'Broche', pad: 'Pastille', module: 'ESP32',
+		time: 'Temps', loop: 'En boucle', tip: 'Panne', solder: 'Étain', pin: 'Broche', pad: 'Pastille', module: 'ESP32',
 		steps: {
 			heat: 'Chauffer : la panne touche la pastille et la broche, environ 1 seconde.',
 			add: 'Ajouter 1 à 3 mm d’étain contre la pastille et la broche chaudes.',
@@ -57,7 +69,7 @@ export const texts = {
 	en: {
 		title: 'How do you make a good solder joint?',
 		side: 'Side view, cut open', back: 'Back of the board',
-		time: 'Time', tip: 'Iron tip', solder: 'Solder', pin: 'Pin', pad: 'Pad', module: 'ESP32',
+		time: 'Time', loop: 'Loop', tip: 'Iron tip', solder: 'Solder', pin: 'Pin', pad: 'Pad', module: 'ESP32',
 		steps: {
 			heat: 'Heat: the tip touches both the pad and the pin, for about 1 second.',
 			add: 'Add 1 to 3 mm of solder against the hot pad and pin.',

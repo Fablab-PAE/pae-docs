@@ -5,14 +5,16 @@ description: Electronics soldering guide for the FabLab's GEEBOON TC22 station, 
 import SolderSteps from '../../../../components/illustrations/SolderSteps.astro';
 import SolderShape from '../../../../components/illustrations/SolderShape.astro';
 
-This guide takes you step by step through soldering electronic components with the **GEEBOON TC22** station. Soldering means **melting a wire of solder to join two pieces of metal**: for example the pin of an ESP32 module and the copper pad of a board. The solder holds the part in place and lets the current through.
+This guide takes you step by step through soldering electronic components with the **GEEBOON TC22** soldering station.
+
+Soldering means **melting a wire of solder to join two pieces of metal**: for example the pin of a microcontroller onto the copper pad of a board. The solder holds the part in place and lets the current through.
 
 ## Personal safety
 
 - The iron's tip is burning hot and the solder we use contains lead. Always follow these rules:
   - **Never** touch the tip or the metal at the end of the handle: they go above **300 °C**. Hold the iron only by its green part, like a pencil.
   - **Always** put the iron back in its stand, even for a few seconds. If it falls, let it fall: do not try to catch it.
-  - Turn on the **fume extractor** and keep your head out of the smoke. It comes from the flux inside the solder and can cause asthma.
+  - Turn on the **fume extractor** before you start soldering and keep your head out of the smoke. It comes from the flux inside the solder and can cause asthma.
   - Wear **safety glasses**: melted solder can spit and cut leads fly off.
   - Do not eat or drink at the soldering station. **Wash your hands** with soap after soldering: lead stays on your fingers.
   - **Never** solder a circuit that is plugged in: remove the USB cable, battery or power supply.
@@ -24,7 +26,7 @@ This guide takes you step by step through soldering electronic components with t
 
 *The GEEBOON TC22 station and its SDC02 stand.*
 
-- Station model: **GEEBOON TC22** (<a href="/pae-docs/pdf/geeboon-tc22.pdf" target="_blank" rel="noopener noreferrer">official manual, in Chinese, then in English from page 14</a>)
+- Station model: **GEEBOON TC22** (<a href="/pae-docs/pdf/geeboon-tc22.pdf" target="_blank" rel="noopener noreferrer">official manual in Chinese, translated into English from page 14</a>)
   - Adjustable temperature: **from 100 to 480 °C**
   - Power: **grounded 3-pin outlet**, mandatory
   - Before the very first use, the person in charge checks that the station's label accepts **110-120 V**: some versions are made for 220 V.
@@ -73,32 +75,7 @@ This guide takes you step by step through soldering electronic components with t
 | **Multimeter** | Testing the joints |
 | Solderless **breadboard** | Holding pins perfectly straight |
 
-:::caution
-Do not use solder or flux sold for **plumbing**: their acid eats away electronic circuits.
-:::
-
-## Glossary
-
-- **Tip**: the metal point of the iron, the part that heats up.
-- **Solder**: the metal wire you melt. Ours is a mix of tin and lead that melts at about **183 to 190 °C**.
-- **Flux** (or rosin): resin in the core of the wire. It cleans the metal and helps the solder flow. This is what makes the smoke.
-- **Pin**: metal rod of a component or module (the **GPIO** pins of an ESP32, for example).
-- **Lead** (rhymes with "need"): metal wire of a component, such as a resistor or an LED. Not to be confused with lead, the toxic metal.
-- **Pad**: copper ring around a hole in the board. This is what the solder grips.
-- **Protoboard**: board full of holes with pads, on which a circuit is soldered.
-- **Bridge**: solder that joins two neighbouring pads by mistake and makes a short circuit.
-- **Tinning**: covering the tip or a wire with a thin layer of solder.
-
 ## Workflow
-
-1. Prepare the workspace
-2. Turn on and set the station
-3. Place and hold the part
-4. Solder
-5. Check the joint
-6. Cut the leads and test
-7. Fix if needed
-8. Tidy up and wash your hands
 
 ## 1. Preparing the workspace
 
@@ -154,10 +131,6 @@ Example: soldering an **ESP32** module onto a protoboard.
 
 - For a component with long leads (resistor, LED), bend the leads slightly apart behind the board so it does not fall out. Check the direction of components that have one (LED, electrolytic capacitor).
 
-:::tip[Tip]
-Better still, solder **female headers** onto the board and plug the ESP32 into them. You can then remove or replace it without desoldering anything.
-:::
-
 ## 4. Soldering
 
 Hold the iron like a pencil in your main hand and the solder in your other hand.
@@ -191,10 +164,6 @@ A good joint looks like a **small shiny volcano**: the solder covers the whole p
 | The solder touches the next pad | **Bridge**: short circuit | Heat and remove the solder between the two pads |
 | Dull or grainy lump, poorly stuck to the pad | **Cold joint**: not heated enough, or the part moved | Add a little flux and heat the pad and the pin again |
 
-:::note[Note]
-There is a lot of room between "not enough" and "too much": a joint does not have to be perfect. A mistake can almost always be fixed.
-:::
-
 ## 6. Cutting the leads and testing
 
 - Cut long leads with the flush cutters, **just above the volcano**, without cutting into the solder. A module's pins are already short: do not cut them.
@@ -224,32 +193,10 @@ There is a lot of room between "not enough" and "too much": a joint does not hav
 4. Wipe the mat with a damp paper towel, put the towel in the same container and turn off the fume extractor.
 5. **Wash your hands** with soap and water.
 
-## Maintenance
-
-- **Tip**: always keep it tinned (covered with solder). Do not file it, scrape it or knock it: its protective layer is very thin.
-- **Brass wool**: shake it out over the waste container and replace it when it is full of solder.
-- **Fume extractor**: replace the filter when it is dark or when the smoke is no longer drawn in well.
-- **Station**: keep it dry and leave space around it, as it gets a little warm. Turn it off before changing a tip.
-
-## Troubleshooting
-
-Common problems and solutions:
-
-- **The solder does not melt**: the tip is dirty (black). Clean it, then tin it. Also check that the station is not asleep.
-- **The solder melts but does not stick to the pad**: the pad is not hot enough, or it is dirty. Make sure you touch the pad and the pin at the same time. Add flux.
-- **The solder sticks to the tip and not to the part**: bring the wire to the hot part, not to the top of the tip.
-- **The pad lifts off**: it was overheated. Connect the pin to the track or the next pad with a small wire.
-- **The station goes to sleep while you clean the tip**: the stand has detected the iron. It starts again as soon as you move the iron away.
-- ***No Tools*** on the screen: the handle is badly connected, or the tip is missing, not pushed in or worn out.
-- ***Tool Error***: the tip is not recognised. Turn off the station and push the tip all the way in.
-- ***Overcurrent Protection*** or ***Tool Protection***: turn off the station, let it cool and check that the tip is properly in place. If the message comes back, stop using the station and tell the person in charge.
-
 ## Going further
 
 - **Soldering is easy**: the comic by Mitch Altman, Andie Nordgren and Jeff Keyzer that inspired this guide (CC BY-SA licence), <a href="https://mightyohm.com/soldercomic" target="_blank" rel="noopener noreferrer">free to download</a>.
 - <a href="https://learn.adafruit.com/adafruit-guide-excellent-soldering" target="_blank" rel="noopener noreferrer">Adafruit guide to excellent soldering</a>: many photos of good and bad joints.
-- This guide does not cover soldering **surface-mount components** (SMD), which sit on the board without a hole.
-- The sources of this guide's photos and pictures are listed on the [Photo credits](/pae-docs/en/credits-photos/) page.
 
 ## Safety sheet
 

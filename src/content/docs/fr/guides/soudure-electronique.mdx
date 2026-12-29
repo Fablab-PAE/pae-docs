@@ -5,14 +5,16 @@ description: Guide de soudure électronique à l'étain avec la station GEEBOON 
 import SolderSteps from '../../../../components/illustrations/SolderSteps.astro';
 import SolderShape from '../../../../components/illustrations/SolderShape.astro';
 
-Ce guide vous accompagne pas à pas pour souder des composants électroniques avec la station **GEEBOON TC22**. Souder, c'est **faire fondre un fil d'étain pour relier deux pièces de métal** : par exemple la broche d'un module ESP32 et la pastille de cuivre d'une plaque. La soudure tient la pièce en place et laisse passer le courant.
+Ce guide vous accompagne pas à pas pour souder des composants électroniques avec la station de soudure **GEEBOON TC22**.
+
+Souder, c'est **faire fondre un fil d'étain pour relier deux pièces de métal** : par exemple la broche d'un microcontrôleur sur la pastille de cuivre d'une plaque. La soudure tient la pièce en place et laisse passer le courant.
 
 ## Sécurité personnelle
 
 - La panne du fer est brûlante et l'étain utilisé contient du plomb. Respectez toujours les règles suivantes :
   - Ne touchez **jamais** la panne ni le métal au bout de la poignée : ils dépassent **300 °C**. Tenez le fer uniquement par sa partie verte, comme un crayon.
   - Reposez **toujours** le fer dans son support, même pour quelques secondes. S'il tombe, laissez-le tomber : n'essayez pas de le rattraper.
-  - Mettez l'**extracteur de fumée** en marche et gardez la tête à l'écart de la fumée. Elle vient du flux contenu dans l'étain et peut causer de l'asthme.
+  - Mettez l'**extracteur de fumée** en marche avant de démarrer une opération de soudure et gardez la tête à l'écart de la fumée. Elle vient du flux contenu dans l'étain et peut causer de l'asthme.
   - Portez des **lunettes de protection** : l'étain fondu peut gicler et les pattes coupées sont projetées.
   - Ne mangez pas et ne buvez pas au poste de soudure. **Lavez-vous les mains** avec du savon après avoir soudé : le plomb reste sur les doigts.
   - Ne soudez **jamais** un circuit branché : retirez le câble USB, la pile ou l'alimentation.
@@ -24,7 +26,7 @@ Ce guide vous accompagne pas à pas pour souder des composants électroniques av
 
 *La station GEEBOON TC22 et son support SDC02.*
 
-- Modèle de station utilisée : **GEEBOON TC22** (<a href="/pae-docs/pdf/geeboon-tc22.pdf" target="_blank" rel="noopener noreferrer">manuel officiel, en chinois puis en anglais à partir de la page 14</a>)
+- Modèle de station utilisée : **GEEBOON TC22** (<a href="/pae-docs/pdf/geeboon-tc22.pdf" target="_blank" rel="noopener noreferrer">manuel officiel en chinois, traduit en anglais à partir de la page 14</a>)
   - Température réglable : **de 100 à 480 °C**
   - Branchement : prise à **3 broches avec mise à la terre**, obligatoire
   - Avant la toute première utilisation, le responsable vérifie que l'étiquette de la station accepte le **110-120 V** : certaines versions sont prévues pour le 220 V.
@@ -73,32 +75,7 @@ Ce guide vous accompagne pas à pas pour souder des composants électroniques av
 | **Multimètre** | Vérifier les soudures |
 | **Plaque d'essai** sans soudure (*breadboard*) | Tenir les broches bien droites |
 
-:::caution
-N'utilisez pas l'étain ni le flux vendus pour la **plomberie** : leur acide ronge les circuits électroniques.
-:::
-
-## Glossaire
-
-- **Panne** : la pointe métallique du fer, celle qui chauffe.
-- **Étain** : le fil de soudure. Le nôtre est un mélange d'étain et de plomb qui fond entre **183 et 190 °C** environ.
-- **Flux** (ou colophane) : résine placée au cœur du fil. Elle nettoie le métal et aide l'étain à couler. C'est elle qui fume.
-- **Broche** : tige de métal d'un composant ou d'un module (les broches **GPIO** d'un ESP32, par exemple).
-- **Patte** : fil de métal d'un composant, comme une résistance ou une DEL.
-- **Pastille** : anneau de cuivre autour d'un trou de la plaque. C'est sur elle que l'étain s'accroche.
-- **Plaque de prototypage** (*protoboard*) : plaque percée de trous avec des pastilles, sur laquelle on soude un montage.
-- **Pont** : étain qui relie par erreur deux pastilles voisines et crée un court-circuit.
-- **Étamer** : recouvrir la panne ou un fil d'une fine couche d'étain.
-
 ## Processus de travail
-
-1. Préparer le poste de travail
-2. Allumer et régler la station
-3. Placer et tenir la pièce
-4. Souder
-5. Vérifier la soudure
-6. Couper les pattes et tester
-7. Corriger si besoin
-8. Ranger et se laver les mains
 
 ## 1. Préparation du poste de travail
 
@@ -154,10 +131,6 @@ Exemple : souder un module **ESP32** sur une plaque de prototypage.
 
 - Pour un composant à longues pattes (résistance, DEL), écartez légèrement les pattes derrière la plaque pour qu'il ne tombe pas. Vérifiez le sens des composants qui en ont un (DEL, condensateur chimique).
 
-:::tip[Conseil]
-Soudez plutôt des **connecteurs femelles** sur la plaque et enfichez-y l'ESP32. Vous pourrez le retirer ou le remplacer sans rien dessouder.
-:::
-
 ## 4. Soudure
 
 Tenez le fer comme un crayon dans votre main dominante et l'étain dans l'autre main.
@@ -191,10 +164,6 @@ Une bonne soudure ressemble à un **petit volcan brillant** : l'étain couvre to
 | L'étain touche la pastille voisine | **Pont** : court-circuit | Chauffez et retirez l'étain entre les deux pastilles |
 | Amas terne ou granuleux, mal collé à la pastille | **Soudure froide** : pas assez chauffée, ou la pièce a bougé | Ajoutez un peu de flux et rechauffez la pastille et la broche |
 
-:::note[Note]
-Il y a beaucoup de marge entre « pas assez » et « trop » : la soudure n'a pas besoin d'être parfaite. Une erreur se corrige presque toujours.
-:::
-
 ## 6. Coupe des pattes et test
 
 - Coupez les longues pattes avec la pince coupante, **juste au-dessus du volcan**, sans couper dans l'étain. Les broches d'un module sont déjà courtes : ne les coupez pas.
@@ -224,32 +193,10 @@ Il y a beaucoup de marge entre « pas assez » et « trop » : la soudure n'a pa
 4. Essuyez le tapis avec un essuie-tout humide, jetez celui-ci dans le même contenant et arrêtez l'extracteur de fumée.
 5. **Lavez-vous les mains** avec de l'eau et du savon.
 
-## Entretien
-
-- **Panne** : gardez-la toujours étamée (couverte d'étain). Ne la limez pas, ne la grattez pas et ne la frappez pas : sa couche de protection est très fine.
-- **Laine de laiton** : secouez-la au-dessus du contenant à déchets et remplacez-la quand elle est pleine d'étain.
-- **Extracteur de fumée** : remplacez le filtre quand il est sombre ou quand la fumée n'est plus bien aspirée.
-- **Station** : gardez-la au sec et laissez de l'espace autour, elle chauffe un peu. Avant de changer une panne, éteignez-la.
-
-## Dépannage
-
-Problèmes courants et solutions :
-
-- **L'étain ne fond pas** : la panne est sale (noire). Nettoyez-la, puis étamez-la. Vérifiez aussi que la station n'est pas en veille.
-- **L'étain fond mais ne colle pas à la pastille** : la pastille n'est pas assez chaude, ou elle est sale. Touchez bien la pastille et la broche en même temps. Ajoutez du flux.
-- **L'étain colle à la panne et pas à la pièce** : approchez le fil de la pièce chaude, pas du dessus de la panne.
-- **La pastille se décolle** : elle a été trop chauffée. Reliez la broche à la piste ou à la pastille suivante avec un petit fil.
-- **La station se met en veille pendant le nettoyage de la panne** : le support a détecté le fer. Elle repart dès que vous l'éloignez.
-- ***No Tools*** à l'écran : la poignée est mal branchée, ou la panne est absente, mal enfoncée ou usée.
-- ***Tool Error*** : la panne n'est pas reconnue. Éteignez et enfoncez-la jusqu'au bout.
-- ***Overcurrent Protection*** ou ***Tool Protection*** : éteignez, laissez refroidir et vérifiez que la panne est bien en place. Si le message revient, n'utilisez plus la station et prévenez le responsable.
-
 ## Pour aller plus loin
 
 - **Souder, c'est facile** : la bande dessinée de Mitch Altman, Andie Nordgren et Jeff Keyzer dont ce guide s'inspire (licence CC BY-SA), <a href="https://mightyohm.com/files/soldercomic/translations/Souder_c_est_facile_-_Voici_comment_faire_-_Version_longue.pdf" target="_blank" rel="noopener noreferrer">version longue en français</a>.
 - <a href="https://learn.adafruit.com/adafruit-guide-excellent-soldering" target="_blank" rel="noopener noreferrer">Guide de la soudure d'Adafruit</a> (en anglais) : beaucoup de photos de bonnes et de mauvaises soudures.
-- Ce guide ne couvre pas la soudure des **composants de surface** (CMS), qui se posent sans trou sur la plaque.
-- Les sources des photos et illustrations de ce guide sont indiquées sur la page [Crédits photos](/pae-docs/fr/credits-photos/).
 
 ## Fiche de sécurité
 
