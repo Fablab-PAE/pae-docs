@@ -49,8 +49,10 @@ no logins, no forms); nothing in this container is reachable from the internet. 
 - Each guide ends with a printable "Fiche de sécurité" (`<div class="safety-sheet">`, styles in
   `custom.css`); its button prints only the sheet on one A4 page (`public/print.js`).
 - Each guide has a jobs table, "Les métiers liés à cette machine" (`<div class="jobs-table">`, right before "Pour aller
-  plus loin"): job, CNP code, link with the machine, example programs, all taken from Service Québec's pages
-  ("Explorer des métiers et des professions", quebec.ca; the English pages have the English-language programs and their codes). Job added,
+  plus loin"): job, CNP code, link with the machine, example programs. Jobs and most programs come from Service Québec's pages
+  ("Explorer des métiers et des professions", quebec.ca; the English pages have the English-language programs and their codes);
+  a few link to a paid apprenticeship (PAMT, quebec.ca) or to a college program: check on the college's own site that it is
+  still offered before adding it, and add its link to `JOBS_PROGRAMS` (new site: `JOBS_HOSTS`) in `scripts/check-site.mjs`. Job added,
   removed or moved: same change in fr and en, and in `JOBS` in `scripts/check-site.mjs`. New guide: add its list there.
   The note under the table is one paragraph, the same everywhere (`JOBS_NOTE` in the same file)
 - Guide page actions, right of each guide's title (`src/components/PageActions.astro`, via
