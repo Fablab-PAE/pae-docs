@@ -24,6 +24,9 @@ and fails on any error).
    English *(auto: codes, links and both languages, all guides)*. Click a job: its Service Québec page opens in a new
    tab, with the same code in the address. On a phone each job is a small block. In the CNC guide, "Machinistes" also
    has a paid apprenticeship (PAMT) *(auto: program links, all guides)*: click it, its Québec.ca page opens.
+6. Under that table, "Où suivre ces formations près de Longueuil": each program with its training centres *(auto: programs,
+   centres and links, all guides, fr and en)*. Click a centre: its AdmissionFP page opens in a new tab with the
+   program's next dates.
 
 ### CNC illustrations
 

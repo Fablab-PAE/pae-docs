@@ -8,7 +8,8 @@
 //                                                 homepage ends with its FAQ (fr = en); the
 //                                                 soldering guide has its sections, equipment
 //                                                 and figures in both languages; every guide has
-//                                                 its jobs table (CNP codes), same in fr and en
+//                                                 its jobs table (CNP codes), same in fr and en, and
+//                                                 under it the training centres of its programs
 //   node scripts/check-site.mjs links <dist>   -> every internal link/image in the built site exists;
 //                                                 every page has the footer's photo credits link;
 //                                                 guide pages (only) have the page actions menu and
@@ -90,7 +91,7 @@ function checkPages() {
       }
     }
   }
-  return [...problems, ...checkSoldering(), ...checkJobs()];
+  return [...problems, ...checkSoldering(), ...checkJobs(), ...checkTraining()];
 }
 
 // The soldering guide: same sections in both languages, the equipment the owner asked for, and the
@@ -128,7 +129,7 @@ function checkSoldering() {
 // Each guide's jobs table: the expected CNP codes (Classification nationale des professions), in order.
 // Job added or removed in a guide: change the list here too.
 const JOBS = {
-  'impression-3d': ['22302', '22211', '22212', '22301'],
+  'impression-3d': ['22302', '22212', '22301', '22211'],
   'gravure-laser': ['52120', '94105', '94219'],
   'decoupe-vinyle': ['52111', '94219', '52120', '94150'],
   'cnc-machine': ['94124', '72100', '94106', '22302'],
@@ -188,7 +189,7 @@ function checkJobs() {
       if (at < 0) { problems.push(`${name}: no jobs section (CNP codes)`); continue; }
       if (!JOBS_NEXT[l].includes(sections[at + 1]?.[0])) problems.push(`${name}: the jobs section should be right before "${JOBS_NEXT[l][0]}"`);
       const table = sections[at][1].match(/<div class="jobs-table">\n\n([\s\S]*?)\n\n<\/div>/)?.[1] ?? '';
-      if (sections[at][1].split('</div>')[1]?.trim() !== JOBS_NOTE[l]) problems.push(`${name}: the note under the jobs table should be only JOBS_NOTE`);
+      if (sections[at][1].split('</div>').at(-1).trim() !== JOBS_NOTE[l]) problems.push(`${name}: the note under the jobs table should be only JOBS_NOTE, at the end of the section`);
       if (sections[at][1].includes(PAMT_URL) !== sections[at][1].split('<div')[0].includes(PAMT_INTRO[l])) problems.push(`${name}: what PAMT means should be said above the table, only when the table has a PAMT`);
       const rows = table.split('\n').slice(2).map((row) => row.split('|').slice(1, -1).map((c) => c.trim()));
       if (rows.map((r) => r[1]).join(' ') !== codes.join(' ')) problems.push(`${name}: jobs should be ${codes.join(' ')}; found ${rows.map((r) => r[1]).join(' ')}`);
@@ -214,6 +215,89 @@ function checkJobs() {
         if ((seen[code] ??= job) !== job) problems.push(`${name}: job ${code} has another name or link in another guide`);
       }
     }
+  }
+  return problems;
+}
+
+// The part under each jobs table: where to take its vocational programs (DEP / DVS) near Longueuil.
+// Each program's centres, closest first: [centre's number on AdmissionFP, name, city, what it is limited to]. Checked on AdmissionFP
+// (the registration site) in December 2026: a program or a centre is listed only when it takes registrations there.
+const CENTRES = {
+  pierreDupuy: [864490, 'CFP Pierre-Dupuy', 'Longueuil'],
+  metiers: [863460, 'École professionnelle des métiers', 'Saint-Jean-sur-Richelieu'],
+  saintHyacinthe: [862423, 'École professionnelle de Saint-Hyacinthe', 'Saint-Hyacinthe'],
+  gariepy: [861430, 'Centre Bernard-Gariépy', 'Sorel-Tracy'],
+  crif: [866470, 'CRIF', 'Granby', { fr: 'produits du bois', en: 'wood products' }],
+  cimme: [763413, 'CIMME', 'Montréal, LaSalle'],
+  sudOuest: [762414, 'École des métiers du Sud-Ouest-de-Montréal', 'Montréal'],
+  aerospatiale: [762494, "École des métiers de l'aérospatiale de Montréal", 'Montréal'],
+  vinci: [763405, 'CFP Léonard-De Vinci', 'Montréal, Saint-Laurent'],
+  laval: [831410, 'École des métiers spécialisés de Laval', 'Laval'],
+  rosemount: [887405, 'Rosemount Technology Centre', 'Montréal'],
+};
+const PROGRAMS = {
+  5344: ['pierreDupuy', 'gariepy'],
+  5225: ['sudOuest', 'cimme', 'metiers'],
+  5371: ['pierreDupuy', 'metiers', 'saintHyacinthe', 'gariepy'],
+  5362: ['crif', 'gariepy'],
+  5244: ['aerospatiale'],
+  5384: ['aerospatiale'],
+  5377: ['vinci', 'laval'],
+  5813: ['rosemount'], // these three are taught in English
+  5844: ['rosemount'],
+  5871: ['rosemount'],
+};
+const TRAINING = {
+  'impression-3d': [5225],
+  'gravure-laser': [5344, 5244, 5362],
+  'decoupe-vinyle': [5344, 5362, 5813],
+  'cnc-machine': [5371, 5362],
+  'soudure-electronique': [5384, 5377],
+};
+// Programs that also exist in English near Longueuil: on the English pages, a row before the French one
+const ENGLISH_PROGRAMS = { 5344: 5844, 5371: 5871 };
+// Not offered any more (or, in English, not around here): never in a guide
+const NOT_OFFERED = [5224, 5724, 4214, 4714, 5313, 5725, 5744, 5862, 5884];
+const TRAINING_HEADING = { fr: 'Où suivre ces formations près de Longueuil', en: 'Where to take these programs near Longueuil' };
+const APPRENTICE_URL = {
+  fr: 'https://www.quebec.ca/emploi/perfectionner/gagner-experience/obtenir-certificat-metier-non-reglemente/apprentissage-milieu-travail/devenir-apprenti',
+  en: 'https://www.quebec.ca/en/employment/on-the-job-training/gaining-experience/obtaining-certificate-non-regulated-trade/workplace-apprenticeship/becoming-apprentice',
+};
+const trainingCodes = (l, guide) => (TRAINING[guide] ?? []).flatMap((c) => (l === 'en' && ENGLISH_PROGRAMS[c] ? [ENGLISH_PROGRAMS[c], c] : [c]));
+const centreUrl = (l, id, code) => `https://www.admissionfp.com/organismes-scolaires/cfp/${id}/dep/${code}/groupes${l === 'en' ? '?langue=en' : ''}`;
+
+function checkTraining() {
+  const problems = [];
+  for (const l of LANGS) for (const guide of Object.keys(JOBS)) {
+    const file = ['.mdx', '.md'].map((e) => join(DOCS, l, 'guides', guide + e)).find(exists);
+    if (!file) { problems.push(`${l}/guides/${guide}: guide not found`); continue; }
+    const name = relative(DOCS, file);
+    const text = readFileSync(file, 'utf8');
+    for (const code of NOT_OFFERED) if (text.includes(`(${code})`)) problems.push(`${name}: program ${code} is not offered any more`);
+    const section = text.split(/^## /m).find((s) => s.split('\n')[0] === jobsHeading(l, guide)) ?? '';
+    const [, jobs = '', intro, table] = section.match(/<div class="jobs-table">\n\n([\s\S]*?)\n\n<\/div>\n\n### ([\s\S]*?)\n\n<div class="training-table">\n\n([\s\S]*?)\n\n<\/div>\n\n:::note/) ?? [];
+    if (!table) { problems.push(`${name}: no "${TRAINING_HEADING[l]}" part between the jobs table and the note`); continue; }
+    if (intro.split('\n')[0] !== TRAINING_HEADING[l]) problems.push(`${name}: the part under the jobs table should be called "${TRAINING_HEADING[l]}"`);
+    if (jobs.includes(PAMT_URL) !== intro.includes(`<a href="${APPRENTICE_URL[l]}" target="_blank" rel="noopener noreferrer">`)) {
+      problems.push(`${name}: how to start a PAMT (link to Québec.ca) should be said exactly when the jobs table has a PAMT`);
+    }
+    const codes = trainingCodes(l, guide);
+    const rows = table.split('\n').slice(2).map((row) => row.split('|').slice(1, -1).map((c) => c.trim()));
+    const found = rows.map((r) => r[0].match(/\((\d{4})\)/)?.[1]);
+    if (found.join(' ') !== codes.join(' ')) problems.push(`${name}: training programs should be ${codes.join(' ')}; found ${found.join(' ')}`);
+    // Every DEP / DVS of the jobs table has its row, and the reverse
+    const named = new Set([...jobs.matchAll(/(?:DEP|DVS) [^|<]*?\((\d{4})\)/g)].map((m) => Number(m[1])));
+    for (const c of named) if (!codes.includes(c)) problems.push(`${name}: program ${c} of the jobs table has no training centre`);
+    for (const c of codes) if (!named.has(c) && !(l === 'en' && named.has(ENGLISH_PROGRAMS[c]))) problems.push(`${name}: program ${c} is not in the jobs table`);
+    rows.forEach(([, centres = ''], i) => {
+      const expected = (PROGRAMS[found[i]] ?? []).map((key) => {
+        const [id, centre, city, only] = CENTRES[key];
+        return `<a href="${centreUrl(l, id, found[i])}" target="_blank" rel="noopener noreferrer">${centre}</a> (${city}${only ? `, ${only[l]}` : ''})`;
+      });
+      if (centres !== expected.join('<br />')) {
+        problems.push(`${name}: program ${found[i]}: wrong centre, link or order: ${centres}`);
+      }
+    });
   }
   return problems;
 }
@@ -289,6 +373,9 @@ function checkLinks(dist) {
       const jobs = readFileSync(dirname(file) + '.md', 'utf8').split(/^## /m).find((s) => s.split('\n')[0] === jobsHeading(lang, guide)) ?? '';
       const missing = (JOBS[guide] ?? []).filter((c) => !jobs.includes(`| ${c} |`));
       if (missing.length) problems.push(`${relative(dist, dirname(file))}.md: jobs missing: ${missing.join(' ')}`);
+      const centres = trainingCodes(lang, guide).flatMap((c) => PROGRAMS[c].map((key) => centreUrl(lang, CENTRES[key][0], c)));
+      const lost = [TRAINING_HEADING[lang], ...centres].filter((t) => !jobs.includes(t));
+      if (lost.length) problems.push(`${relative(dist, dirname(file))}.md: training centres missing: ${lost.join(' ')}`);
     }
     // Soldering guide: its two illustrations and the station's manual; last guide of the menu, last machine card
     if (LANGS.some((l) => relative(dist, file) === join(l, 'guides', 'soudure-electronique', 'index.html'))) {
