@@ -8,7 +8,7 @@ and fails on any error).
 
 ## Homepage
 1. Open `/pae-docs/`: it goes to the French homepage; the machine cards in order (3D printing,
-   laser, vinyl, CNC) with their Débutant / Avancé badges *(auto: opens without errors)*.
+   laser, vinyl, CNC, soldering) with their Débutant / Avancé badges *(auto: opens without errors)*.
 2. Switch to English: the same page in English *(auto)*.
 3. The FAQ at the bottom: a question opens its answer.
 
@@ -27,6 +27,13 @@ and fails on any error).
    cutting height shows the warning and disables playback.
 4. Animate the three chip diagrams. Check that the comparison pauses off screen.
 
+### Soldering guide
+1. In step 4, press **Simuler**: the tip heats, the solder flows, the tip leaves, in 5 seconds. The last
+   picture is a small volcano around the pin *(auto: Play, slider, phone, dark mode)*.
+2. In step 5, press each of the five choices: the shape and the advice change.
+3. In "Référence matérielle", the official manual opens in a new tab *(auto: the file exists)*.
+4. At the bottom, print the safety sheet: one A4 page.
+
 ## Software page
 1. In the side menu, under **Ressources**, open **Logiciels et ressources** *(auto: opens without
    errors, fr and en, computer and phone)*: "Pour bien commencer" first, then the tables by task.
@@ -37,4 +44,4 @@ and fails on any error).
 ## On a phone
 1. Open the homepage and a guide on the phone: the menu opens, nothing sticks out at the side
    *(auto: no page wider than the phone)*.
-- [ ] Illustrations, full screen (3D printing, laser, CNC): everything fits in the window without scrolling, also in a small window and after another choice.
+- [ ] Illustrations, full screen (3D printing, laser, CNC, soldering): everything fits in the window without scrolling, also in a small window and after another choice.

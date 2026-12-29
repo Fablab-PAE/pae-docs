@@ -4,7 +4,7 @@ Read by AI agents working on this project. Keep it short and true.
 
 ## What this project is
 The documentation website of the PAE FabLab (atelier RoboTic): how to use each machine
-(CNC, laser engraver, vinyl cutter, 3D printers). Built with Astro + Starlight. Written in
+(CNC, laser engraver, vinyl cutter, 3D printers, soldering station). Built with Astro + Starlight. Written in
 French first (default language), with an English translation of every page.
 This project IS the docs website: there is no separate `docs/` folder.
 Internet-facing: no - the public copy on GitHub Pages is static pages built from `main` (no server,
@@ -22,8 +22,8 @@ no logins, no forms); nothing in this container is reachable from the internet. 
 - `src/assets/` - logos and guide images (`img/<guide>/`); `public/pdf/` - machine manuals
 - `astro.config.mjs` - site settings, languages, sidebar (menu labels in fr + en)
 - `src/components/MachineCard.astro` - homepage card with a picture (machines, projects, shop);
-  `level="beginner"` / `"advanced"` adds a Débutant / Avancé badge after the description, Flowbite pill style (3D, laser, vinyl: beginner; CNC: advanced)
-- Machine order everywhere (menu, homepage cards): 3D printing, laser, vinyl, CNC
+  `level="beginner"` / `"advanced"` adds a Débutant / Avancé badge after the description, Flowbite pill style (3D, laser, vinyl, soldering: beginner; CNC: advanced)
+- Machine order everywhere (menu, homepage cards): 3D printing, laser, vinyl, CNC, soldering
 - Homepage FAQ: last section of `index.mdx`, `<Faq>` (`src/components/Faq.astro`) holding
   `<details><summary>Question</summary>` + Markdown answer; same questions in fr and en
 - `src/content/docs/*/credits-photos.md` - photo credits, one table per page; not in the menu,
@@ -37,6 +37,10 @@ no logins, no forms); nothing in this container is reachable from the internet. 
   on the current section, hover bar) and `src/image-tools/` (`images()` in astro.config.mjs: the build also
   checks the pictures; this site keeps its own `image:` settings, `npm run images` and scripts/check-images.mjs).
   The kit files `src/scripts/page-markdown.mjs` and `print-pictures.mjs` are unused here (own PageActions)
+- `src/components/illustrations/` - the soldering guide's two pictures (facts and drawing in the `.ts`, tested by
+  `tests/soldering.test.mjs`), built on the kit's `src/illustrations/` (managed, don't edit). New one: illustration
+  skill; add its name to both patterns in `src/pages/[...slug].md.ts`. `scripts/illustration-proxy.mjs`: the test's
+  stand-in that sends `/` to the homepage, so the kit's check measures the pictures' JavaScript only
 - `public/redirect.js` - sends `/pae-docs/` to `/pae-docs/fr/`
 - `public/sidebar-open.js` - keeps the side menu groups always open (no folding)
 - Each guide ends with a printable "Fiche de sécurité" (`<div class="safety-sheet">`, styles in
@@ -54,9 +58,9 @@ It checks that every French page has an English twin (and the reverse), checks t
 (`scripts/check-images.mjs`, see "Adding a picture"), runs `astro check`, builds the site
 into `.kit/test-build/` (never into `dist/`, which the live preview serves), checks that
 every internal link and image in the built site points to a real file, and opens the homepages
-and the CNC guide in a browser, on a computer and a phone (`kit shots --check`: no error, nothing
-wider than a phone). The browser check serves the test build on the work copy's own port
-(`KIT_PORT_BASE` + 1, given by `kit test`).
+and the guides in a browser, on a computer and a phone (`kit shots --check`: no error, nothing
+wider than a phone), and runs `kit docs illustrations check` on the soldering guide at the same time. The browser
+checks serve the test build on the work copy's own ports (`KIT_PORT_BASE` + 1 and + 2, given by `kit test`).
 Review rules: `REVIEW.md`. Test checklist for the owner: `TESTING.md` (not on the public site).
 How tests stay safe: the site has no database, no settings and no outside services; the
 build only writes inside `.kit/`.

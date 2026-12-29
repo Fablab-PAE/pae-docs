@@ -48,7 +48,7 @@ export const texts = {
 			little: { name: 'Not enough', label: 'Bare pad', advice: 'Not enough solder: the copper or the hole shows. Heat again and add 1 to 3 mm of solder.' },
 			much: { name: 'Too much', label: 'Ball', advice: 'Too much solder: a ball hides the pin. Heat it and remove the excess.' },
 			bridge: { name: 'Bridge', label: 'Bridge', advice: 'Bridge: solder joins two pins (short circuit). Heat it and remove the solder between them.' },
-			cold: { name: 'Cold', label: 'Gap', advice: 'Cold joint: a dull lump, badly stuck to the pad. Heat the pad and the pin again with a little flux.' },
+			cold: { name: 'Cold', label: 'Gap', advice: 'Cold joint: a dull lump, badly stuck. Heat the pad and the pin again with a little flux.' },
 		},
 	},
 };
