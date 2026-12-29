@@ -1,6 +1,6 @@
 # Jobs related to each machine (CNP codes)
 
-Status: plan ready
+Status: approved
 Idea: F-1
 Size: normal
 Database change: no
