@@ -147,8 +147,9 @@ const JOBS_URL = {
   fr: 'https://www.quebec.ca/emploi/informer-metier-profession/explorer-metiers-professions/',
   en: 'https://www.quebec.ca/en/employment/learn-trade-occupation/exploring-trades-occupations/',
 };
-// The sites a jobs table may link to: Service Québec, and the colleges of the example programs
-const JOBS_HOSTS = ['www.quebec.ca', 'www.collegeahuntsic.qc.ca', 'www.ena.ca'];
+// The sites a jobs table may link to: Service Québec, and in the programs cell the colleges of the examples
+const JOBS_HOSTS = ['www.quebec.ca'];
+const PROGRAM_HOSTS = [...JOBS_HOSTS, 'www.collegeahuntsic.qc.ca', 'www.ena.ca'];
 // Certificate pages of the trades learned in a paid workplace apprenticeship (PAMT)
 const PAMT_URL = 'https://www.quebec.ca/emploi/perfectionner/gagner-experience/obtenir-certificat-metier-non-reglemente/certificat-qualification-professionnelle/';
 const ENA_URL = 'https://www.ena.ca/formation-adultes/';
@@ -164,7 +165,12 @@ const JOBS_PROGRAMS = {
   'soudure-electronique 94201': [`${PAMT_URL}assembleuse-assembleur-electronique`],
   'soudure-electronique 22310': [`${ENA_URL}attestations-etudes-collegiales/robotique-industrielle`],
 };
-const PAMT_LABEL = { fr: 'Apprentissage payé en entreprise (PAMT) : ', en: 'Paid workplace apprenticeship (PAMT): ' };
+const PAMT_LABEL = { fr: 'PAMT : ', en: 'PAMT: ' };
+// Said above the table of every guide that has a PAMT entry
+const PAMT_INTRO = {
+  fr: "Le **PAMT** (Programme d'apprentissage en milieu de travail) permet d'apprendre un métier en entreprise, en étant payé, et mène à un certificat reconnu.",
+  en: 'The **PAMT** (Workplace Apprenticeship Program) lets you learn a trade on the job, with a salary, and leads to a recognized certificate.',
+};
 
 // Jobs section of every guide (fr and en): right before "Pour aller plus loin", the expected codes, no
 // empty cell, links to the job's Service Québec page in a new tab, one name and link per code, as many
@@ -185,13 +191,16 @@ function checkJobs() {
       if (!JOBS_NEXT[l].includes(sections[at + 1]?.[0])) problems.push(`${name}: the jobs section should be right before "${JOBS_NEXT[l][0]}"`);
       const table = sections[at][1].match(/<div class="jobs-table">\n\n([\s\S]*?)\n\n<\/div>/)?.[1] ?? '';
       if (sections[at][1].split('</div>')[1]?.trim() !== JOBS_NOTE[l]) problems.push(`${name}: the note under the jobs table should be only JOBS_NOTE`);
+      if (sections[at][1].includes(PAMT_URL) !== sections[at][1].split('<div')[0].includes(PAMT_INTRO[l])) problems.push(`${name}: what PAMT means should be said above the table, only when the table has a PAMT`);
       const rows = table.split('\n').slice(2).map((row) => row.split('|').slice(1, -1).map((c) => c.trim()));
       if (rows.map((r) => r[1]).join(' ') !== codes.join(' ')) problems.push(`${name}: jobs should be ${codes.join(' ')}; found ${rows.map((r) => r[1]).join(' ')}`);
       for (const [job = '', code, ...rest] of rows) {
         if (rest.length !== 2 || rest.some((c) => !c)) problems.push(`${name}: job ${code} should have 4 filled cells`);
-        for (const [tag, href] of [job, ...rest].join(' ').matchAll(/<a\b(?: href="([^"]*)")?[^>]*>/g)) {
-          const ok = JOBS_HOSTS.some((host) => href?.startsWith(`https://${host}/`)) && tag.endsWith(' target="_blank" rel="noopener noreferrer">');
-          if (!ok) problems.push(`${name}: job ${code} has an empty or wrong link: ${tag}`);
+        for (const [text = '', hosts] of [[job, JOBS_HOSTS], [rest[0], JOBS_HOSTS], [rest[1], PROGRAM_HOSTS]]) {
+          for (const [tag, href] of text.matchAll(/<a\b(?: href="([^"]*)")?[^>]*>/g)) {
+            const ok = hosts.some((host) => href?.startsWith(`https://${host}/`)) && tag.endsWith(' target="_blank" rel="noopener noreferrer">');
+            if (!ok) problems.push(`${name}: job ${code} has an empty or wrong link: ${tag}`);
+          }
         }
         const entries = (rest[1] ?? '').split('<br />');
         const links = [...(rest[1] ?? '').matchAll(/<a href="([^"]*)"/g)].map((m) => m[1]);
