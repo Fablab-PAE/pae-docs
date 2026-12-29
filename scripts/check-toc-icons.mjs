@@ -40,7 +40,8 @@ const straight = (text) => clean(text).replaceAll('’', "'");
 const browser = await chromium.launch();
 let failed = 0;
 
-for (const [view, { list, options }] of Object.entries(views)) {
+// Computer and phone side by side
+await Promise.all(Object.entries(views).map(async ([view, { list, options }]) => {
   const context = await browser.newContext(options);
   for (const [guide, sections] of Object.entries(expected)) {
     for (const lang of ['fr', 'en']) {
@@ -82,6 +83,6 @@ for (const [view, { list, options }] of Object.entries(views)) {
     }
   }
   await context.close();
-}
+}));
 await browser.close();
 process.exit(failed ? 1 : 0);

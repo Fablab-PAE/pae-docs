@@ -41,6 +41,9 @@ no logins, no forms); nothing in this container is reachable from the internet. 
   `tests/soldering.test.mjs`), built on the kit's `src/illustrations/` (managed, don't edit). New one: illustration
   skill; add its name to both patterns in `src/pages/[...slug].md.ts`. `scripts/illustration-proxy.mjs`: the test's
   stand-in that sends `/` to the homepage, so the kit's check measures the pictures' JavaScript only
+- `src/components/TocIllustrations.astro` - the small "click" icon in "Sur cette page" for the sections with an
+  interactive illustration (guides only; found automatically). Illustration added, moved or its section renamed:
+  update the expected list in `scripts/check-toc-icons.mjs`
 - `public/redirect.js` - sends `/pae-docs/` to `/pae-docs/fr/`
 - `public/sidebar-open.js` - keeps the side menu groups always open (no folding)
 - Each guide ends with a printable "Fiche de sécurité" (`<div class="safety-sheet">`, styles in
@@ -59,7 +62,8 @@ It checks that every French page has an English twin (and the reverse), checks t
 into `.kit/test-build/` (never into `dist/`, which the live preview serves), checks that
 every internal link and image in the built site points to a real file, and opens the homepages
 and the guides in a browser, on a computer and a phone (`kit shots --check`: no error, nothing
-wider than a phone), and runs `kit docs illustrations check` on the soldering guide at the same time. The browser
+wider than a phone), and at the same time runs `kit docs illustrations check` on the soldering guide and
+`scripts/check-toc-icons.mjs` (the icons in "Sur cette page"). The browser
 checks serve the test build on the work copy's own ports (`KIT_PORT_BASE` + 1 and + 2, given by `kit test`).
 Review rules: `REVIEW.md`. Test checklist for the owner: `TESTING.md` (not on the public site).
 How tests stay safe: the site has no database, no settings and no outside services; the
