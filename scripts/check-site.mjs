@@ -238,7 +238,7 @@ const CENTRES = {
 const PROGRAMS = {
   5344: ['pierreDupuy', 'gariepy'],
   5225: ['sudOuest', 'cimme', 'metiers'],
-  5371: ['pierreDupuy', 'metiers', 'saintHyacinthe', 'gariepy'],
+  5371: ['pierreDupuy', 'aerospatiale', 'metiers', 'saintHyacinthe', 'gariepy'],
   5362: ['crif', 'gariepy'],
   5244: ['aerospatiale'],
   5384: ['aerospatiale'],
