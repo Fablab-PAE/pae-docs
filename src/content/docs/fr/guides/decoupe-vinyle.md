@@ -189,6 +189,30 @@ Problèmes courants et solutions :
 - **Le plotter ne détecte pas le support** : le vinyle doit recouvrir le capteur à l'avant de la machine, et le levier doit être relevé.
 - **Rien ne se passe à l'envoi** : vérifiez que le plotter affiche **READY**, que le câble USB est branché et que le bon plotter est sélectionné dans Graphtec Studio 2.
 
+## Métiers liés à cette machine
+
+Ce que vous apprenez avec cette machine sert aussi dans ces métiers. Le **code CNP** (Classification nationale des professions) est le numéro officiel d'un groupe de métiers au Canada : il est utile pour chercher une formation ou un emploi.
+
+<div class="jobs-table">
+
+| Métier | Code CNP | Lien avec la machine | Formations (exemples) |
+| --- | --- | --- | --- |
+| <a href="https://www.quebec.ca/emploi/informer-metier-profession/explorer-metiers-professions/52111-techniciens-techniciennes-en-graphisme" target="_blank" rel="noopener noreferrer">Techniciens / techniciennes en graphisme</a> | 52111 | Ce groupe inclut les **lettreurs / lettreuses de lettrage en vinyle**. | DEP Infographie (5344)<br />DEC Graphisme (570G0) |
+| <a href="https://www.quebec.ca/emploi/informer-metier-profession/explorer-metiers-professions/94219-monteurs-monteuses-finisseurs-finisseuses-et-controleurs-controleuses-de-produits-divers" target="_blank" rel="noopener noreferrer">Monteurs / monteuses, finisseurs / finisseuses et contrôleurs / contrôleuses de produits divers</a> | 94219 | Ce groupe inclut les **fabricants / fabricantes d'enseignes**, qui posent aussi des pellicules autocollantes. | Certificat de qualification professionnelle <a href="https://www.quebec.ca/emploi/perfectionner/gagner-experience/obtenir-certificat-metier-non-reglemente/certificat-qualification-professionnelle/enseigniste" target="_blank" rel="noopener noreferrer">Enseigniste</a> (CQP)<br />DEP Opération d'équipements de production (5362) |
+| <a href="https://www.quebec.ca/emploi/informer-metier-profession/explorer-metiers-professions/73200-installateurs-installatrices-dequipement-residentiel-et-commercial" target="_blank" rel="noopener noreferrer">Installateurs / installatrices d'équipement résidentiel et commercial</a> | 73200 | Ce groupe inclut les **installateurs / installatrices d'enseignes**. | Le plus souvent, formation en cours d'emploi |
+| <a href="https://www.quebec.ca/emploi/informer-metier-profession/explorer-metiers-professions/52120-designers-graphiques-et-illustrateurs-illustratrices" target="_blank" rel="noopener noreferrer">Designers graphiques et illustrateurs / illustratrices</a> | 52120 | Dessiner les logos, les textes et les illustrations à découper. | DEC Graphisme (570G0)<br />DEP Infographie (5344) |
+| <a href="https://www.quebec.ca/emploi/informer-metier-profession/explorer-metiers-professions/94150-operateurs-operatrices-dequipement-dimpression-sans-plaque" target="_blank" rel="noopener noreferrer">Opérateurs / opératrices d'équipement d'impression sans plaque</a> | 94150 | Imprimer des textes et des motifs sur toutes sortes de matériaux, par exemple en **sérigraphie**. | DEP Imprimerie (5313) |
+
+</div>
+
+:::note[Bon à savoir]
+Ce guide est une première découverte : il ne remplace pas une formation. La liste donne des exemples, il existe d'autres métiers et d'autres formations. Cliquez sur un métier pour lire sa fiche complète.
+
+**DEP** : diplôme d'études professionnelles ; **DEC** : diplôme d'études collégiales (cégep) ; **CQP** : certificat obtenu en apprenant le métier au travail. Le numéro entre parenthèses est le code du programme.
+
+Source : <a href="https://www.quebec.ca/emploi/informer-metier-profession/explorer-metiers-professions" target="_blank" rel="noopener noreferrer">Explorer des métiers et des professions</a>, Service Québec (consulté en décembre 2026).
+:::
+
 ## Pour aller plus loin
 
 - Consultez le <a href="https://mygraphtec.jp/site_download/02_manual/data/CE6000_UserManual(CE6000-UM-154).pdf" target="_blank" rel="noopener noreferrer">manuel complet du CE6000</a> (en anglais) pour les fonctions avancées : découpe autour d'un motif imprimé grâce aux repères de calage (ARMS), découpe de grands panneaux, copies multiples.
