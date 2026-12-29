@@ -1,6 +1,6 @@
 # An icon in "Sur cette page" for the sections with an interactive illustration
 
-Status: docs
+Status: ready to merge
 Idea: F-4
 Size: small
 Database change: no
@@ -44,7 +44,13 @@ Expected sections: CNC: "Profil de la rainure", "Copeaux et éclats"; laser: "Gr
 3. On a phone, open "Sur cette page" at the top: the same icons (auto: check-toc-icons).
 
 ## Acceptance checks
-- [ ] The sections listed above, and only those, have the icon, in fr and en, computer and phone
-- [ ] The icon has its words in the page's language; a click on the link goes to the section
-- [ ] The icon reads well in light and dark, also on the current section
-- [ ] `scripts/test.sh` passes
+- [x] The sections listed above, and only those, have the icon, in fr and en, computer and phone
+  (`scripts/check-toc-icons.mjs`: 20 of 20 guide views OK)
+- [x] The icon has its words in the page's language; a click on the link goes to the section
+  (`scripts/check-toc-icons.mjs`)
+- [x] The icon reads well in light and dark, also on the current section
+  (`.kit/shots/toc-icon-{computer,phone}-{light,dark}.png`, looked at)
+- [x] `scripts/test.sh` passes (`kit test`: all checks passed, 35 s)
+
+## Review
+Code review (low): no findings.
