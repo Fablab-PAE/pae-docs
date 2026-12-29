@@ -1,6 +1,6 @@
 # Add the École des métiers de l'aérospatiale to the "Usinage" centres
 
-Status: building
+Status: ready to merge
 Size: small
 Database change: no
 New settings (.env keys): none
@@ -24,7 +24,10 @@ Checked 2026-12-29 on AdmissionFP: groups on 25 Jan 2027, 29 Sept 2027 and 26 Ja
 2. Click it: its AdmissionFP page opens with the Usinage dates.
 
 ## Acceptance checks
-- [ ] ÉMAM is second in the Usinage row, fr and en
-- [ ] Both links open the right centre and program, with a group listed
-- [ ] The table reads well on a computer and a phone
-- [ ] `scripts/test.sh` passes
+- [x] ÉMAM is second in the Usinage row, fr and en: `checkTraining`, failing first (2 problems), then ok
+- [x] Both links open the right centre and program, with a group listed: both opened 2026-12-29, 3 groups
+- [x] The table reads well on a computer and a phone: `.kit/shots/centres-cnc-machine-*.png`, nothing too wide
+- [x] `scripts/test.sh` passes: `kit test`, "All checks passed"
+
+## Review
+Code review (low): no finding.
