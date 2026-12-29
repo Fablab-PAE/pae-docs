@@ -1,0 +1,320 @@
+---
+title: Soudure électronique
+description: Guide de soudure électronique à l'étain avec la station GEEBOON TC22 du FabLab, du matériel nécessaire à la vérification des soudures.
+---
+import SolderSteps from '../../../../components/illustrations/SolderSteps.astro';
+import SolderShape from '../../../../components/illustrations/SolderShape.astro';
+
+Ce guide vous accompagne pas à pas pour souder des composants électroniques avec la station **GEEBOON TC22**. Souder, c'est **faire fondre un fil d'étain pour relier deux pièces de métal** : par exemple la broche d'un module ESP32 et la pastille de cuivre d'une plaque. La soudure tient la pièce en place et laisse passer le courant.
+
+## Sécurité personnelle
+
+- La panne du fer est brûlante et l'étain utilisé contient du plomb. Respectez toujours les règles suivantes :
+  - Ne touchez **jamais** la panne ni le métal au bout de la poignée : ils dépassent **300 °C**. Tenez le fer uniquement par sa partie verte, comme un crayon.
+  - Reposez **toujours** le fer dans son support, même pour quelques secondes. S'il tombe, laissez-le tomber : n'essayez pas de le rattraper.
+  - Mettez l'**extracteur de fumée** en marche et gardez la tête à l'écart de la fumée. Elle vient du flux contenu dans l'étain et peut causer de l'asthme.
+  - Portez des **lunettes de protection** : l'étain fondu peut gicler et les pattes coupées sont projetées.
+  - Ne mangez pas et ne buvez pas au poste de soudure. **Lavez-vous les mains** avec du savon après avoir soudé : le plomb reste sur les doigts.
+  - Ne soudez **jamais** un circuit branché : retirez le câble USB, la pile ou l'alimentation.
+  - Ne laissez pas la station allumée sans surveillance.
+
+## Référence matérielle
+
+![Illustration](../../../../assets/img/soudure/tc22_station_support.webp)
+
+*La station GEEBOON TC22 et son support SDC02.*
+
+- Modèle de station utilisée : **GEEBOON TC22** (<a href="/pae-docs/pdf/geeboon-tc22.pdf" target="_blank" rel="noopener noreferrer">manuel officiel, en chinois puis en anglais à partir de la page 14</a>)
+  - Température réglable : **de 100 à 480 °C**
+  - Branchement : prise à **3 broches avec mise à la terre**, obligatoire
+- Support **SDC02** : tient le fer chaud, contient la laine de laiton pour nettoyer la panne et met la station en veille quand le fer est posé.
+- Deux poignées, chacune avec ses propres pannes :
+  - **T245** (pannes C245) : la plus puissante. C'est celle à utiliser pour **les broches, les fils et la plupart des soudures**.
+  - **T210** (pannes C210) : plus fine, pour les **très petits composants**.
+
+  ![Illustration](../../../../assets/img/soudure/pannes_t245_t210.webp)
+
+- Avant et arrière de la station :
+
+  ![Illustration](../../../../assets/img/soudure/tc22_avant.webp)
+
+  ![Illustration](../../../../assets/img/soudure/tc22_arriere.webp)
+
+  1. Écran
+  2. Bouton rotatif (tourner et appuyer)
+  3. Prise USB-C, réservée aux mises à jour
+  4. Interrupteur
+  5. Fusible
+  6. Prise du câble d'alimentation
+  7. Prise de la poignée (**TOOL**)
+  8. Prise du câble du support (**SLP**) : c'est elle qui permet la mise en veille
+  9. Borne de mise à la terre de l'établi
+
+## Matériel nécessaire
+
+| Indispensable | À quoi ça sert |
+|---|---|
+| **Station de soudage** et son support | Chauffer la pièce, poser le fer en sécurité |
+| **Tapis de soudure** en silicone | Protéger la table de la chaleur et garder les petites pièces |
+| **Extracteur de fumée** | Aspirer la fumée à la source, tout près de la soudure |
+| **Étain 60/40** (60 % étain, 40 % plomb), avec flux, 0,6 à 0,8 mm de diamètre | Faire la soudure |
+| **Troisième main** ou **étau pour circuit imprimé** | Tenir la plaque et garder les deux mains libres |
+| **Laine de laiton** (dans le support) ou éponge humide | Nettoyer la panne |
+| **Pince coupante** | Couper les pattes trop longues |
+| **Lunettes de protection** | Protéger les yeux |
+
+| Utile | À quoi ça sert |
+|---|---|
+| **Pince à épiler** | Tenir les petites pièces sans se brûler |
+| **Flux** (stylo ou pâte) | Aider l'étain à couler, surtout pour corriger une soudure |
+| **Pompe à dessouder** et **tresse à dessouder** | Retirer de l'étain |
+| **Alcool isopropylique** et petite brosse | Nettoyer la plaque |
+| **Multimètre** | Vérifier les soudures |
+| **Plaque d'essai** sans soudure (*breadboard*) | Tenir les broches bien droites |
+
+:::caution
+N'utilisez pas l'étain ni le flux vendus pour la **plomberie** : leur acide ronge les circuits électroniques.
+:::
+
+## Glossaire
+
+- **Panne** : la pointe métallique du fer, celle qui chauffe.
+- **Étain** : le fil de soudure. Le nôtre est un mélange d'étain et de plomb qui fond entre **183 et 190 °C** environ.
+- **Flux** (ou colophane) : résine placée au cœur du fil. Elle nettoie le métal et aide l'étain à couler. C'est elle qui fume.
+- **Broche** : tige de métal d'un composant ou d'un module (les broches **GPIO** d'un ESP32, par exemple).
+- **Patte** : fil de métal d'un composant, comme une résistance ou une DEL.
+- **Pastille** : anneau de cuivre autour d'un trou de la plaque. C'est sur elle que l'étain s'accroche.
+- **Plaque de prototypage** (*protoboard*) : plaque percée de trous avec des pastilles, sur laquelle on soude un montage.
+- **Pont** : étain qui relie par erreur deux pastilles voisines et crée un court-circuit.
+- **Étamer** : recouvrir la panne ou un fil d'une fine couche d'étain.
+
+## Processus de travail
+
+1. Préparer le poste de travail
+2. Allumer et régler la station
+3. Placer et tenir la pièce
+4. Souder
+5. Vérifier la soudure
+6. Couper les pattes et tester
+7. Corriger si besoin
+8. Ranger et se laver les mains
+
+## 1. Préparation du poste de travail
+
+- Dégagez la table et posez le **tapis de soudure**. Éloignez le papier, l'alcool et tout ce qui peut brûler.
+- Placez l'**extracteur de fumée** à côté de la plaque, le plus près possible, et mettez-le en marche.
+- Placez le support du fer du côté de votre main dominante, avec le câble derrière : il ne doit pas passer devant vous.
+- Attachez les cheveux longs, mettez vos lunettes.
+
+## 2. Mise en marche de la station
+
+:::caution
+Choisissez et mettez en place la panne **quand la station est éteinte et la panne froide**.
+:::
+
+- Vérifiez que la panne est **enfoncée jusqu'au bout** dans la poignée. Pour la changer, tirez l'ancienne tout droit, puis poussez la nouvelle. Le trou prévu dans le support aide à la pousser à fond.
+- Vérifiez les branchements à l'arrière : la poignée dans **TOOL**, le câble du support dans **SLP**.
+- Posez le fer dans son support, puis allumez la station avec l'**interrupteur**, à l'arrière.
+- **Tournez le bouton** pour régler la température : vers la droite pour augmenter, vers la gauche pour baisser (5 °C par cran).
+  - Pour l'étain 60/40, commencez à **350 °C**. Restez entre **320 et 370 °C**.
+  - Si les températures rapides sont affichées en bas de l'écran (par exemple 260, 310 et 350), **appuyez brièvement** sur le bouton pour passer de l'une à l'autre.
+
+  ![Illustration](../../../../assets/img/soudure/tc22_ecran.webp)
+
+  1. Puissance utilisée
+  2. Puissance maximale atteinte
+  3. **Température actuelle de la panne**
+  4. Son activé
+  5. Type de panne reconnu (C245 ou C210)
+  6. Barre de puissance
+  7. Températures rapides
+  8. **État et température réglée**
+  9. Poignée branchée
+
+- **Mise en veille** : quand le fer est dans son support, la station descend à **160 °C** (*Sleeping*). Reprenez le fer : il chauffe de nouveau en quelques secondes.
+  - Après **10 minutes** de veille, elle arrête de chauffer (*Shutdown*). Reprenez le fer ou appuyez sur le bouton pour la relancer.
+
+  ![Illustration](../../../../assets/img/soudure/tc22_veille.webp)
+
+- **Menu** : maintenez le bouton appuyé plus d'une seconde. Si l'écran est en chinois, la langue se change dans les réglages de la station (*Station*, puis *Language*). Ne changez pas les autres réglages sans l'accord du responsable.
+
+:::note[Note]
+Plus chaud ne veut pas dire mieux : une température trop haute brûle le flux, décolle les pastilles et use la panne. Si l'étain fond mal, nettoyez d'abord la panne.
+:::
+
+## 3. Placement de la pièce
+
+Exemple : souder un module **ESP32** sur une plaque de prototypage.
+
+1. Glissez les broches dans les trous **depuis le côté sans cuivre**. Elles ressortent du **côté des pastilles** : c'est là que l'on soude.
+2. Retournez la plaque et bloquez-la dans la troisième main ou l'étau. Le module doit rester bien à plat contre la plaque.
+3. Soudez d'abord **une seule broche, dans un coin**. Vérifiez que le module est droit. S'il penche, faites fondre cette soudure et redressez-le.
+4. Soudez la broche du **coin opposé**, puis toutes les autres.
+
+- Pour un composant à longues pattes (résistance, DEL), écartez légèrement les pattes derrière la plaque pour qu'il ne tombe pas. Vérifiez le sens des composants qui en ont un (DEL, condensateur chimique).
+
+:::tip[Conseil]
+Soudez plutôt des **connecteurs femelles** sur la plaque et enfichez-y l'ESP32. Vous pourrez le retirer ou le remplacer sans rien dessouder.
+:::
+
+## 4. Soudure
+
+Tenez le fer comme un crayon dans votre main dominante et l'étain dans l'autre main.
+
+1. **Nettoyez la panne** dans la laine de laiton : elle doit être argentée et brillante. Recommencez avant chaque soudure, ou presque.
+2. **Chauffez** : appuyez la panne sur la pastille **et** la broche en même temps, pendant environ **1 seconde**.
+3. **Ajoutez l'étain** : approchez le fil de la pastille et de la broche chaudes, tout près de la panne. Laissez fondre **1 à 3 mm** de fil. Ne le posez pas sur le dessus de la panne : l'étain y resterait collé.
+4. **Retirez l'étain**, mais gardez la panne en place **1 seconde de plus** : l'étain coule tout autour de la broche.
+5. **Retirez la panne** et ne bougez plus rien. L'étain durcit en une à deux secondes.
+6. Reposez le fer dans son support.
+
+<SolderSteps />
+
+Le dessin n'est pas à l'échelle. Le module ESP32 est **sous** la plaque : on soude du côté des pastilles. Le rouge montre le métal chaud.
+
+:::danger[Attention]
+Ne restez pas plus de **5 secondes** sur la même pastille : elle peut se décoller et le composant peut s'abîmer. Laissez refroidir, nettoyez la panne et recommencez.
+:::
+
+## 5. Vérification de la soudure
+
+Une bonne soudure ressemble à un **petit volcan brillant** : l'étain couvre toute la pastille, monte en pente creuse autour de la broche, et le bout de la broche dépasse.
+
+<SolderShape />
+
+| Ce que vous voyez | Problème | Solution |
+|---|---|---|
+| Petit volcan brillant | Aucun : **bonne soudure** | - |
+| Le cuivre ou le trou est encore visible, l'étain est plat | **Pas assez** d'étain | Rechauffez 1 seconde et ajoutez 1 à 3 mm d'étain |
+| Une boule qui cache la broche | **Trop** d'étain | Chauffez et retirez le surplus à la pompe ou à la tresse |
+| L'étain touche la pastille voisine | **Pont** : court-circuit | Chauffez et retirez l'étain entre les deux pastilles |
+| Amas terne ou granuleux, mal collé à la pastille | **Soudure froide** : pas assez chauffée, ou la pièce a bougé | Ajoutez un peu de flux et rechauffez la pastille et la broche |
+
+:::note[Note]
+Il y a beaucoup de marge entre « pas assez » et « trop » : la soudure n'a pas besoin d'être parfaite. Une erreur se corrige presque toujours.
+:::
+
+## 6. Coupe des pattes et test
+
+- Coupez les longues pattes avec la pince coupante, **juste au-dessus du volcan**, sans couper dans l'étain. Les broches d'un module sont déjà courtes : ne les coupez pas.
+
+:::danger[Attention]
+**Tenez toujours la patte que vous coupez**, ou couvrez-la d'un doigt : sinon, elle part comme un projectile. Gardez vos lunettes.
+:::
+
+- Nettoyez les traces de flux avec un peu d'alcool isopropylique et une brosse, **le fer rangé et la plaque refroidie**.
+- Avant de brancher le circuit, vérifiez-le au multimètre en mode **continuité** (celui qui sonne) :
+  - entre la broche et la piste ou le fil soudé : il **doit** sonner ;
+  - entre deux broches voisines qui ne sont pas reliées : il **ne doit pas** sonner ;
+  - entre le **3,3 V** (ou le **5 V**) et la masse (**GND**) : il **ne doit pas** sonner.
+
+## 7. Correction et dessoudage
+
+- **Avec la pompe** : armez la pompe, faites fondre l'étain avec le fer, approchez la pompe tout contre, puis appuyez sur son bouton.
+- **Avec la tresse** : posez la tresse sur l'étain et la panne par-dessus. L'étain monte dans la tresse. Retirez la tresse et le fer **en même temps**, puis coupez le bout usé.
+  - La tresse devient très chaude : tenez-la par sa bobine.
+- Laissez refroidir la pastille entre deux essais.
+
+## 8. Rangement après utilisation
+
+1. Nettoyez la panne, puis **faites fondre un peu d'étain dessus** : cette couche la protège de la rouille.
+2. Posez le fer dans son support et éteignez la station avec l'**interrupteur**. Laissez refroidir la panne avant de ranger.
+3. Ramassez les pattes coupées et les restes d'étain. Ils contiennent du plomb : mettez-les dans le **contenant réservé aux déchets de soudure**, pas à la poubelle ordinaire.
+4. Essuyez le tapis avec un essuie-tout humide et arrêtez l'extracteur de fumée.
+5. **Lavez-vous les mains** avec de l'eau et du savon.
+
+## Entretien
+
+- **Panne** : gardez-la toujours étamée (couverte d'étain). Ne la limez pas, ne la grattez pas et ne la frappez pas : sa couche de protection est très fine.
+- **Laine de laiton** : secouez-la au-dessus du contenant à déchets et remplacez-la quand elle est pleine d'étain.
+- **Extracteur de fumée** : remplacez le filtre quand il est sombre ou quand la fumée n'est plus bien aspirée.
+- **Station** : gardez-la au sec et laissez de l'espace autour, elle chauffe un peu. Avant de changer une panne, éteignez-la.
+
+## Dépannage
+
+Problèmes courants et solutions :
+
+- **L'étain ne fond pas** : la panne est sale (noire). Nettoyez-la, puis étamez-la. Vérifiez aussi que la station n'est pas en veille.
+- **L'étain fond mais ne colle pas à la pastille** : la pastille n'est pas assez chaude, ou elle est sale. Touchez bien la pastille et la broche en même temps. Ajoutez du flux.
+- **L'étain colle à la panne et pas à la pièce** : approchez le fil de la pièce chaude, pas du dessus de la panne.
+- **La pastille se décolle** : elle a été trop chauffée. Reliez la broche à la piste ou à la pastille suivante avec un petit fil.
+- **La station se met en veille pendant le nettoyage de la panne** : le support a détecté le fer. Elle repart dès que vous l'éloignez.
+- ***No Tools*** à l'écran : la poignée est mal branchée, ou la panne est absente, mal enfoncée ou usée.
+- ***Tool Error*** : la panne n'est pas reconnue. Éteignez et enfoncez-la jusqu'au bout.
+- ***Overcurrent Protection*** ou ***Tool Protection*** : éteignez, laissez refroidir et vérifiez que la panne est bien en place. Si le message revient, n'utilisez plus la station et prévenez le responsable.
+
+## Pour aller plus loin
+
+- **Souder, c'est facile** : la bande dessinée de Mitch Altman, Andie Nordgren et Jeff Keyzer dont ce guide s'inspire (licence CC BY-SA), <a href="https://mightyohm.com/files/soldercomic/translations/Souder_c_est_facile_-_Voici_comment_faire_-_Version_longue.pdf" target="_blank" rel="noopener noreferrer">version longue en français</a>.
+- <a href="https://learn.adafruit.com/adafruit-guide-excellent-soldering" target="_blank" rel="noopener noreferrer">Guide de la soudure d'Adafruit</a> (en anglais) : beaucoup de photos de bonnes et de mauvaises soudures.
+- Ce guide ne couvre pas la soudure des **composants de surface** (CMS), qui se posent sans trou sur la plaque.
+- Les sources des photos et illustrations de ce guide sont indiquées sur la page [Crédits photos](/pae-docs/fr/credits-photos/).
+
+## Fiche de sécurité
+
+Cette fiche résume les règles de sécurité de la machine. Imprimez-la pour l'afficher à côté de la machine.
+
+<div class="safety-sheet">
+
+<button type="button" class="safety-print" data-print-sheet>Imprimer</button>
+
+<div class="safety-sheet-header">
+  <p class="safety-sheet-kicker">Fiche sécurité machine</p>
+  <p class="safety-sheet-machine">Station de soudage (GEEBOON TC22)</p>
+</div>
+
+#### Description
+
+Cette station chauffe un fer qui fait fondre un fil d'étain (60 % étain, 40 % plomb) pour relier des composants électroniques.
+
+#### Niveau de danger (comparé aux autres machines du local)
+
+<div class="risk-assessment level-3">
+  <div class="risk-meter">
+    <div class="risk-meter-fill"></div>
+  </div>
+  <div class="risk-description">
+    <p class="risk-label"><strong>Danger modéré (3/5)</strong></p>
+    <p class="risk-details">Risques principaux : brûlures (fer à 350 °C), plomb, fumées</p>
+  </div>
+</div>
+
+#### Risques principaux
+
+- **Brûlures et incendie :** la panne dépasse 300 °C et reste chaude après l'arrêt. L'étain fondu peut gicler.
+- **Plomb :** toxique s'il est avalé. Il passe des doigts à la bouche.
+- **Fumées :** la fumée du flux irrite et peut causer de l'asthme.
+- **Projections :** les pattes coupées peuvent atteindre les yeux.
+
+#### Équipements de protection individuelle (EPI)
+
+- Lunettes de protection pour souder et pour couper les pattes.
+- Extracteur de fumée en marche, près de la soudure.
+
+#### Règles de sécurité impératives
+
+- **NE JAMAIS toucher la panne** ni le métal au bout de la poignée. Ne jamais rattraper un fer qui tombe.
+- **TOUJOURS reposer le fer dans son support** entre deux soudures.
+- **NE JAMAIS souder un circuit branché** ou relié à une pile.
+- **Ne pas manger ni boire au poste.** Se laver les mains au savon après avoir soudé.
+- **Garder la tête hors de la fumée** et l'extracteur en marche.
+- **Tenir la patte que l'on coupe.**
+- **Jeter les restes d'étain dans le contenant réservé**, pas à la poubelle ordinaire.
+- **Brancher la station sur une prise à 3 broches** avec mise à la terre, au sec.
+- **Ne pas laisser la station allumée SANS SURVEILLANCE.** L'éteindre après usage.
+- **Personne enceinte ou qui allaite :** en parler au responsable avant d'utiliser de l'étain au plomb.
+
+#### En cas d'urgence / problème
+
+- Éteindre la station avec l'interrupteur arrière et la débrancher.
+- En cas de brûlure : refroidir à l'eau froide pendant 15-20 minutes minimum et prévenir immédiatement le responsable.
+- Étain ou éclat dans l'œil : rincer à l'eau, ne pas frotter, appeler les secours.
+- En cas d'incendie : utiliser l'extincteur à CO₂ situé dans l'habitacle de la machine de gravure laser, évacuer et appeler les secours.
+- Signaler tout dysfonctionnement ou dommage au responsable du local.
+
+#### Contacts d'urgence
+
+- Responsable du local RoboTic : Victor Bruzeau
+- Secours : 911 (Urgences), 1-800-463-5060 (Centre antipoison du Québec)
+
+</div>

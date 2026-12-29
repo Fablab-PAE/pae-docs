@@ -23,7 +23,7 @@ export function stateAt(t: number) {
 	const added = ramp(t, 1, 2), spread = ramp(t, 2, 3);
 	return {
 		heat: t <= 3 ? ramp(t, 0, 1) : 1 - ramp(t, 3, 4.5),
-		tip: ramp(t, 3, 3.5) * 100,
+		tip: ramp(t, 3, 3.5) * 160,
 		wire: t < 1 ? (1 - t) * 30 : ramp(t, 2, 2.6) * 200,
 		solder: {
 			width: added ? hole + added * (pad - hole - 6) + spread * 6 : 0,

@@ -1,0 +1,320 @@
+---
+title: Soldering
+description: Electronics soldering guide for the FabLab's GEEBOON TC22 station, from the equipment you need to checking your joints.
+---
+import SolderSteps from '../../../../components/illustrations/SolderSteps.astro';
+import SolderShape from '../../../../components/illustrations/SolderShape.astro';
+
+This guide takes you step by step through soldering electronic components with the **GEEBOON TC22** station. Soldering means **melting a wire of solder to join two pieces of metal**: for example the pin of an ESP32 module and the copper pad of a board. The solder holds the part in place and lets the current through.
+
+## Personal safety
+
+- The iron's tip is burning hot and the solder we use contains lead. Always follow these rules:
+  - **Never** touch the tip or the metal at the end of the handle: they go above **300 °C**. Hold the iron only by its green part, like a pencil.
+  - **Always** put the iron back in its stand, even for a few seconds. If it falls, let it fall: do not try to catch it.
+  - Turn on the **fume extractor** and keep your head out of the smoke. It comes from the flux inside the solder and can cause asthma.
+  - Wear **safety glasses**: melted solder can spit and cut leads fly off.
+  - Do not eat or drink at the soldering station. **Wash your hands** with soap after soldering: lead stays on your fingers.
+  - **Never** solder a circuit that is plugged in: remove the USB cable, battery or power supply.
+  - Do not leave the station on unattended.
+
+## Hardware reference
+
+![Illustration](../../../../assets/img/soudure/tc22_station_support.webp)
+
+*The GEEBOON TC22 station and its SDC02 stand.*
+
+- Station model: **GEEBOON TC22** (<a href="/pae-docs/pdf/geeboon-tc22.pdf" target="_blank" rel="noopener noreferrer">official manual, in Chinese, then in English from page 14</a>)
+  - Adjustable temperature: **from 100 to 480 °C**
+  - Power: **grounded 3-pin outlet**, mandatory
+- **SDC02** stand: holds the hot iron, contains the brass wool used to clean the tip, and puts the station to sleep when the iron is resting in it.
+- Two handles, each with its own tips:
+  - **T245** (C245 tips): the more powerful one. Use it for **pins, wires and most joints**.
+  - **T210** (C210 tips): thinner, for **very small components**.
+
+  ![Illustration](../../../../assets/img/soudure/pannes_t245_t210.webp)
+
+- Front and back of the station:
+
+  ![Illustration](../../../../assets/img/soudure/tc22_avant.webp)
+
+  ![Illustration](../../../../assets/img/soudure/tc22_arriere.webp)
+
+  1. Screen
+  2. Rotary knob (turn and press)
+  3. USB-C port, for updates only
+  4. Power switch
+  5. Fuse
+  6. Power cable socket
+  7. Handle socket (**TOOL**)
+  8. Stand cable socket (**SLP**): this is what makes sleep mode work
+  9. Ground terminal for the workbench
+
+## Equipment needed
+
+| Essential | What it is for |
+|---|---|
+| **Soldering station** and its stand | Heating the part, putting the iron down safely |
+| Silicone **soldering mat** | Protecting the table from heat and keeping small parts together |
+| **Fume extractor** | Drawing in the smoke at the source, right next to the joint |
+| **60/40 solder** (60% tin, 40% lead), with flux, 0.6 to 0.8 mm in diameter | Making the joint |
+| **Helping hands** or **circuit board vise** | Holding the board so both your hands are free |
+| **Brass wool** (in the stand) or a damp sponge | Cleaning the tip |
+| **Flush cutters** | Cutting leads that are too long |
+| **Safety glasses** | Protecting your eyes |
+
+| Useful | What it is for |
+|---|---|
+| **Tweezers** | Holding small parts without burning yourself |
+| **Flux** (pen or paste) | Helping solder flow, especially when fixing a joint |
+| **Solder sucker** and **solder wick** | Removing solder |
+| **Isopropyl alcohol** and a small brush | Cleaning the board |
+| **Multimeter** | Testing the joints |
+| Solderless **breadboard** | Holding pins perfectly straight |
+
+:::caution
+Do not use solder or flux sold for **plumbing**: their acid eats away electronic circuits.
+:::
+
+## Glossary
+
+- **Tip**: the metal point of the iron, the part that heats up.
+- **Solder**: the metal wire you melt. Ours is a mix of tin and lead that melts at about **183 to 190 °C**.
+- **Flux** (or rosin): resin in the core of the wire. It cleans the metal and helps the solder flow. This is what makes the smoke.
+- **Pin**: metal rod of a component or module (the **GPIO** pins of an ESP32, for example).
+- **Lead** (rhymes with "need"): metal wire of a component, such as a resistor or an LED. Not to be confused with lead, the toxic metal.
+- **Pad**: copper ring around a hole in the board. This is what the solder grips.
+- **Protoboard**: board full of holes with pads, on which a circuit is soldered.
+- **Bridge**: solder that joins two neighbouring pads by mistake and makes a short circuit.
+- **Tinning**: covering the tip or a wire with a thin layer of solder.
+
+## Workflow
+
+1. Prepare the workspace
+2. Turn on and set the station
+3. Place and hold the part
+4. Solder
+5. Check the joint
+6. Cut the leads and test
+7. Fix if needed
+8. Tidy up and wash your hands
+
+## 1. Preparing the workspace
+
+- Clear the table and lay down the **soldering mat**. Move away paper, alcohol and anything that can burn.
+- Put the **fume extractor** beside the board, as close as possible, and turn it on.
+- Put the iron's stand on the side of your main hand, with the cable behind it: it must not cross in front of you.
+- Tie back long hair and put on your glasses.
+
+## 2. Turning on the station
+
+:::caution
+Choose and fit the tip **while the station is off and the tip is cold**.
+:::
+
+- Check that the tip is **pushed all the way** into the handle. To change it, pull the old one straight out, then push the new one in. The hole made for this in the stand helps to push it fully home.
+- Check the connections at the back: the handle in **TOOL**, the stand's cable in **SLP**.
+- Put the iron in its stand, then turn on the station with the **power switch**, at the back.
+- **Turn the knob** to set the temperature: right to increase, left to decrease (5 °C per click).
+  - For 60/40 solder, start at **350 °C**. Stay between **320 and 370 °C**.
+  - If the quick temperatures are shown at the bottom of the screen (for example 260, 310 and 350), **press the knob briefly** to go from one to the next.
+
+  ![Illustration](../../../../assets/img/soudure/tc22_ecran.webp)
+
+  1. Power in use
+  2. Maximum power reached
+  3. **Current tip temperature**
+  4. Sound on
+  5. Type of tip detected (C245 or C210)
+  6. Power bar
+  7. Quick temperatures
+  8. **State and set temperature**
+  9. Connected handle
+
+- **Sleep mode**: when the iron is in its stand, the station drops to **160 °C** (*Sleeping*). Pick up the iron: it heats up again in a few seconds.
+  - After **10 minutes** of sleep, it stops heating (*Shutdown*). Pick up the iron or press the knob to restart it.
+
+  ![Illustration](../../../../assets/img/soudure/tc22_veille.webp)
+
+- **Menu**: hold the knob down for more than one second. If the screen is in Chinese, the language is changed in the station's settings (*Station*, then *Language*). Do not change the other settings without the approval of the person in charge.
+
+:::note[Note]
+Hotter is not better: too high a temperature burns the flux, lifts the pads and wears out the tip. If the solder melts poorly, clean the tip first.
+:::
+
+## 3. Placing the part
+
+Example: soldering an **ESP32** module onto a protoboard.
+
+1. Slide the pins into the holes **from the side without copper**. They come out on the **side with the pads**: that is where you solder.
+2. Turn the board over and clamp it in the helping hands or the vise. The module must stay flat against the board.
+3. First solder **a single pin, in a corner**. Check that the module is straight. If it leans, melt that joint and straighten the module.
+4. Solder the pin in the **opposite corner**, then all the others.
+
+- For a component with long leads (resistor, LED), bend the leads slightly apart behind the board so it does not fall out. Check the direction of components that have one (LED, electrolytic capacitor).
+
+:::tip[Tip]
+Better still, solder **female headers** onto the board and plug the ESP32 into them. You can then remove or replace it without desoldering anything.
+:::
+
+## 4. Soldering
+
+Hold the iron like a pencil in your main hand and the solder in your other hand.
+
+1. **Clean the tip** in the brass wool: it should be silver and shiny. Do it again before every joint, or nearly.
+2. **Heat**: press the tip against the pad **and** the pin at the same time, for about **1 second**.
+3. **Add solder**: bring the wire to the hot pad and pin, right next to the tip. Let **1 to 3 mm** of wire melt. Do not put it on top of the tip: the solder would stay stuck there.
+4. **Take the solder away**, but keep the tip in place for **1 more second**: the solder flows all around the pin.
+5. **Take the tip away** and do not move anything. The solder hardens in one to two seconds.
+6. Put the iron back in its stand.
+
+<SolderSteps />
+
+The drawing is not to scale. The ESP32 module is **under** the board: you solder on the side with the pads. Red shows hot metal.
+
+:::danger[Attention]
+Do not stay more than **5 seconds** on the same pad: it can lift off and the component can be damaged. Let it cool, clean the tip and start again.
+:::
+
+## 5. Checking the joint
+
+A good joint looks like a **small shiny volcano**: the solder covers the whole pad, rises in a hollow curve around the pin, and the end of the pin sticks out.
+
+<SolderShape />
+
+| What you see | Problem | Solution |
+|---|---|---|
+| Small shiny volcano | None: **good joint** | - |
+| The copper or the hole still shows, the solder is flat | **Not enough** solder | Heat again for 1 second and add 1 to 3 mm of solder |
+| A ball that hides the pin | **Too much** solder | Heat and remove the extra with the sucker or the wick |
+| The solder touches the next pad | **Bridge**: short circuit | Heat and remove the solder between the two pads |
+| Dull or grainy lump, poorly stuck to the pad | **Cold joint**: not heated enough, or the part moved | Add a little flux and heat the pad and the pin again |
+
+:::note[Note]
+There is a lot of room between "not enough" and "too much": a joint does not have to be perfect. A mistake can almost always be fixed.
+:::
+
+## 6. Cutting the leads and testing
+
+- Cut long leads with the flush cutters, **just above the volcano**, without cutting into the solder. A module's pins are already short: do not cut them.
+
+:::danger[Attention]
+**Always hold the lead you are cutting**, or cover it with a finger: otherwise it shoots off. Keep your glasses on.
+:::
+
+- Clean off flux marks with a little isopropyl alcohol and a brush, **with the iron put away and the board cooled down**.
+- Before plugging in the circuit, check it with a multimeter in **continuity** mode (the one that beeps):
+  - between the pin and the track or wire soldered to it: it **should** beep;
+  - between two neighbouring pins that are not connected: it **should not** beep;
+  - between **3.3 V** (or **5 V**) and ground (**GND**): it **should not** beep.
+
+## 7. Fixing and desoldering
+
+- **With the solder sucker**: cock the sucker, melt the solder with the iron, bring the sucker right up against it, then press its button.
+- **With the wick**: lay the wick on the solder and the tip on top. The solder climbs into the wick. Take away the wick and the iron **at the same time**, then cut off the used end.
+  - The wick gets very hot: hold it by its spool.
+- Let the pad cool down between two attempts.
+
+## 8. Tidying up
+
+1. Clean the tip, then **melt a little solder onto it**: this layer protects it from rust.
+2. Put the iron in its stand and turn off the station with the **power switch**. Let the tip cool down before putting it away.
+3. Pick up the cut leads and leftover solder. They contain lead: put them in the **container for solder waste**, not in the ordinary bin.
+4. Wipe the mat with a damp paper towel and turn off the fume extractor.
+5. **Wash your hands** with soap and water.
+
+## Maintenance
+
+- **Tip**: always keep it tinned (covered with solder). Do not file it, scrape it or knock it: its protective layer is very thin.
+- **Brass wool**: shake it out over the waste container and replace it when it is full of solder.
+- **Fume extractor**: replace the filter when it is dark or when the smoke is no longer drawn in well.
+- **Station**: keep it dry and leave space around it, as it gets a little warm. Turn it off before changing a tip.
+
+## Troubleshooting
+
+Common problems and solutions:
+
+- **The solder does not melt**: the tip is dirty (black). Clean it, then tin it. Also check that the station is not asleep.
+- **The solder melts but does not stick to the pad**: the pad is not hot enough, or it is dirty. Make sure you touch the pad and the pin at the same time. Add flux.
+- **The solder sticks to the tip and not to the part**: bring the wire to the hot part, not to the top of the tip.
+- **The pad lifts off**: it was overheated. Connect the pin to the track or the next pad with a small wire.
+- **The station goes to sleep while you clean the tip**: the stand has detected the iron. It starts again as soon as you move the iron away.
+- ***No Tools*** on the screen: the handle is badly connected, or the tip is missing, not pushed in or worn out.
+- ***Tool Error***: the tip is not recognised. Turn off the station and push the tip all the way in.
+- ***Overcurrent Protection*** or ***Tool Protection***: turn off the station, let it cool and check that the tip is properly in place. If the message comes back, stop using the station and tell the person in charge.
+
+## Going further
+
+- **Soldering is easy**: the comic by Mitch Altman, Andie Nordgren and Jeff Keyzer that inspired this guide (CC BY-SA licence), <a href="https://mightyohm.com/soldercomic" target="_blank" rel="noopener noreferrer">free to download</a>.
+- <a href="https://learn.adafruit.com/adafruit-guide-excellent-soldering" target="_blank" rel="noopener noreferrer">Adafruit guide to excellent soldering</a>: many photos of good and bad joints.
+- This guide does not cover soldering **surface-mount components** (SMD), which sit on the board without a hole.
+- The sources of this guide's photos and pictures are listed on the [Photo credits](/pae-docs/en/credits-photos/) page.
+
+## Safety sheet
+
+This sheet sums up the machine's safety rules. Print it to post it next to the machine.
+
+<div class="safety-sheet">
+
+<button type="button" class="safety-print" data-print-sheet>Print</button>
+
+<div class="safety-sheet-header">
+  <p class="safety-sheet-kicker">Machine safety sheet</p>
+  <p class="safety-sheet-machine">Soldering station (GEEBOON TC22)</p>
+</div>
+
+#### Description
+
+This station heats an iron that melts a wire of solder (60% tin, 40% lead) to join electronic components.
+
+#### Danger level (compared with the other machines in the room)
+
+<div class="risk-assessment level-3">
+  <div class="risk-meter">
+    <div class="risk-meter-fill"></div>
+  </div>
+  <div class="risk-description">
+    <p class="risk-label"><strong>Moderate danger (3/5)</strong></p>
+    <p class="risk-details">Main risks: burns (iron at 350 °C), lead, fumes</p>
+  </div>
+</div>
+
+#### Main risks
+
+- **Burns and fire:** the tip goes above 300 °C and stays hot after it is turned off. Melted solder can spit.
+- **Lead (the metal):** toxic if swallowed. It goes from fingers to mouth.
+- **Fumes:** flux smoke is an irritant and can cause asthma.
+- **Flying bits:** cut component leads can reach the eyes.
+
+#### Personal protective equipment (PPE)
+
+- Safety glasses for soldering and for cutting leads.
+- Fume extractor on, close to the joint.
+
+#### Mandatory safety rules
+
+- **NEVER touch the tip** or the metal at the end of the handle. Never catch a falling iron.
+- **ALWAYS put the iron back in its stand** between two joints.
+- **NEVER solder a circuit that is plugged in** or connected to a battery.
+- **Do not eat or drink at the station.** Wash your hands with soap after soldering.
+- **Keep your head out of the smoke** and the extractor on.
+- **Hold the lead you are cutting.**
+- **Put leftover solder in its own waste container**, not in the ordinary bin.
+- **Plug the station into a grounded 3-pin outlet**, in a dry place.
+- **Do not leave the station on UNATTENDED.** Turn it off after use.
+- **If you are pregnant or breastfeeding:** talk to the person in charge before using leaded solder.
+
+#### In an emergency / if something goes wrong
+
+- Turn off the station with the switch at the back and unplug it.
+- If someone is burned: cool the burn with cold water for at least 15-20 minutes and tell the person in charge immediately.
+- Solder or a chip in the eye: rinse with water, do not rub, call emergency services.
+- If there is a fire: use the CO₂ fire extinguisher inside the laser engraver's enclosure, evacuate and call emergency services.
+- Report any malfunction or damage to the person in charge of the room.
+
+#### Emergency contacts
+
+- Person in charge of the RoboTic room: Victor Bruzeau
+- Emergency: 911 (emergencies), 1-800-463-5060 (Québec poison control centre)
+
+</div>

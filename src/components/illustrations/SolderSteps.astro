@@ -93,7 +93,7 @@ const thin = { stroke: 'var(--ill-outline)', 'stroke-width': 1.5 };
 							</g>
 						</g>
 						<g transform="translate(137 87) rotate(52)">
-							<g data-tip transform={`translate(0 ${-now.tip * 1.9})`}>
+							<g data-tip transform={`translate(0 ${-now.tip})`}>
 								<path d="M-4 0H4L10 -34V-190H-10V-34Z" fill="var(--ill-steel-3)" {...thin} stroke-linejoin="round"></path>
 							</g>
 						</g>
@@ -126,7 +126,7 @@ const thin = { stroke: 'var(--ill-outline)', 'stroke-width': 1.5 };
 			const { heat, tip, wire, solder } = stateAt(time);
 			const step = t.steps[stepAt(time)];
 			for (const part of all('hot')) part.setAttribute('opacity', heat.toFixed(2));
-			all('tip').forEach((part, i) => part.setAttribute('transform', `translate(0 ${-tip * (i ? 1.9 : 1)})`));
+			for (const part of all('tip')) part.setAttribute('transform', `translate(0 ${-tip})`);
 			for (const part of all('wire')) part.setAttribute('transform', `translate(0 ${-wire})`);
 			show(one('tip-label'), tip === 0);
 			show(one('wire-label'), wire === 0);

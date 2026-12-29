@@ -113,6 +113,14 @@ export default defineConfig({
                 },
                 link: '/guides/cnc-machine/',
               },
+              {
+                label: 'Soldering Guide',
+                translations: {
+                  'fr': 'Soudure électronique',
+                  'en': 'Soldering',
+                },
+                link: '/guides/soudure-electronique/',
+              },
             //   {
             //     label: 'Example Guide',
             //     translations: {
