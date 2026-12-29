@@ -2,12 +2,14 @@
 /**
  * Page title: Starlight's own title, plus the page actions (copy, view as Markdown, print,
  * open in ChatGPT / Claude / Perplexity: src/components/PageActions.astro) on its right on
- * the guide pages (src/content/docs/{fr,en}/guides/).
+ * the guide pages (src/content/docs/{fr,en}/guides/), and the icons that show the interactive
+ * illustrations in "Sur cette page" (src/components/TocIllustrations.astro).
  *
  * Set in astro.config.mjs (`components: { PageTitle: ... }`).
  */
 import Default from '@astrojs/starlight/components/PageTitle.astro';
 import PageActions from './PageActions.astro';
+import TocIllustrations from './TocIllustrations.astro';
 
 const { id } = Astro.locals.starlightRoute;
 const isGuide = /^(fr|en)\/guides\//.test(id);
@@ -18,6 +20,7 @@ const isGuide = /^(fr|en)\/guides\//.test(id);
 		<div class="guide-title-row">
 			<Default />
 			<PageActions />
+			<TocIllustrations />
 		</div>
 	) : (
 		<Default />

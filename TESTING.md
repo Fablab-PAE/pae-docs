@@ -16,6 +16,9 @@ and fails on any error).
 1. Open the CNC guide *(auto: opens without errors)*: the pictures show; a click opens one full screen.
 2. "Copier la page" copies the guide as Markdown; its menu prints the whole guide.
 3. The "Fiche de sécurité" button prints only the safety sheet, on one A4 page.
+4. In "Sur cette page" (3D printing guide), "Du filament à l'objet" and "Orientation et supports" have a small
+   blue icon: hover it to read "Illustration interactive", click to go to the illustration *(auto:
+   `check-toc-icons`, all guides, fr and en, computer and phone)*.
 
 ### CNC illustrations
 
