@@ -1,6 +1,6 @@
 # Where to train near Longueuil, in every guide
 
-Status: plan ready
+Status: building
 Size: normal
 Database change: no
 New settings (.env keys): none
