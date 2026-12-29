@@ -18,7 +18,7 @@ The site is public (GitHub Pages): anything in a page or a picture is published.
 - A test removed, skipped or weakened to make the suite pass.
 
 ## Worth a look
-- Machine order everywhere: 3D printing, laser, vinyl, CNC.
+- Machine order everywhere: 3D printing, laser, vinyl, CNC, soldering.
 - Plain, friendly language for FabLab members, not developers.
 
 ## Don't flag

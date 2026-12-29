@@ -1,0 +1,116 @@
+---
+/**
+ * Five joints to compare: the good one (a volcano) and the four usual faults, from the side (a cut)
+ * and on the back of the board. Facts and geometry: solder-shape.ts.
+ */
+import Frame from '../../illustrations/Frame.astro';
+import Callout from '../../illustrations/Callout.astro';
+import Choices from '../../illustrations/Choices.astro';
+import { pick } from '../../illustrations/words';
+import { hole, pad, pin, pinHeight, pitch, shapes, texts, type Shape } from './solder-shape';
+const lang = pick(Astro.locals.starlightRoute?.lang);
+const t = texts[lang];
+const names = Object.keys(shapes) as Shape[];
+const joints = [-pitch, 0];
+const columns = [-104, -52, 0, 52];
+const rows = [-54, 0, 54];
+const thin = { stroke: 'var(--ill-outline)', 'stroke-width': 1.5 };
+const solder = { fill: 'var(--ill-steel-2)', ...thin };
+const shown = (name: Shape) => (name === 'good' ? 'inline' : 'none');
+// Where each label points, in the cut
+const dots = { good: [130, 96], little: [140, 111], much: [148, 78], cold: [133, 104] };
+const square = (x: number) => ({ x: x - 5.5, y: -5.5, width: 11, height: 11, rx: 1, fill: 'var(--ill-brass-1)', stroke: 'var(--ill-brass-3)', 'stroke-width': 1.5 });
+---
+
+<Frame title={t.title}>
+	<solder-shape-illustration class="ill" lang={lang} role="group" aria-label={t.title}>
+		<Choices label={t.choose} options={names.map((name) => ({ value: name, label: t.shapes[name].name }))} />
+		<div class="ill-pair">
+			<div>
+				<svg class="ill-scene" viewBox="0 0 260 184" role="img" aria-label={`${t.side}. ${t.shapes.good.advice}`}>
+					<g transform="translate(118 109)">
+						<rect x="-108" y="54" width="158" height="13" fill="var(--ill-base-1)" {...thin}></rect>
+						<rect x="-102" y="31" width="146" height="23" rx="2" fill="var(--ill-base-2)" {...thin}></rect>
+						<path d={`M-114 5H${-pitch - hole}V31H-114ZM${-pitch + hole} 5H${-hole}V31H${-pitch + hole}ZM${hole} 5H56V31H${hole}Z`} fill="var(--ill-blue-2)" {...thin}></path>
+						{joints.map((x) => (
+							<path d={`M${x - pad} 0H${x - hole}V5H${x - pad}ZM${x + hole} 0H${x + pad}V5H${x + hole}Z`} fill="var(--ill-brass-2)" stroke="var(--ill-brass-3)" stroke-width="1.5"></path>
+						))}
+						{joints.map((x) => (
+							<rect x={x - pin} y={-pinHeight} width={pin * 2} height={pinHeight + 31} rx="1.5" fill="var(--ill-brass-1)" stroke="var(--ill-brass-3)" stroke-width="1.5"></rect>
+						))}
+						{names.map((name) => (
+							<g data-shape={name} display={shown(name)}>
+								<path d={shapes[name].side} {...solder} fill={name === 'cold' ? 'var(--ill-steel-3)' : solder.fill} stroke-linejoin="round"></path>
+								{/* The pin runs through the solder: draw it again on top, except under a ball */}
+								{shapes[name].pinOut && (name === 'bridge' ? joints : [0]).map((x) => (
+									<rect x={x - pin} y={-pinHeight} width={pin * 2} height={pinHeight + 5} rx="1.5" fill="var(--ill-brass-1)" stroke="var(--ill-brass-3)" stroke-width="1.5"></rect>
+								))}
+							</g>
+						))}
+					</g>
+					{names.map((name) => (
+						<g data-shape={name} display={shown(name)}>
+							{name === 'bridge' ? (
+								<g>
+									<path d="M83 38V96" stroke="var(--ill-leader)" stroke-width="1.5"></path>
+									<circle cx="83" cy="97" r="3.2" fill="var(--ill-dot)" stroke="#fff" stroke-width="1.5"></circle>
+									<text class="strong" x="83" y="31" text-anchor="middle">{t.shapes.bridge.label}</text>
+								</g>
+							) : (
+								<Callout x={dots[name][0]} y={dots[name][1]} to={186} label={t.shapes[name].label} />
+							)}
+						</g>
+					))}
+				</svg>
+				<b>{t.side}</b>
+			</div>
+			<div>
+				<svg class="ill-scene" viewBox="0 0 260 184" role="img" aria-label={`${t.back}. ${t.shapes.good.advice}`}>
+					<rect x="8" y="4" width="244" height="176" rx="6" fill="var(--ill-blue-2)" {...thin}></rect>
+					<g transform="translate(156 92)">
+						{rows.map((y) => columns.map((x) => (
+							<circle cx={x} cy={y} r="14" fill="var(--ill-base-3)" stroke="var(--ill-brass-2)" stroke-width="9"></circle>
+						)))}
+						{columns.map((x) => <rect {...square(x)}></rect>)}
+						<g data-shape="good" display="inline">
+							<circle r="19" {...solder}></circle><circle r="12" fill="var(--ill-steel-1)"></circle><rect {...square(0)}></rect>
+						</g>
+						<g data-shape="little" display="none">
+							<path d="M-11 -5Q-13 9 -2 11Q9 11 8 4L-4 -8Q-9 -10 -11 -5Z" {...solder}></path><rect {...square(0)}></rect>
+						</g>
+						<g data-shape="much" display="none">
+							<circle r="24" {...solder}></circle><circle cx="-7" cy="-7" r="8" fill="var(--ill-steel-1)"></circle>
+						</g>
+						<g data-shape="bridge" display="none">
+							<path d="M-52 -19C-36 -19 -40 -9 -26 -9S-16 -19 0 -19A19 19 0 0 1 0 19C-16 19 -12 9 -26 9S-36 19 -52 19A19 19 0 0 1 -52 -19Z" {...solder}></path>
+							<circle r="12" fill="var(--ill-steel-1)"></circle><circle cx="-52" r="12" fill="var(--ill-steel-1)"></circle>
+							<rect {...square(0)}></rect><rect {...square(-52)}></rect>
+						</g>
+						<g data-shape="cold" display="none">
+							<path d="M-12 -4L-9 -12L0 -10L8 -13L13 -5L11 3L14 9L5 13L-3 11L-11 12L-10 4Z" {...solder} fill="var(--ill-steel-3)" stroke-linejoin="round"></path><rect {...square(0)}></rect>
+						</g>
+					</g>
+				</svg>
+				<b>{t.back}</b>
+			</div>
+		</div>
+		<p class="ill-result" role="status">{t.shapes.good.advice}</p>
+	</solder-shape-illustration>
+</Frame>
+
+<script>
+	import { choices, illustration, say, show } from '../../illustrations/player';
+	import { pick } from '../../illustrations/words';
+	import { texts, type Shape } from './solder-shape';
+
+	illustration('solder-shape-illustration', (root, signal) => {
+		const t = texts[pick(root.lang)];
+		const pictures = [...root.querySelectorAll('.ill-scene')];
+		choices(root, signal, (value) => {
+			const { advice } = t.shapes[value as Shape];
+			for (const part of root.querySelectorAll<SVGElement>('[data-shape]')) show(part, part.dataset.shape === value);
+			pictures.forEach((picture, i) => picture.setAttribute('aria-label', `${i ? t.back : t.side}. ${advice}`));
+			say(root, advice);
+		});
+	});
+</script>

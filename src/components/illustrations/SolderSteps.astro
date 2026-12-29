@@ -1,0 +1,157 @@
+---
+/**
+ * The gesture, in real time: heat, add solder, wait, take away. The same moment seen from the side
+ * (a cut) and on the back of the board. Facts and geometry: solder-steps.ts.
+ */
+import Frame from '../../illustrations/Frame.astro';
+import Callout from '../../illustrations/Callout.astro';
+import Controls from '../../illustrations/Controls.astro';
+import { pick } from '../../illustrations/words';
+import { end, hole, pad, pin, pinHeight, pitch, seconds, start, stateAt, stepAt, texts, volcano } from './solder-steps';
+const lang = pick(Astro.locals.starlightRoute?.lang);
+const t = texts[lang];
+const id = 'solder-steps-' + crypto.randomUUID();
+const now = stateAt(start);
+const step = t.steps[stepAt(start)];
+const joints = [-pitch, 0, pitch];
+const columns = [-84, -42, 0, 42, 84];
+const rows = [-52, 0, 52];
+const thin = { stroke: 'var(--ill-outline)', 'stroke-width': 1.5 };
+---
+
+<Frame title={t.title}>
+	<solder-steps-illustration class="ill" lang={lang} role="group" aria-label={t.title}>
+		<div class="ill-pair">
+			<div>
+				<svg class="ill-scene" viewBox="0 0 260 184" role="img" aria-label={`${t.side}. ${step}`}>
+					<clipPath id={id + '-side'}><rect width="260" height="184"></rect></clipPath>
+					<g transform="translate(92 98)">
+						<!-- ESP32 module under the board, its pins coming up through the holes -->
+						<rect x="-80" y="50" width="160" height="12" fill="var(--ill-base-1)" {...thin}></rect>
+						<rect x="-34" y="62" width="100" height="14" rx="2" fill="var(--ill-steel-2)" {...thin}></rect>
+						<rect x="-72" y="28" width="144" height="22" rx="2" fill="var(--ill-base-2)" {...thin}></rect>
+						<path d={`M-86 5H${-pitch - hole}V28H-86Z` + joints.slice(0, 2).map((x) => `M${x + hole} 5H${x + pitch - hole}V28H${x + hole}Z`).join('') + `M${pitch + hole} 5H86V28H${pitch + hole}Z`} fill="var(--ill-blue-2)" {...thin}></path>
+						{joints.map((x) => (
+							<path d={`M${x - pad} 0H${x - hole}V5H${x - pad}ZM${x + hole} 0H${x + pad}V5H${x + hole}Z`} fill="var(--ill-brass-2)" stroke="var(--ill-brass-3)" stroke-width="1.5"></path>
+						))}
+						<path data-hot opacity={now.heat} d={`M${-pad} 0H${-hole}V5H${-pad}ZM${hole} 0H${pad}V5H${hole}Z`} fill="var(--ill-red-2)"></path>
+						<g fill="var(--ill-steel-2)" {...thin}>
+							<path d={volcano(pad, 26)} transform={`translate(${-pitch} 0)`}></path>
+							<path data-solder d={volcano(now.solder.width, now.solder.height)}></path>
+						</g>
+						{joints.map((x) => (
+							<rect x={x - pin} y={-pinHeight} width={pin * 2} height={pinHeight + 28} rx="1.5" fill="var(--ill-brass-1)" stroke="var(--ill-brass-3)" stroke-width="1.5"></rect>
+						))}
+						<rect data-hot opacity={now.heat} x={-pin} y={-pinHeight + 12} width={pin * 2} height={pinHeight + 10} fill="var(--ill-red-2)"></rect>
+					</g>
+					<g clip-path={`url(#${id}-side)`}>
+						<g transform="translate(83 94) rotate(-37)">
+							<g data-wire transform={`translate(0 ${-now.wire})`}>
+								<rect x="-3" y="-140" width="6" height="140" rx="2" fill="var(--ill-steel-1)" {...thin}></rect>
+							</g>
+						</g>
+						<g transform="translate(102 96) rotate(32)">
+							<g data-tip transform={`translate(0 ${-now.tip})`}>
+								<path d="M-4 0H4L10 -34V-130H-10V-34Z" fill="var(--ill-steel-3)" {...thin} stroke-linejoin="round"></path>
+							</g>
+						</g>
+					</g>
+					<g data-tip-label><Callout x={149} y={20} to={178} label={t.tip} /></g>
+					<g data-wire-label><Callout x={46} y={44} to={54} label={t.solder} /></g>
+					<Callout x={142} y={70} to={178} label={t.pin} />
+					<Callout x={156} y={99} to={178} label={t.pad} />
+					<Callout x={162} y={154} to={178} label={t.module} />
+				</svg>
+				<b>{t.side}</b>
+			</div>
+			<div>
+				<svg class="ill-scene" viewBox="0 0 260 184" role="img" aria-label={`${t.back}. ${step}`}>
+					<clipPath id={id + '-back'}><rect x="8" y="4" width="244" height="176" rx="6"></rect></clipPath>
+					<rect x="8" y="4" width="244" height="176" rx="6" fill="var(--ill-blue-2)" {...thin}></rect>
+					<g transform="translate(130 92)">
+						{rows.map((y) => columns.map((x) => (
+							<circle cx={x} cy={y} r="12" fill="var(--ill-base-3)" stroke="var(--ill-brass-2)" stroke-width="7"></circle>
+						)))}
+						<circle data-hot opacity={now.heat} r="12" fill="none" stroke="var(--ill-red-2)" stroke-width="7"></circle>
+						{columns.slice(0, 2).map((x) => (
+							<g transform={`translate(${x} 0)`}>
+								<circle r="15.5" fill="var(--ill-steel-2)" {...thin}></circle>
+								<circle r="9.5" fill="var(--ill-steel-1)"></circle>
+							</g>
+						))}
+						<circle data-spread r={now.solder.width * 15.5 / pad} fill="var(--ill-steel-2)" {...thin}></circle>
+						<circle data-slope r={now.solder.width * 9.5 / pad} fill="var(--ill-steel-1)"></circle>
+						{columns.map((x) => (
+							<rect x={x - 4.5} y="-4.5" width="9" height="9" rx="1" fill="var(--ill-brass-1)" stroke="var(--ill-brass-3)" stroke-width="1.5"></rect>
+						))}
+						<rect data-hot opacity={now.heat} x="-4.5" y="-4.5" width="9" height="9" rx="1" fill="var(--ill-red-2)"></rect>
+					</g>
+					<g clip-path={`url(#${id}-back)`}>
+						<g transform="translate(121 86) rotate(-52)">
+							<g data-wire transform={`translate(0 ${-now.wire})`}>
+								<rect x="-3" y="-190" width="6" height="190" rx="2" fill="var(--ill-steel-1)" {...thin}></rect>
+							</g>
+						</g>
+						<g transform="translate(137 87) rotate(52)">
+							<g data-tip transform={`translate(0 ${-now.tip})`}>
+								<path d="M-4 0H4L10 -34V-190H-10V-34Z" fill="var(--ill-steel-3)" {...thin} stroke-linejoin="round"></path>
+							</g>
+						</g>
+					</g>
+				</svg>
+				<b>{t.back}</b>
+			</div>
+		</div>
+		<p class="ill-result" role="status">{step}</p>
+		<Controls play label={t.time} min={0} max={end} step={0.1} value={start} text={seconds(start, lang)} />
+	</solder-steps-illustration>
+</Frame>
+
+<script>
+	import { illustration, playback, say, show } from '../../illustrations/player';
+	import { pick } from '../../illustrations/words';
+	import { end, pad, seconds, start, stateAt, stepAt, texts, volcano } from './solder-steps';
+
+	illustration('solder-steps-illustration', (root, signal) => {
+		const lang = pick(root.lang);
+		const t = texts[lang];
+		const slider = root.querySelector('input')!;
+		const output = root.querySelector('output')!;
+		const pictures = [...root.querySelectorAll('.ill-scene')];
+		const all = (name: string) => root.querySelectorAll(`[data-${name}]`);
+		const one = (name: string) => root.querySelector(`[data-${name}]`)!;
+		let time = start;
+
+		function draw() {
+			const { heat, tip, wire, solder } = stateAt(time);
+			const step = t.steps[stepAt(time)];
+			for (const part of all('hot')) part.setAttribute('opacity', heat.toFixed(2));
+			for (const part of all('tip')) part.setAttribute('transform', `translate(0 ${-tip})`);
+			for (const part of all('wire')) part.setAttribute('transform', `translate(0 ${-wire})`);
+			show(one('tip-label'), tip === 0);
+			show(one('wire-label'), wire === 0);
+			one('solder').setAttribute('d', volcano(solder.width, solder.height));
+			one('spread').setAttribute('r', String(solder.width * 15.5 / pad));
+			one('slope').setAttribute('r', String(solder.width * 9.5 / pad));
+			slider.value = String(time);
+			slider.setAttribute('aria-valuetext', seconds(time, lang));
+			output.textContent = seconds(time, lang);
+			pictures.forEach((picture, i) => picture.setAttribute('aria-label', `${i ? t.back : t.side}. ${step}`));
+			say(root, step);
+		}
+		const player = playback(root, signal, {
+			restart() { time = 0; },
+			advance(dt) {
+				time = Math.min(end, time + dt);
+				draw();
+				return time < end;
+			},
+		});
+		slider.addEventListener('input', () => {
+			time = slider.valueAsNumber;
+			player.hold(time >= end);
+			draw();
+		}, { signal });
+		root.querySelector('[data-reset]')!.addEventListener('click', () => { player.stop(); time = start; draw(); }, { signal });
+	});
+</script>

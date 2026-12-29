@@ -5,7 +5,9 @@
 //                                                 every guide has its safety sheet; the photo
 //                                                 credits page exists (not on the homepage); the
 //                                                 homepage rules are a plain section; the
-//                                                 homepage ends with its FAQ (fr = en)
+//                                                 homepage ends with its FAQ (fr = en); the
+//                                                 soldering guide has its sections, equipment
+//                                                 and figures in both languages
 //   node scripts/check-site.mjs links <dist>   -> every internal link/image in the built site exists;
 //                                                 every page has the footer's photo credits link;
 //                                                 guide pages (only) have the page actions menu and
@@ -87,6 +89,38 @@ function checkPages() {
       }
     }
   }
+  return [...problems, ...checkSoldering()];
+}
+
+// The soldering guide: same sections in both languages, the equipment the owner asked for, and the
+// figures of the station's official manual (public/pdf/geeboon-tc22.pdf) and of the solder
+function checkSoldering() {
+  const problems = [];
+  const expected = {
+    fr: {
+      sections: ['Sécurité personnelle', 'Référence matérielle', 'Matériel nécessaire', 'Glossaire', 'Processus de travail', '1. ', '2. ', '3. ', '4. ', '5. ', '6. ', '7. ', '8. ', 'Entretien', 'Dépannage', 'Pour aller plus loin', 'Fiche de sécurité'],
+      equipment: ['Tapis de soudure', 'Extracteur de fumée', 'Troisième main', 'Étain 60/40', 'Lunettes de protection'],
+    },
+    en: {
+      sections: ['Personal safety', 'Hardware reference', 'Equipment needed', 'Glossary', 'Workflow', '1. ', '2. ', '3. ', '4. ', '5. ', '6. ', '7. ', '8. ', 'Maintenance', 'Troubleshooting', 'Going further', 'Safety sheet'],
+      equipment: ['soldering mat', 'Fume extractor', 'Helping hands', '60/40 solder', 'Safety glasses'],
+    },
+  };
+  for (const l of LANGS) {
+    const name = `${l}/guides/soudure-electronique.mdx`;
+    const text = readFileSync(join(DOCS, name), 'utf8');
+    const { sections, equipment } = expected[l];
+    const found = [...text.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
+    if (found.length !== sections.length || !sections.every((s, i) => found[i].startsWith(s))) {
+      problems.push(`${name}: sections should be ${sections.join(' | ')}; found ${found.join(' | ')}`);
+    }
+    const list = text.split(`\n## ${sections[2]}\n`)[1]?.split('\n## ')[0] ?? '';
+    for (const e of equipment) if (!list.includes(`**${e}**`)) problems.push(`${name}: "${e}" is not in the equipment list`);
+    const station = text.split(/^## 2\. .+$/m)[1]?.split('\n## ')[0] ?? '';
+    for (const f of ['350 °C', '5 °C', '160 °C', '10 minutes']) {
+      if (!new RegExp(`(?<!\\d)${f}`).test(station)) problems.push(`${name}: "${f}" is missing from section 2 (the station)`);
+    }
+  }
   return problems;
 }
 
@@ -120,12 +154,12 @@ function checkLinks(dist) {
     if (LANGS.includes(lang) && (!html.includes('class="docs-version') || html.includes('title-with-version'))) {
       problems.push(`${relative(dist, file)}: the docs version should be in the footer only`);
     }
-    // Homepages: level badges on the machine cards: 3 beginner (3D, laser, vinyl), 1 advanced (CNC)
+    // Homepages: level badges on the machine cards: 4 beginner (3D, laser, vinyl, soldering), 1 advanced (CNC)
     if (LANGS.some((l) => relative(dist, file) === join(l, 'index.html'))) {
       const beginner = html.match(/data-level="beginner"/g)?.length ?? 0;
       const advanced = html.match(/data-level="advanced"/g)?.length ?? 0;
-      if (beginner !== 3 || advanced !== 1) {
-        problems.push(`${relative(dist, file)}: expected 3 "beginner" and 1 "advanced" badges, found ${beginner} and ${advanced}`);
+      if (beginner !== 4 || advanced !== 1) {
+        problems.push(`${relative(dist, file)}: expected 4 "beginner" and 1 "advanced" badges, found ${beginner} and ${advanced}`);
       }
     }
     // Guide pages, and only them, have the page actions menu (src/components/PageActions.astro)
@@ -150,6 +184,24 @@ function checkLinks(dist) {
       const exported = dirname(file) + '.md';
       if (exists(exported) && /^(?:import |<(?:BitCut|ChipFlow) )/m.test(readFileSync(exported, 'utf8'))) {
         problems.push(`${relative(dist, exported)}: component code leaked into Markdown`);
+      }
+    }
+    // No illustration left as code in a guide's Markdown version (src/pages/[...slug].md.ts)
+    if (isGuide && exists(dirname(file) + '.md')) {
+      const leak = readFileSync(dirname(file) + '.md', 'utf8').match(/^(?:import .+ from |<[A-Z]\w*[ />]).*$/m);
+      if (leak) problems.push(`${relative(dist, dirname(file))}.md: component code leaked into Markdown: ${leak[0]}`);
+    }
+    // Soldering guide: its two illustrations and the station's manual; last guide of the menu, last machine card
+    if (LANGS.some((l) => relative(dist, file) === join(l, 'guides', 'soudure-electronique', 'index.html'))) {
+      for (const marker of ['<solder-steps-illustration', '<solder-shape-illustration', `href="${BASE}/pdf/geeboon-tc22.pdf"`]) {
+        if (!html.includes(marker)) problems.push(`${relative(dist, file)}: missing ${marker}`);
+      }
+    }
+    if (LANGS.some((l) => relative(dist, file) === join(l, 'index.html') || relative(dist, file) === join(l, 'guides', 'soudure-electronique', 'index.html'))) {
+      const guides = [...html.matchAll(new RegExp(`href="${BASE}/${lang}/guides/([^/"]+)/"`, 'g'))].map((m) => m[1]);
+      const order = [...new Set(guides)].join(' ');
+      if (order !== 'impression-3d gravure-laser decoupe-vinyle cnc-machine soudure-electronique') {
+        problems.push(`${relative(dist, file)}: the guides should be in the order 3D, laser, vinyl, CNC, soldering; found ${order}`);
       }
     }
     // Homepage: the software card shows its wall of logos (scripts/software-hero.mjs), not an icon

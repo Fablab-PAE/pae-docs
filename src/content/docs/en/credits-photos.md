@@ -12,6 +12,7 @@ The photos and pictures on this site, page by page, with their source and licenc
 | Shapeoko 3 CNC machine | © Carbide 3D, photo published by <a href="https://all3dp.com/1/shapeoko-3-xxl-review-specs-carbide-3d/" target="_blank" rel="noopener noreferrer">All3DP</a> | All rights reserved |
 | Graphtec CE6000-60 plotter | © <a href="https://wiki.acemakerspace.org/amt445/" target="_blank" rel="noopener noreferrer">Ace Makerspace</a> | All rights reserved |
 | Prusa MK4 3D printer | <a href="https://commons.wikimedia.org/wiki/File:Prusa_MK4.jpg" target="_blank" rel="noopener noreferrer">Majkluss, Wikimedia Commons</a> (cropped) | <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> |
+| GEEBOON TC22 soldering station | © Geeboon, <a href="/pae-docs/pdf/geeboon-tc22.pdf" target="_blank" rel="noopener noreferrer">official TC22 manual</a> | All rights reserved |
 | Laser engraver, MILA robot, RoboTic logo | RoboTic workshop | - |
 | Mosaic on the "Software and resources" card | Made by the workshop with the logos of the Software page (see below) | Trademarks and logos of their owners |
 
@@ -42,6 +43,13 @@ The photos and pictures on this site, page by page, with their source and licenc
 | BitSetter photo | © Carbide 3D, <a href="https://shop.carbide3d.com" target="_blank" rel="noopener noreferrer">Carbide 3D shop</a> | All rights reserved |
 | BitSetter on the machine, "Please insert tool" message | © Carbide 3D, <a href="https://my.carbide3d.com/pdf/bitsetter-v2.pdf" target="_blank" rel="noopener noreferrer">BitSetter installation guide</a> | All rights reserved |
 | Other photos and screenshots | RoboTic workshop | - |
+
+## Soldering
+
+| Picture | Source | Licence |
+| --- | --- | --- |
+| Station, handles and screens | © Geeboon, <a href="/pae-docs/pdf/geeboon-tc22.pdf" target="_blank" rel="noopener noreferrer">official TC22 manual</a> | All rights reserved |
+| Interactive illustrations (steps and shape of the joint) | Made for this guide, RoboTic workshop. Gestures inspired by the comic <a href="https://mightyohm.com/soldercomic" target="_blank" rel="noopener noreferrer">Soldering is easy</a> (Mitch Altman, Andie Nordgren, Jeff Keyzer, CC BY-SA) | - |
 
 ## MILA, robot assistant
 
