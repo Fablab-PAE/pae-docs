@@ -1,6 +1,6 @@
 # Jobs tables: remove four jobs, graphic designers first in the laser guide
 
-Status: building
+Status: ready to merge
 Size: small
 Database change: no
 New settings (.env keys): none
@@ -21,9 +21,12 @@ Shorter jobs tables, as the owner asked, in French and in English.
 ## Try it
 1. Laser guide, jobs table: 3 jobs, graphic designers first, no "Artisans". (auto: checkJobs)
 2. Vinyl guide: 4 jobs, no "Installateurs". (auto: checkJobs)
-3. CNC guide: 4 jobs, no "Ébénistes", no "génie mécanique". (auto: checkJobs)
+3. CNC guide: 4 jobs, no "Ébénistes", no "génie mécanique"; the CATIA v5 course is with the Machinistes. (auto: checkJobs)
 4. Switch to English: the same jobs. (auto: checkJobs)
 
 ## Acceptance checks
-- [ ] The three tables hold exactly these jobs, in this order, fr and en (`checkJobs`, seen failing first)
-- [ ] `scripts/test.sh` passes
+- [x] The three tables hold exactly these jobs, in this order, fr and en: `checkJobs` failed first (12 problems), then ok; screenshots `.kit/shots/{gravure-laser,decoupe-vinyle,cnc-machine}-{fr,en}-{computer,phone}.png`
+- [x] `scripts/test.sh` passes: `kit test`, "All checks passed"
+
+## Review
+Code review (low): no problem found. Screenshots of the three tables (fr, en, computer, phone): nothing cut or overlapping.
